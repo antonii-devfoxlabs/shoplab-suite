@@ -13,15 +13,16 @@ Every test here passes on ShopLab build 1.0.
 
 These files are in the repository, so every copy has them:
 
-| Path                   | What                                                 |
-| ---------------------- | ---------------------------------------------------- |
-| `tests/cart.spec.ts`   | The ready-made test: adding a product to the cart    |
-| `playwright.config.ts` | Where the tests are, and the shop's address          |
-| `package.json`         | The packages the suite needs, at fixed versions      |
-| `package-lock.json`    | The exact version of every package, theirs included  |
-| `tsconfig.json`        | How TypeScript checks the test code                  |
-| `.nvmrc`               | The Node.js version the suite is written for: 24     |
-| `.gitignore`           | What Git leaves out: what the commands below make    |
+| Path                      | What                                                |
+| ------------------------- | --------------------------------------------------- |
+| `tests/cart.spec.ts`      | The ready-made test: adding a product to the cart   |
+| `tests/catalogue.spec.ts` | Choosing a category in the catalogue (lesson 2.1)   |
+| `playwright.config.ts`    | Where the tests are, and the shop's address         |
+| `package.json`            | The packages the suite needs, at fixed versions     |
+| `package-lock.json`       | The exact version of every package, theirs included |
+| `tsconfig.json`           | How TypeScript checks the test code                 |
+| `.nvmrc`                  | The Node.js version the suite is written for: 24    |
+| `.gitignore`              | What Git leaves out: what the commands below make   |
 
 The commands below make the rest on your computer, and Git leaves
 it out:
@@ -79,9 +80,10 @@ npx playwright test
 The suite is tagged at the end of each module, so you can compare
 your work with the course's at the same point:
 
-| Tag   | The suite at the end of                  |
-| ----- | ---------------------------------------- |
-| `m01` | Module 1, What Automation Is For         |
+| Tag   | The suite at the end of          |
+| ----- | -------------------------------- |
+| `m01` | Module 1, What Automation Is For |
+| `m02` | Module 2, The Anatomy of a Test  |
 
 `git switch -c my-suite m01` above starts your own branch,
 `my-suite`, from the tag. Your work goes there, and `git diff m01`
