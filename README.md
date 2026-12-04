@@ -11,21 +11,49 @@ Every test here passes on ShopLab build 1.0.
 
 ## What is here
 
+These files are in the repository, so every copy has them:
+
 | Path                   | What                                                 |
 | ---------------------- | ---------------------------------------------------- |
 | `tests/cart.spec.ts`   | The ready-made test: adding a product to the cart    |
 | `playwright.config.ts` | Where the tests are, and the shop's address          |
-| `package.json`         | The tools the suite needs, at fixed versions         |
+| `package.json`         | The packages the suite needs, at fixed versions      |
+| `package-lock.json`    | The exact version of every package, theirs included  |
 | `tsconfig.json`        | How TypeScript checks the test code                  |
+| `.nvmrc`               | The Node.js version the suite is written for: 24     |
+| `.gitignore`           | What Git leaves out: what the commands below make    |
+
+The commands below make the rest on your computer, and Git leaves
+it out:
+
+| Made by                           | What                                     |
+| --------------------------------- | ---------------------------------------- |
+| `npm install`                     | `node_modules/`: the packages themselves |
+| `npx playwright install chromium` | The browser, in a cache folder of yours  |
+| `npx playwright test`             | `test-results/`: what the last run left  |
 
 The course explains every file. Lesson 1.1 reads the test for its
-three parts; lesson 1.6 installs the tools and runs it; Module 2
-writes tests line by line and explains the runner and the config.
-Until then, treat the files you have not met yet as ready-made.
+three parts; lesson 1.6 installs the tools, runs the test and says
+what each piece is for. Module 2 writes tests line by line and
+explains the runner; Module 7 explains the config. Until then, treat
+the files you have not met yet as ready-made.
 
 ## Run it
 
-You need Node.js 24 and Git.
+You need Node.js 24 and Git. In the folder where you keep your
+projects:
+
+```bash
+git clone https://github.com/antonii-devfoxlabs/shoplab-suite.git
+```
+
+```bash
+cd shoplab-suite
+```
+
+```bash
+git switch -c my-suite m01
+```
 
 ```bash
 npm install
@@ -35,11 +63,16 @@ npm install
 npx playwright install chromium
 ```
 
+On Linux, add `--with-deps`: `npx playwright install --with-deps
+chromium` also installs the system libraries the browser needs, and
+asks for your password to do it.
+
 ```bash
 npx playwright test
 ```
 
-`npx tsc --noEmit` checks the test code without running it.
+`npx tsc --noEmit` checks the test code without running it, and
+`npm run check` runs both.
 
 ## One tag per module
 
@@ -50,9 +83,9 @@ your work with the course's at the same point:
 | ----- | ---------------------------------------- |
 | `m01` | Module 1, What Automation Is For         |
 
-```bash
-git checkout m01
-```
+`git switch -c my-suite m01` above starts your own branch,
+`my-suite`, from the tag. Your work goes there, and `git diff m01`
+shows how it differs from the course's.
 
 ## Use invented data only
 
