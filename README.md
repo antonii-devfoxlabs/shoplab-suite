@@ -16,7 +16,7 @@ These files are in the repository, so every copy has them:
 | Path                      | What                                                |
 | ------------------------- | --------------------------------------------------- |
 | `tests/cart.spec.ts`      | The ready-made test: adding a product to the cart   |
-| `tests/catalogue.spec.ts` | Choosing a category in the catalogue (lesson 2.1)   |
+| `tests/catalogue.spec.ts` | Five catalogue tests, one per behaviour (Module 2)  |
 | `playwright.config.ts`    | Where the tests are, and the shop's address         |
 | `package.json`            | The packages the suite needs, at fixed versions     |
 | `package-lock.json`       | The exact version of every package, theirs included |

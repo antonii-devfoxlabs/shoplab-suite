@@ -11,4 +11,58 @@ test.describe("the category list", () => {
     // Assert
     await expect(page.getByTestId("catalogue-heading")).toHaveText("Travel");
   });
+
+  test("choosing Travel shows 7 products", async ({ page }) => {
+    // Arrange
+    await page.goto("/catalogue");
+
+    // Act
+    await page.getByLabel("Category").selectOption("Travel");
+
+    // Assert
+    await expect(page.getByRole("listitem")).toHaveCount(7);
+  });
+
+  test("choosing Kitchen puts it in the address", async ({ page }) => {
+    // Arrange
+    await page.goto("/catalogue");
+
+    // Act
+    await page.getByLabel("Category").selectOption("Kitchen");
+
+    // Assert
+    await expect(page).toHaveURL("/catalogue?category=kitchen");
+  });
+});
+
+test.describe("the pages of results", () => {
+  test("opening page 2 puts it in the address", async ({ page }) => {
+    // Arrange
+    await page.goto("/catalogue");
+
+    // Act
+    await page.getByTestId("catalogue-page-2").click();
+
+    // Assert
+    await expect(page).toHaveURL("/catalogue?page=2");
+  });
+});
+
+test.describe("the product cards", () => {
+  test("opening Cable Organizer shows its page", async ({ page }) => {
+    // Arrange
+    await page.goto("/catalogue");
+
+    // Act
+    await page
+      .getByRole("listitem")
+      .filter({ hasText: "Cable Organizer" })
+      .getByRole("link")
+      .click();
+
+    // Assert
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Cable Organizer",
+    );
+  });
 });
