@@ -73,7 +73,8 @@ npx playwright test
 ```
 
 `npx tsc --noEmit` checks the test code without running it, and
-`npm run check` runs both.
+`npm run check` runs both. It also fails when a test file still holds
+a `test.only` (lesson 2.4 explains why).
 
 ## One tag per module
 

@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "playwright test",
-    "check": "tsc --noEmit && playwright test"
+    "check": "tsc --noEmit && playwright test --forbid-only"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
