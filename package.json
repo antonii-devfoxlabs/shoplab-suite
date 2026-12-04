@@ -1,0 +1,14 @@
+{
+  "name": "shoplab-suite",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "check": "tsc --noEmit && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.10.1",
+    "typescript": "7.0.2"
+  }
+}
