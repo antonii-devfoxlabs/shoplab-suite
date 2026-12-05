@@ -25,6 +25,20 @@ Controls:
 | `button`     | Apply                       | `cart-promo-apply`      |
 | `link`       | Checkout                    | `cart-summary-checkout` |
 
+Locators, by `docs/locator-strategy.md`, in the order of the table:
+
+- `getByRole("link", { name: "Cable Organizer" })`
+- `getByLabel("Quantity of Cable Organizer")`
+- `getByRole("button", { name: "Update" })`, inside the line's row
+- `getByRole("button", { name: "Remove" })`, inside the line's row
+- `getByLabel("Promo code")`
+- `getByRole("button", { name: "Apply" })`
+- `getByRole("link", { name: "Checkout" })`
+
+The line's row: `getByRole("row").filter({ hasText: "Cable Organizer" })`.
+Every line has an Update and a Remove button, so with two lines in
+the cart, the button alone finds two elements.
+
 ## 2. The checkout, `/checkout`
 
 Requests after Checkout is clicked:
@@ -47,6 +61,19 @@ Controls:
 | `textbox` | Postcode           | `checkout-postcode`         |
 | `button`  | Place Order        | `checkout-form-submit`      |
 
+Locators, in the order of the table:
+
+- `getByRole("radio", { name: "Courier" })`
+- `getByRole("radio", { name: "Post" })`: `getByLabel("Post")` also
+  finds the Postcode field
+- `getByRole("radio", { name: "Pickup point" })`
+- `getByLabel("Full name")`
+- `getByLabel("Phone")`
+- `getByLabel("Address")`
+- `getByLabel("City")`
+- `getByLabel("Postcode")`
+- `getByRole("button", { name: "Place Order" })`
+
 ## 3. The order, `/orders/<number>?placed=1`
 
 Requests after Place Order is clicked once:
@@ -63,6 +90,11 @@ Controls:
 | -------- | --------------- | ---------------------- |
 | `button` | Cancel Order    | `order-actions-cancel` |
 | `link`   | All your orders | `order-open-orders`    |
+
+Locators, in the order of the table:
+
+- `getByRole("button", { name: "Cancel Order" })`
+- `getByRole("link", { name: "All your orders" })`
 
 ## Cookies
 

@@ -13,18 +13,19 @@ Every test here passes on ShopLab build 1.0.
 
 These files are in the repository, so every copy has them:
 
-| Path                       | What                                                  |
-| -------------------------- | ----------------------------------------------------- |
-| `tests/cart.spec.ts`       | The cart badge and the cart lines (Modules 1, 4)      |
-| `tests/catalogue.spec.ts`  | Six catalogue tests, one per behaviour (Modules 2, 4) |
-| `docs/checkout-map.md`     | The checkout flow, mapped in DevTools (Module 3)      |
-| `docs/locator-strategy.md` | Finding elements and acting on them (Module 4)        |
-| `playwright.config.ts`     | Where the tests are, the shop's address, the language |
-| `package.json`             | The packages the suite needs, at fixed versions       |
-| `package-lock.json`        | The exact version of every package, theirs included   |
-| `tsconfig.json`            | How TypeScript checks the test code                   |
-| `.nvmrc`                   | The Node.js version the suite is written for: 24      |
-| `.gitignore`               | What Git leaves out: what the commands below make     |
+| Path                          | What                                                     |
+| ----------------------------- | -------------------------------------------------------- |
+| `tests/cart.spec.ts`          | The cart badge and the cart lines (Modules 1, 4)         |
+| `tests/catalogue.spec.ts`     | Six catalogue tests, one per behaviour (Modules 2, 4)    |
+| `tests/cart-quantity.spec.ts` | Changing a cart line's quantity (Module 4)               |
+| `docs/checkout-map.md`        | The checkout flow, its controls' locators (Modules 3, 4) |
+| `docs/locator-strategy.md`    | Finding elements and acting on them (Module 4)           |
+| `playwright.config.ts`        | Where the tests are, the shop's address, the language    |
+| `package.json`                | The packages the suite needs, at fixed versions          |
+| `package-lock.json`           | The exact version of every package, theirs included      |
+| `tsconfig.json`               | How TypeScript checks the test code                      |
+| `.nvmrc`                      | The Node.js version the suite is written for: 24         |
+| `.gitignore`                  | What Git leaves out: what the commands below make        |
 
 The commands below make the rest on your computer, and Git leaves
 it out:
