@@ -24,6 +24,7 @@ These files are in the repository, so every copy has them:
 | `package.json`                | The packages the suite needs, at fixed versions          |
 | `package-lock.json`           | The exact version of every package, theirs included      |
 | `tsconfig.json`               | How TypeScript checks the test code                      |
+| `.oxlintrc.json`              | The lint rules: every promise is awaited (Module 5)      |
 | `.nvmrc`                      | The Node.js version the suite is written for: 24         |
 | `.gitignore`                  | What Git leaves out: what the commands below make        |
 
@@ -75,9 +76,10 @@ asks for your password to do it.
 npx playwright test
 ```
 
-`npx tsc --noEmit` checks the test code without running it, and
-`npm run check` runs both. It also fails when a test file still holds
-a `test.only` (lesson 2.4 explains why).
+`npx tsc --noEmit` checks the test code without running it.
+`npm run lint` reads it for a step nobody awaits (lesson 5.1
+explains why). `npm run check` runs all three. It also fails when a
+test file still holds a `test.only` (lesson 2.4 explains why).
 
 ## One tag per module
 
@@ -90,6 +92,7 @@ your work with the course's at the same point:
 | `m02` | Module 2, The Anatomy of a Test   |
 | `m03` | Module 3, The Web, for Automation |
 | `m04` | Module 4, Locators and Actions    |
+| `m05` | Module 5, Asynchrony and Waiting  |
 
 `git switch -c my-suite m01` above starts your own branch,
 `my-suite`, from the tag. Your work goes there, and `git diff m01`

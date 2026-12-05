@@ -4,11 +4,14 @@
   "type": "module",
   "scripts": {
     "test": "playwright test",
-    "check": "tsc --noEmit && playwright test --forbid-only"
+    "lint": "oxlint --type-aware",
+    "check": "tsc --noEmit && oxlint --type-aware && playwright test --forbid-only"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
     "@types/node": "24.10.1",
+    "oxlint": "1.96.0",
+    "oxlint-tsgolint": "7.0.2009",
     "typescript": "7.0.2"
   }
 }
