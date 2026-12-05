@@ -24,7 +24,7 @@ These files are in the repository, so every copy has them:
 | `package.json`                | The packages the suite needs, at fixed versions          |
 | `package-lock.json`           | The exact version of every package, theirs included      |
 | `tsconfig.json`               | How TypeScript checks the test code                      |
-| `.oxlintrc.json`              | The lint rules: every promise is awaited (Module 5)      |
+| `.oxlintrc.json`              | Lint rules: awaited promises, no fixed sleep (Module 5)  |
 | `.nvmrc`                      | The Node.js version the suite is written for: 24         |
 | `.gitignore`                  | What Git leaves out: what the commands below make        |
 
@@ -78,8 +78,9 @@ npx playwright test
 
 `npx tsc --noEmit` checks the test code without running it.
 `npm run lint` reads it for a step nobody awaits (lesson 5.1
-explains why). `npm run check` runs all three. It also fails when a
-test file still holds a `test.only` (lesson 2.4 explains why).
+explains why) and for a fixed sleep (lesson 5.4 explains why).
+`npm run check` runs all three. It also fails when a test file still
+holds a `test.only` (lesson 2.4 explains why).
 
 ## One tag per module
 

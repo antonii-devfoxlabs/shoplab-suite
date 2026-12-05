@@ -2,6 +2,20 @@
   "options": { "typeAware": true },
   "rules": {
     "typescript/no-floating-promises": "error",
-    "typescript/no-misused-promises": "error"
+    "typescript/no-misused-promises": "error",
+    "no-restricted-properties": [
+      "error",
+      {
+        "property": "waitForTimeout",
+        "message": "A fixed sleep waits for time, not for the page. Wait on a condition."
+      }
+    ],
+    "no-restricted-globals": [
+      "error",
+      {
+        "name": "setTimeout",
+        "message": "A fixed sleep waits for time, not for the page. Wait on a condition."
+      }
+    ]
   }
 }
