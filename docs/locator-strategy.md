@@ -19,8 +19,19 @@ users see no change.
 4. **CSS or XPath**: nothing above works. Keep it short, on a fact a
    person wrote.
 
-Never a generated class name (`.slcJ-G_button`), a full path
-(`/html/body/…`), or picking one of many by its position.
+Never a generated class name (`.slcJ-G_button`) or a full path
+(`/html/body/…`).
+
+## One of many
+
+When a search finds a list of alike elements, such as cards or the
+rows of a table, reach the one you mean by what it holds:
+
+1. **`filter`** the list by its text (`hasText`) or by an element
+   inside it (`has`).
+2. **Chain** the next search onto it, so it looks only inside.
+3. **Position** (`first`, `last`, `nth`) only when the order is
+   what the test checks.
 
 ## The test-id contract
 

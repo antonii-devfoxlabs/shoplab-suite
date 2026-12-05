@@ -15,7 +15,7 @@ These files are in the repository, so every copy has them:
 
 | Path                       | What                                                  |
 | -------------------------- | ----------------------------------------------------- |
-| `tests/cart.spec.ts`       | The ready-made test: adding a product to the cart     |
+| `tests/cart.spec.ts`       | The cart badge and the cart lines (Modules 1, 4)      |
 | `tests/catalogue.spec.ts`  | Six catalogue tests, one per behaviour (Modules 2, 4) |
 | `docs/checkout-map.md`     | The checkout flow, mapped in DevTools (Module 3)      |
 | `docs/locator-strategy.md` | How the suite finds elements (Module 4)               |
