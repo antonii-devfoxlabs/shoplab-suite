@@ -9,7 +9,9 @@ test.describe("the category list", () => {
     await page.getByLabel("Category").selectOption("Travel");
 
     // Assert
-    await expect(page.getByTestId("catalogue-heading")).toHaveText("Travel");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Travel",
+    );
   });
 
   test("choosing Travel shows 7 products", async ({ page }) => {
@@ -41,7 +43,7 @@ test.describe("the pages of results", () => {
     await page.goto("/catalogue");
 
     // Act
-    await page.getByTestId("catalogue-page-2").click();
+    await page.getByRole("link", { name: "2", exact: true }).click();
 
     // Assert
     await expect(page).toHaveURL("/catalogue?page=2");
@@ -64,5 +66,20 @@ test.describe("the product cards", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "Cable Organizer",
     );
+  });
+
+  test("opening Cable Organizer shows its price", async ({ page }) => {
+    // Arrange
+    await page.goto("/catalogue");
+
+    // Act
+    await page
+      .getByRole("listitem")
+      .filter({ hasText: "Cable Organizer" })
+      .getByRole("link")
+      .click();
+
+    // Assert
+    await expect(page.getByTestId("product-price")).toHaveText("€9.99");
   });
 });
