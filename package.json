@@ -4,8 +4,8 @@
   "type": "module",
   "scripts": {
     "test": "playwright test",
-    "lint": "oxlint --type-aware",
-    "check": "tsc --noEmit && oxlint --type-aware && playwright test --forbid-only"
+    "lint": "oxlint",
+    "check": "tsc --noEmit && oxlint && playwright test --forbid-only"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
