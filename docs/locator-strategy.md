@@ -5,31 +5,38 @@ keeps with ShopLab's developers. Every new locator follows it.
 
 ## The order of preference
 
-Start at the top. Step down a rung only when the rung above cannot
-find exactly one element by a fact that stays the same while users
-see no change.
+Start at the top. Step down a rung only for a reason: the rung above
+cannot find exactly one element by a fact that stays the same while
+users see no change.
 
 1. **`getByRole`**, with a name where it has one: every control a
-   user acts on, every heading.
-2. **`getByLabel`, `getByText`, `getByAltText`**: a field by its
-   label, words, a picture.
+   user acts on, every heading. For a field, `getByLabel` is the
+   same search, by the field's name.
+2. **`getByLabel`, `getByText`, `getByAltText`**: an element with no
+   role, by its label, its words or its picture. `getByPlaceholder`
+   only for a field with no label, `getByTitle` last.
 3. **`getByTestId`**: a value the test checks, such as a price.
 4. **CSS or XPath**: nothing above works. Keep it short, on a fact a
    person wrote.
 
 Never a generated class name (`.slcJ-G_button`), a full path
-(`/html/body/…`), or `.first()` to pick one of many.
+(`/html/body/…`), or picking one of many by its position.
 
 ## The test-id contract
 
 What the suite expects of every `data-testid` in ShopLab:
 
-1. **Named by a pattern**: the page, the part, the thing, in lower
-   case, joined by hyphens: `cart-promo-apply`. An element that
-   repeats adds its record's id: `cart-line-10-quantity`.
+1. **Named by a pattern**: the page, the part where the page has
+   more than one, the thing, in lower case, joined by hyphens:
+   `cart-promo-apply`, `product-price`. An element that repeats adds
+   its record's id: `cart-line-10-quantity`.
 2. **Unique**: one element on the page carries it.
 3. **Stable**: a person writes it. No build tool makes it, and new
    words or new styles do not change it.
 4. **Changed with the tests**: a rename or a removal is announced to
-   the testers and lands together with the tests that use it.
-5. **In every build the tests run against**, production included.
+   the testers and arrives in the same change as the tests.
+5. **In every build the tests run against**, including production.
+
+The contract asks for a test id only where the third rung needs one,
+not on every element. When the suite needs one that does not exist,
+it asks the developers instead of writing a CSS selector around it.
