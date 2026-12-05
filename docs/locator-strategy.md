@@ -9,12 +9,13 @@ Start at the top. Step down a rung only when the rung above cannot
 find exactly one element by a fact that stays the same while users
 see no change.
 
-| Rung | Locator                                   | Use it for                                     |
-| ---- | ----------------------------------------- | ---------------------------------------------- |
-| 1    | `getByRole`, with a name where it has one | Every control a user acts on, every heading    |
-| 2    | `getByLabel`, `getByText`, `getByAltText` | A field by its label, words, a picture         |
-| 3    | `getByTestId`                             | A value the test checks, such as a price       |
-| 4    | CSS or XPath                              | Nothing above works: short, on a stable fact   |
+1. **`getByRole`**, with a name where it has one: every control a
+   user acts on, every heading.
+2. **`getByLabel`, `getByText`, `getByAltText`**: a field by its
+   label, words, a picture.
+3. **`getByTestId`**: a value the test checks, such as a price.
+4. **CSS or XPath**: nothing above works. Keep it short, on a fact a
+   person wrote.
 
 Never a generated class name (`.slcJ-G_button`), a full path
 (`/html/body/…`), or `.first()` to pick one of many.
