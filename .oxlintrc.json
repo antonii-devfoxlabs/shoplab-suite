@@ -7,14 +7,14 @@
       "error",
       {
         "property": "waitForTimeout",
-        "message": "A fixed sleep waits for time, not for the page. Wait on a condition."
+        "message": "A fixed sleep waits for time. Wait on a condition."
       }
     ],
     "no-restricted-globals": [
       "error",
       {
         "name": "setTimeout",
-        "message": "A fixed sleep waits for time, not for the page. Wait on a condition."
+        "message": "A fixed sleep waits for time. Wait on a condition."
       }
     ]
   }
