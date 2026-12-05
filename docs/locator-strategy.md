@@ -24,8 +24,8 @@ Never a generated class name (`.slcJ-G_button`) or a full path
 
 ## One of many
 
-When a search finds a list of alike elements, such as cards or the
-rows of a table, reach the one you mean by what it holds:
+When a search finds many elements that look alike, such as cards or
+the rows of a table, reach the one you mean by what it holds:
 
 1. **`filter`** the list by its text (`hasText`) or by an element
    inside it (`has`).
