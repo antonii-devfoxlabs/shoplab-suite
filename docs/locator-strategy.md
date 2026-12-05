@@ -1,7 +1,8 @@
-# How this suite finds elements
+# How this suite finds elements and acts on them
 
-The locator strategy of this suite, and the test-id contract it
-keeps with ShopLab's developers. Every new locator follows it.
+The locator strategy of this suite, how it acts on elements, and the
+test-id contract it keeps with ShopLab's developers. Every new locator
+and action follows it.
 
 ## The order of preference
 
@@ -62,6 +63,23 @@ runs. Never rest a locator on one of them.
    test runs in one language, set in `playwright.config.ts`:
    American English, `en-US`. A test of another language sets its
    own.
+
+## Acting on elements
+
+Every action goes through the page the way a user's does.
+
+1. **The user's own action**: `click`, `fill`, `press`,
+   `selectOption`, `check`, `hover`, `dragTo`. Playwright first checks
+   that a user could act, then uses a real mouse or keyboard.
+2. **Never `force: true`**: it skips the checks, but the press still
+   lands on whatever is on top. The test fails later, far from the
+   cause.
+3. **Never a scripted action**: no `dispatchEvent`, no `click()` run
+   inside `evaluate`. It reaches an element no user can reach, so the
+   test can pass while users are stuck.
+4. **Blocked?** First do what a user must do: accept the banner, open
+   the menu. If no user can get past it either, the red run is right:
+   report it.
 
 ## The test-id contract
 
