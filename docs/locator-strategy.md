@@ -33,6 +33,19 @@ the rows of a table, reach the one you mean by what it holds:
 3. **Position** (`first`, `last`, `nth`) only when the order is
    what the test checks.
 
+## Boundaries
+
+A locator searches one page or frame, and the open shadow roots
+inside it.
+
+1. **Shadow DOM**: every locator but XPath reaches into an open
+   shadow root. A closed one hides its elements from every locator:
+   ask the developers to make it open in every build the tests run
+   against.
+2. **Frames**: find the `<iframe>` by the strategy, then search
+   inside it with `contentFrame()`. A frame inside a frame takes
+   one `contentFrame()` for each frame.
+
 ## The test-id contract
 
 What the suite expects of every `data-testid` in ShopLab:
