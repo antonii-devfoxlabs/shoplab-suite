@@ -46,6 +46,23 @@ inside it.
    inside it with `contentFrame()`. A frame inside a frame takes
    one `contentFrame()` for each frame.
 
+## Dynamic pages
+
+Some facts are made by the page, new on each run or while the test
+runs. Never rest a locator on one of them.
+
+1. **Generated ids**: an id made from data or by the framework, such
+   as `quantity-525`, is new on the next run. Find the element by
+   the order of preference, never by that id.
+2. **Virtualised lists**: a list that draws only the rows in its
+   window has no other rows on the page. Bring a row into the window
+   as a user does, by searching or scrolling, before you look for
+   it. Never count the rows to count the list.
+3. **Translated text**: the words change with the language. Every
+   test runs in one language, set in `playwright.config.ts`:
+   American English, `en-US`. A test of another language sets its
+   own.
+
 ## The test-id contract
 
 What the suite expects of every `data-testid` in ShopLab:

@@ -19,7 +19,7 @@ These files are in the repository, so every copy has them:
 | `tests/catalogue.spec.ts`  | Six catalogue tests, one per behaviour (Modules 2, 4) |
 | `docs/checkout-map.md`     | The checkout flow, mapped in DevTools (Module 3)      |
 | `docs/locator-strategy.md` | How the suite finds elements (Module 4)               |
-| `playwright.config.ts`     | Where the tests are, and the shop's address           |
+| `playwright.config.ts`     | Where the tests are, the shop's address, the language |
 | `package.json`             | The packages the suite needs, at fixed versions       |
 | `package-lock.json`        | The exact version of every package, theirs included   |
 | `tsconfig.json`            | How TypeScript checks the test code                   |
