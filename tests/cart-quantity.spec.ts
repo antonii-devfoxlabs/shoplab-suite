@@ -20,13 +20,20 @@ test.describe("the cart quantity", () => {
 
     // Act
     await page.getByLabel("Quantity of Desk Mat").fill("2");
+    const updateAnswered = page.waitForResponse(
+      (response) =>
+        response.request().method() === "PATCH" &&
+        response.url().includes("/api/v1/cart/items/"),
+    );
     await page
       .getByRole("row")
       .filter({ hasText: "Desk Mat" })
       .getByRole("button", { name: "Update" })
       .click();
+    const updateResponse = await updateAnswered;
 
     // Assert
+    expect(updateResponse.status()).toBe(200);
     const deskMatTotal = page.getByTestId("cart-line-11-total");
     await expect(deskMatTotal).toHaveText("€44.00");
   });
