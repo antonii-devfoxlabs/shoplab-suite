@@ -28,11 +28,12 @@ These files are in the repository, so every copy has them:
 | `tests/ui/account.spec.ts`       | Pages of a signed-in customer, from that save (Modules 7, 8)         |
 | `tests/ui/checkout.spec.ts`      | The checkout form: an order, and every required field (Modules 7, 8) |
 | `pages/catalogue-page.ts`        | The catalogue page object: its parts and actions (Module 8)          |
+| `pages/product-page.ts`          | The product page object: its parts and actions (Module 8)            |
 | `components/site-header.ts`      | The header: its links and the cart badge (Module 8)                  |
 | `components/cart-table.ts`       | The cart table: each product's row and its actions (Module 8)        |
 | `helpers/customers.ts`           | Shared steps: sign up a customer, cancel their orders (Module 8)     |
 | `helpers/cart.ts`                | Shared steps: put a product in the cart (Module 8)                   |
-| `fixtures/shop.ts`               | Shared fixtures: the open catalogue, the header (Module 8)           |
+| `fixtures/shop.ts`               | Fixtures: the open catalogue, product page and header (Module 8)     |
 | `docs/checkout-map.md`           | The checkout flow, its controls' locators (Modules 3, 4)             |
 | `docs/locator-strategy.md`       | Finding elements and acting on them (Module 4)                       |
 | `playwright.config.ts`           | Test folder, shop address from a setting, language, deadlines        |

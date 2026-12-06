@@ -1,17 +1,17 @@
 import { test, expect } from "../../fixtures/shop.ts";
 import { CartTable } from "../../components/cart-table.ts";
+import { ProductPage } from "../../pages/product-page.ts";
 
 test.describe("the product page", () => {
   test(
     "choosing 3 Desk Mats makes the badge say 3",
     { tag: "@SL-4" },
-    async ({ page, header }) => {
+    async ({ productPage, header }) => {
       // Arrange
-      await page.goto("/products/11");
+      await productPage.goto(11);
 
       // Act
-      await page.getByLabel("Quantity").fill("3");
-      await page.getByRole("button", { name: "Add to Cart" }).click();
+      await productPage.addToCart(3);
 
       // Assert
       await expect(header.cartCount).toHaveText("3");
@@ -21,9 +21,9 @@ test.describe("the product page", () => {
   test(
     "adding Desk Mat puts one line in the cart",
     { tag: "@SL-4" },
-    async ({ page }) => {
+    async ({ page, productPage }) => {
       // Arrange
-      await page.goto("/products/11");
+      await productPage.goto(11);
 
       // Act
       const addAnswered = page.waitForResponse(
@@ -31,7 +31,7 @@ test.describe("the product page", () => {
           response.request().method() === "POST" &&
           response.url().includes("/api/v1/cart/items"),
       );
-      await page.getByRole("button", { name: "Add to Cart" }).click();
+      await productPage.addToCart(1);
       const addResponse = await addAnswered;
       await page.goto("/cart");
 
@@ -51,7 +51,7 @@ test.describe("the product page", () => {
     const productTab = await tabOpened;
 
     // Assert
-    const heading = productTab.getByRole("heading", { level: 1 });
-    await expect(heading).toHaveText("Desk Mat");
+    const productInTab = new ProductPage(productTab);
+    await expect(productInTab.heading).toHaveText("Desk Mat");
   });
 });
