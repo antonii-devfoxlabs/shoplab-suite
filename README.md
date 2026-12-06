@@ -18,6 +18,7 @@ These files are in the repository, so every copy has them:
 | `tests/cart.spec.ts`          | The cart badge and the cart lines (Modules 1, 4)           |
 | `tests/catalogue.spec.ts`     | Seven catalogue tests, one per behaviour (Modules 2, 4, 5) |
 | `tests/cart-quantity.spec.ts` | Changing a cart line's quantity (Modules 4, 5)             |
+| `tests/product-page.spec.ts`  | The product page: badge, cart, new tab (Module 5)          |
 | `docs/checkout-map.md`        | The checkout flow, its controls' locators (Modules 3, 4)   |
 | `docs/locator-strategy.md`    | Finding elements and acting on them (Module 4)             |
 | `playwright.config.ts`        | Test folder, shop address, language, deadlines             |

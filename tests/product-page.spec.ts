@@ -1,0 +1,54 @@
+import { test, expect } from "@playwright/test";
+
+test.describe("the product page", () => {
+  test("choosing 3 Desk Mats makes the badge say 3", async ({ page }) => {
+    // Arrange
+    await page.goto("/products/11");
+
+    // Act
+    await page.getByLabel("Quantity").fill("3");
+    await page.getByRole("button", { name: "Add to Cart" }).click();
+
+    // Assert
+    const badge = page.getByLabel("items in the cart");
+    await expect(badge).toHaveText("3");
+  });
+
+  test("adding Desk Mat puts one line in the cart", async ({ page }) => {
+    // Arrange
+    await page.goto("/products/11");
+
+    // Act
+    const addAnswered = page.waitForResponse(
+      (response) =>
+        response.request().method() === "POST" &&
+        response.url().includes("/api/v1/cart/items"),
+    );
+    await page.getByRole("button", { name: "Add to Cart" }).click();
+    const addResponse = await addAnswered;
+    await page.goto("/cart");
+
+    // Assert
+    expect(addResponse.status()).toBe(201);
+    const deskMatRows = page.getByRole("row").filter({ hasText: "Desk Mat" });
+    await expect(deskMatRows).toHaveCount(1);
+  });
+
+  test("Desk Mat opens in a new tab", async ({ page, context }) => {
+    // Arrange
+    await page.goto("/catalogue");
+
+    // Act
+    const tabOpened = context.waitForEvent("page");
+    await page
+      .getByRole("listitem")
+      .filter({ hasText: "Desk Mat" })
+      .getByRole("link")
+      .click({ modifiers: ["ControlOrMeta"] });
+    const productTab = await tabOpened;
+
+    // Assert
+    const heading = productTab.getByRole("heading", { level: 1 });
+    await expect(heading).toHaveText("Desk Mat");
+  });
+});
