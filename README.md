@@ -25,6 +25,7 @@ These files are in the repository, so every copy has them:
 | `tests/sign-up.spec.ts`       | Signing up a new customer with unique data (Module 7)            |
 | `tests/auth.setup.ts`         | One shared customer, signed up or in, and saved (Module 7)       |
 | `tests/account.spec.ts`       | Pages of a signed-in customer, from that save (Module 7)         |
+| `tests/checkout.spec.ts`      | The checkout form: an order, and every required field (Module 7) |
 | `docs/checkout-map.md`        | The checkout flow, its controls' locators (Modules 3, 4)         |
 | `docs/locator-strategy.md`    | Finding elements and acting on them (Module 4)                   |
 | `playwright.config.ts`        | Test folder, shop address from a setting, language, deadlines    |
