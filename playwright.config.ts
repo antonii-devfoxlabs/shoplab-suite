@@ -17,6 +17,10 @@ export default defineConfig({
     locale: "en-US",
     actionTimeout: 10_000,
     navigationTimeout: 15_000,
+    // Keep evidence of failed tests only: a screenshot of the last page
+    // and a trace of every step. A test that passes leaves nothing.
+    screenshot: "only-on-failure",
+    trace: "retain-on-failure",
   },
   projects: [
     {
