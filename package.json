@@ -5,13 +5,16 @@
   "scripts": {
     "test": "playwright test",
     "lint": "oxlint",
-    "check": "tsc --noEmit && oxlint && playwright test --forbid-only"
+    "format": "prettier --write .",
+    "check:code": "tsc --noEmit && oxlint && prettier --check .",
+    "check": "npm run check:code && playwright test --forbid-only"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
     "@types/node": "24.10.1",
     "oxlint": "1.96.0",
     "oxlint-tsgolint": "7.0.2009",
+    "prettier": "3.10.2",
     "typescript": "7.0.2"
   }
 }
