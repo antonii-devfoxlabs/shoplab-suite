@@ -107,9 +107,9 @@ holds a `test.only` (lesson 2.4 explains why).
 
 ## How the suite is laid out
 
-Every new file and test follows these rules, so anyone can find it,
-read what it is from its name, and run it with the tests like it
-(Module 8).
+Every new file and test follows these rules (Module 8). Then anyone
+can find it, tell what it is from its name, and run it with the tests
+like it.
 
 **Folders**
 
@@ -136,12 +136,13 @@ read what it is from its name, and run it with the tests like it
 
 **Tags**
 
-- A test that checks a rule of a ShopLab story carries the story's
-  id as a tag: `@SL-4`. The stories are on the shop's page
+- A test that checks a ShopLab story carries the story's id as a
+  tag: `@SL-4`. The stories are on the shop's page
   `/docs/requirements`.
 - When every test of a group checks one story, the group carries
-  the tag, once.
-- A test that checks no story's rule carries no tag.
+  the tag, once. A test in that group that also checks another
+  story carries that story's tag too.
+- A test that checks no story carries no tag.
 - `npx playwright test --grep "@SL-4"` runs the tests of one story.
 
 ## One Git tag per module
