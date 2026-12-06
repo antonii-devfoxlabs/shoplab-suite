@@ -33,10 +33,30 @@ async function placeOrder(request: APIRequestContext, phone: string) {
 }
 
 test.describe("the orders API", () => {
-  test("a new customer has no orders yet", async ({ request }) => {
-    // Arrange
-    await signUpCustomer(request);
+  // The email of this test's customer, set by the setup
+  let email: string;
 
+  test.beforeEach(async ({ request }) => {
+    // Setup: a new customer, signed in, with no orders
+    email = await signUpCustomer(request);
+  });
+
+  test.afterEach(async ({ request }) => {
+    // Teardown: cancel every order the test left open
+    const response = await request.get("/api/v1/orders");
+    expect(response.status()).toBe(200);
+    const body = await response.json();
+    for (const order of body.orders) {
+      if (order.canCancel) {
+        const cancelled = await request.post(
+          `/api/v1/orders/${order.id}/cancel`,
+        );
+        expect(cancelled.status()).toBe(200);
+      }
+    }
+  });
+
+  test("a new customer has no orders yet", async ({ request }) => {
     // Act
     const response = await request.get("/api/v1/orders");
 
@@ -50,7 +70,6 @@ test.describe("the orders API", () => {
     request,
   }) => {
     // Arrange
-    const email = await signUpCustomer(request);
     await request.post("/api/v1/auth/sign-out");
 
     // Act
@@ -66,7 +85,6 @@ test.describe("the orders API", () => {
 
   test("a placed order can be read back", async ({ request }) => {
     // Arrange
-    await signUpCustomer(request);
     const added = await request.post("/api/v1/cart/items", {
       data: { productId: 11, quantity: 1 },
     });
@@ -87,15 +105,10 @@ test.describe("the orders API", () => {
       status: "processing",
       lines: [{ productName: "Desk Mat", quantity: 1 }],
     });
-
-    // Clean up
-    const cancelled = await request.post(`/api/v1/orders/${orderId}/cancel`);
-    expect(cancelled.status()).toBe(200);
   });
 
   test("cancelling a new order marks it cancelled", async ({ request }) => {
     // Arrange
-    await signUpCustomer(request);
     const added = await request.post("/api/v1/cart/items", {
       data: { productId: 11, quantity: 1 },
     });

@@ -21,7 +21,7 @@ These files are in the repository, so every copy has them:
 | `tests/product-page.spec.ts`  | The product page: badge, cart, new tab (Module 5)          |
 | `tests/catalogue-api.spec.ts` | The products API: search, with no browser (Module 6)       |
 | `tests/cart-api.spec.ts`      | The cart API: add, change, remove; out of stock (Module 6) |
-| `tests/orders-api.spec.ts`    | The orders API: place, read, cancel; refusals (Module 6)   |
+| `tests/orders-api.spec.ts`    | The orders API: place, read, cancel; hooks (Modules 6, 7)  |
 | `docs/checkout-map.md`        | The checkout flow, its controls' locators (Modules 3, 4)   |
 | `docs/locator-strategy.md`    | Finding elements and acting on them (Module 4)             |
 | `playwright.config.ts`        | Test folder, shop address, language, deadlines             |
@@ -91,14 +91,15 @@ holds a `test.only` (lesson 2.4 explains why).
 The suite is tagged at the end of each module, so you can compare
 your work with the course's at the same point:
 
-| Tag   | The suite at the end of           |
-| ----- | --------------------------------- |
-| `m01` | Module 1, What Automation Is For  |
-| `m02` | Module 2, The Anatomy of a Test   |
-| `m03` | Module 3, The Web, for Automation |
-| `m04` | Module 4, Locators and Actions    |
-| `m05` | Module 5, Asynchrony and Waiting  |
-| `m06` | Module 6, API Tests               |
+| Tag   | The suite at the end of              |
+| ----- | ------------------------------------ |
+| `m01` | Module 1, What Automation Is For     |
+| `m02` | Module 2, The Anatomy of a Test      |
+| `m03` | Module 3, The Web, for Automation    |
+| `m04` | Module 4, Locators and Actions       |
+| `m05` | Module 5, Asynchrony and Waiting     |
+| `m06` | Module 6, API Tests                  |
+| `m07` | Module 7, State, Setup and Test Data |
 
 `git switch -c my-suite m01` above starts your own branch,
 `my-suite`, from the tag. Your work goes there, and `git diff m01`
