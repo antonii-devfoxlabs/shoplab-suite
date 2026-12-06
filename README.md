@@ -13,27 +13,27 @@ Every test here passes on ShopLab build 1.0.
 
 These files are in the repository, so every copy has them:
 
-| Path                          | What                                                       |
-| ----------------------------- | ---------------------------------------------------------- |
-| `tests/cart.spec.ts`          | The cart: badge, lines, a failed load (Modules 1, 4, 6)    |
-| `tests/catalogue.spec.ts`     | The catalogue; a shop that fails (Modules 2, 4, 5, 6)      |
-| `tests/cart-quantity.spec.ts` | Changing a cart line's quantity (Modules 4, 5)             |
-| `tests/product-page.spec.ts`  | The product page: badge, cart, new tab (Module 5)          |
-| `tests/catalogue-api.spec.ts` | The products API: search, with no browser (Module 6)       |
-| `tests/cart-api.spec.ts`      | The cart API: add, change, remove; out of stock (Module 6) |
-| `tests/orders-api.spec.ts`    | Orders API: place, read, cancel; a fixture (Modules 6, 7)  |
-| `tests/sign-up.spec.ts`       | Signing up a new customer with unique data (Module 7)      |
-| `tests/auth.setup.ts`         | One shared customer, signed up and saved (Module 7)        |
-| `tests/account.spec.ts`       | Pages of a signed-in customer, from that save (Module 7)   |
-| `docs/checkout-map.md`        | The checkout flow, its controls' locators (Modules 3, 4)   |
-| `docs/locator-strategy.md`    | Finding elements and acting on them (Module 4)             |
-| `playwright.config.ts`        | Test folder, shop address, language, deadlines             |
-| `package.json`                | The packages the suite needs, at fixed versions            |
-| `package-lock.json`           | The exact version of every package, theirs included        |
-| `tsconfig.json`               | How TypeScript checks the test code                        |
-| `.oxlintrc.json`              | Lint rules: awaited promises, no fixed sleep (Module 5)    |
-| `.nvmrc`                      | The Node.js version the suite is written for: 24           |
-| `.gitignore`                  | What Git leaves out: what the commands below make          |
+| Path                          | What                                                           |
+| ----------------------------- | -------------------------------------------------------------- |
+| `tests/cart.spec.ts`          | The cart: badge, lines, a failed load (Modules 1, 4, 6)        |
+| `tests/catalogue.spec.ts`     | The catalogue; a shop that fails (Modules 2, 4, 5, 6)          |
+| `tests/cart-quantity.spec.ts` | Changing a cart line's quantity (Modules 4, 5)                 |
+| `tests/product-page.spec.ts`  | The product page: badge, cart, new tab (Module 5)              |
+| `tests/catalogue-api.spec.ts` | The products API: search, with no browser (Module 6)           |
+| `tests/cart-api.spec.ts`      | The cart API: add, change, remove; out of stock (Module 6)     |
+| `tests/orders-api.spec.ts`    | Orders API: place, read, cancel; the phone rule (Modules 6, 7) |
+| `tests/sign-up.spec.ts`       | Signing up a new customer with unique data (Module 7)          |
+| `tests/auth.setup.ts`         | One shared customer, signed up and saved (Module 7)            |
+| `tests/account.spec.ts`       | Pages of a signed-in customer, from that save (Module 7)       |
+| `docs/checkout-map.md`        | The checkout flow, its controls' locators (Modules 3, 4)       |
+| `docs/locator-strategy.md`    | Finding elements and acting on them (Module 4)                 |
+| `playwright.config.ts`        | Test folder, shop address, language, deadlines                 |
+| `package.json`                | The packages the suite needs, at fixed versions                |
+| `package-lock.json`           | The exact version of every package, theirs included            |
+| `tsconfig.json`               | How TypeScript checks the test code                            |
+| `.oxlintrc.json`              | Lint rules: awaited promises, no fixed sleep (Module 5)        |
+| `.nvmrc`                      | The Node.js version the suite is written for: 24               |
+| `.gitignore`                  | What Git leaves out: what the commands below make              |
 
 The commands below make the rest on your computer, and Git leaves
 it out:

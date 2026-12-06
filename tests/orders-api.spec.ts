@@ -165,60 +165,83 @@ test.describe("the orders API", () => {
   });
 });
 
+// The phone rule of SL-7: 7 to 15 digits; spaces and + ( ) - are
+// allowed. One value from each class, and the values at its edges.
+const acceptedPhones = [
+  { phone: "1234567", why: "7 digits, the fewest" },
+  { phone: "123456789012345", why: "15 digits, the most" },
+  { phone: "+44 20 7946 0000", why: "spaces and a plus sign" },
+];
+
+const refusedPhones = [
+  { phone: "123456", why: "6 digits, one too few" },
+  { phone: "1234567890123456", why: "16 digits, one too many" },
+  { phone: "020.7946.0000", why: "a dot, which is not allowed" },
+  { phone: "", why: "an empty phone" },
+];
+
+test.describe("the phone rule at checkout", () => {
+  for (const phoneCase of acceptedPhones) {
+    test(`accepts ${phoneCase.why}: "${phoneCase.phone}"`, async ({
+      customer,
+    }) => {
+      // Arrange
+      const added = await customer.request.post("/api/v1/cart/items", {
+        data: { productId: 11, quantity: 1 },
+      });
+      expect(added.status()).toBe(201);
+
+      // Act
+      const placed = await placeOrder(
+        customer.request,
+        checkoutDetails({ phone: phoneCase.phone }),
+      );
+
+      // Assert
+      expect(placed.status()).toBe(201);
+      const placedBody = await placed.json();
+      expect(placedBody.order.phone).toBe(phoneCase.phone);
+    });
+  }
+
+  for (const phoneCase of refusedPhones) {
+    test(`refuses ${phoneCase.why}: "${phoneCase.phone}"`, async ({
+      customer,
+    }) => {
+      // Arrange
+      const added = await customer.request.post("/api/v1/cart/items", {
+        data: { productId: 11, quantity: 1 },
+      });
+      expect(added.status()).toBe(201);
+      const addedBody = await added.json();
+      const itemId = addedBody.cart.lines[0].itemId;
+
+      // Act
+      const placed = await placeOrder(
+        customer.request,
+        checkoutDetails({ phone: phoneCase.phone }),
+      );
+
+      // Assert
+      expect(placed.status()).toBe(400);
+      const body = await placed.json();
+      expect(body.error.code).toBe("validation_failed");
+      expect(body.error.fields).toEqual({ phone: expect.any(String) });
+      const orders = await customer.request.get("/api/v1/orders");
+      expect(orders.status()).toBe(200);
+      const ordersBody = await orders.json();
+      expect(ordersBody.orders).toEqual([]);
+
+      // Clean up
+      const removed = await customer.request.delete(
+        `/api/v1/cart/items/${itemId}`,
+      );
+      expect(removed.status()).toBe(200);
+    });
+  }
+});
+
 test.describe("what the orders API refuses", () => {
-  test("a phone with 6 digits is refused, and no order is placed", async ({
-    customer,
-  }) => {
-    // Arrange
-    const added = await customer.request.post("/api/v1/cart/items", {
-      data: { productId: 11, quantity: 1 },
-    });
-    expect(added.status()).toBe(201);
-    const addedBody = await added.json();
-    const itemId = addedBody.cart.lines[0].itemId;
-
-    // Act
-    const placed = await placeOrder(
-      customer.request,
-      checkoutDetails({ phone: "123456" }),
-    );
-
-    // Assert
-    expect(placed.status()).toBe(400);
-    const body = await placed.json();
-    expect(body.error.code).toBe("validation_failed");
-    expect(body.error.fields).toEqual({ phone: expect.any(String) });
-    const orders = await customer.request.get("/api/v1/orders");
-    expect(orders.status()).toBe(200);
-    const ordersBody = await orders.json();
-    expect(ordersBody.orders).toEqual([]);
-
-    // Clean up
-    const removed = await customer.request.delete(
-      `/api/v1/cart/items/${itemId}`,
-    );
-    expect(removed.status()).toBe(200);
-  });
-
-  test("a phone with 7 digits is accepted", async ({ customer }) => {
-    // Arrange
-    const added = await customer.request.post("/api/v1/cart/items", {
-      data: { productId: 11, quantity: 1 },
-    });
-    expect(added.status()).toBe(201);
-
-    // Act
-    const placed = await placeOrder(
-      customer.request,
-      checkoutDetails({ phone: "1234567" }),
-    );
-
-    // Assert
-    expect(placed.status()).toBe(201);
-    const placedBody = await placed.json();
-    expect(placedBody.order.phone).toBe("1234567");
-  });
-
   test("another customer cannot cancel the order", async ({ request }) => {
     // Arrange: Ana places an order, then a second customer signs up
     const email = await signUpCustomer(request);
