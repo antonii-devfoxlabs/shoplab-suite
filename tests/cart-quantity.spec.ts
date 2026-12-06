@@ -1,20 +1,14 @@
 import { test, expect } from "@playwright/test";
+import { CataloguePage } from "../pages/catalogue-page.ts";
 
 test.describe("the cart quantity", () => {
   test("changing Desk Mat to 2 doubles its total", async ({ page }) => {
     // Arrange
-    await page.goto("/catalogue");
-    await page
-      .getByRole("listitem")
-      .filter({ hasText: "Cable Organizer" })
-      .getByRole("button", { name: "Add to Cart" })
-      .click();
+    const catalogue = new CataloguePage(page);
+    await catalogue.goto();
+    await catalogue.addToCart("Cable Organizer");
     await expect(page.getByLabel("items in the cart")).toHaveText("1");
-    await page
-      .getByRole("listitem")
-      .filter({ hasText: "Desk Mat" })
-      .getByRole("button", { name: "Add to Cart" })
-      .click();
+    await catalogue.addToCart("Desk Mat");
     await expect(page.getByLabel("items in the cart")).toHaveText("2");
     await page.goto("/cart");
 

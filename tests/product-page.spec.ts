@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { CataloguePage } from "../pages/catalogue-page.ts";
 
 test.describe("the product page", () => {
   test("choosing 3 Desk Mats makes the badge say 3", async ({ page }) => {
@@ -36,14 +37,13 @@ test.describe("the product page", () => {
 
   test("Desk Mat opens in a new tab", async ({ page, context }) => {
     // Arrange
-    await page.goto("/catalogue");
+    const catalogue = new CataloguePage(page);
+    await catalogue.goto();
 
     // Act
     const tabOpened = context.waitForEvent("page");
-    await page
-      .getByRole("listitem")
-      .filter({ hasText: "Desk Mat" })
-      .getByRole("link")
+    await catalogue
+      .productLink("Desk Mat")
       .click({ modifiers: ["ControlOrMeta"] });
     const productTab = await tabOpened;
 

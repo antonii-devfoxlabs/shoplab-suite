@@ -15,10 +15,10 @@ These files are in the repository, so every copy has them:
 
 | Path                          | What                                                             |
 | ----------------------------- | ---------------------------------------------------------------- |
-| `tests/cart.spec.ts`          | The cart: badge, lines, a failed load (Modules 1, 4, 6)          |
-| `tests/catalogue.spec.ts`     | The catalogue; a shop that fails (Modules 2, 4, 5, 6)            |
-| `tests/cart-quantity.spec.ts` | Changing a cart line's quantity (Modules 4, 5)                   |
-| `tests/product-page.spec.ts`  | The product page: badge, cart, new tab (Module 5)                |
+| `tests/cart.spec.ts`          | The cart: badge, lines, a failed load (Modules 1, 4, 6, 8)       |
+| `tests/catalogue.spec.ts`     | The catalogue; a shop that fails (Modules 2, 4, 5, 6, 8)         |
+| `tests/cart-quantity.spec.ts` | Changing a cart line's quantity (Modules 4, 5, 8)                |
+| `tests/product-page.spec.ts`  | The product page: badge, cart, new tab (Modules 5, 8)            |
 | `tests/catalogue-api.spec.ts` | The products API: search, with no browser (Module 6)             |
 | `tests/cart-api.spec.ts`      | The cart API: add, change, remove; out of stock (Module 6)       |
 | `tests/orders-api.spec.ts`    | Orders API: place, read, cancel; the phone rule (Modules 6 to 8) |
@@ -26,13 +26,14 @@ These files are in the repository, so every copy has them:
 | `tests/auth.setup.ts`         | One shared customer, signed up or in, and saved (Module 7)       |
 | `tests/account.spec.ts`       | Pages of a signed-in customer, from that save (Module 7)         |
 | `tests/checkout.spec.ts`      | The checkout form: an order, and every required field (Module 7) |
+| `pages/catalogue-page.ts`     | The catalogue page object: its parts and actions (Module 8)      |
 | `docs/checkout-map.md`        | The checkout flow, its controls' locators (Modules 3, 4)         |
 | `docs/locator-strategy.md`    | Finding elements and acting on them (Module 4)                   |
 | `playwright.config.ts`        | Test folder, shop address from a setting, language, deadlines    |
 | `.env.example`                | The names of the settings, with no values (Module 7)             |
 | `package.json`                | The packages the suite needs, at fixed versions                  |
 | `package-lock.json`           | The exact version of every package, theirs included              |
-| `tsconfig.json`               | How TypeScript checks the test code                              |
+| `tsconfig.json`               | How TypeScript checks the test code and the page objects         |
 | `.oxlintrc.json`              | Lint rules: awaited promises, no fixed sleep (Module 5)          |
 | `.nvmrc`                      | The Node.js version the suite is written for: 24                 |
 | `.gitignore`                  | What Git leaves out: what the commands below make                |
