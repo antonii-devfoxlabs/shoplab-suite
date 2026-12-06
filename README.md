@@ -20,7 +20,7 @@ These files are in the repository, so every copy has them:
 | `tests/cart-quantity.spec.ts` | Changing a cart line's quantity (Module 4)               |
 | `docs/checkout-map.md`        | The checkout flow, its controls' locators (Modules 3, 4) |
 | `docs/locator-strategy.md`    | Finding elements and acting on them (Module 4)           |
-| `playwright.config.ts`        | Where the tests are, the shop's address, the language    |
+| `playwright.config.ts`        | Test folder, shop address, language, deadlines           |
 | `package.json`                | The packages the suite needs, at fixed versions          |
 | `package-lock.json`           | The exact version of every package, theirs included      |
 | `tsconfig.json`               | How TypeScript checks the test code                      |
