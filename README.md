@@ -21,7 +21,7 @@ These files are in the repository, so every copy has them:
 | `tests/product-page.spec.ts`  | The product page: badge, cart, new tab (Module 5)                |
 | `tests/catalogue-api.spec.ts` | The products API: search, with no browser (Module 6)             |
 | `tests/cart-api.spec.ts`      | The cart API: add, change, remove; out of stock (Module 6)       |
-| `tests/orders-api.spec.ts`    | Orders API: place, read, cancel; the phone rule (Modules 6, 7)   |
+| `tests/orders-api.spec.ts`    | Orders API: place, read, cancel; the phone rule (Modules 6 to 8) |
 | `tests/sign-up.spec.ts`       | Signing up a new customer with unique data (Module 7)            |
 | `tests/auth.setup.ts`         | One shared customer, signed up or in, and saved (Module 7)       |
 | `tests/account.spec.ts`       | Pages of a signed-in customer, from that save (Module 7)         |
@@ -103,15 +103,16 @@ holds a `test.only` (lesson 2.4 explains why).
 The suite is tagged at the end of each module, so you can compare
 your work with the course's at the same point:
 
-| Tag   | The suite at the end of              |
-| ----- | ------------------------------------ |
-| `m01` | Module 1, What Automation Is For     |
-| `m02` | Module 2, The Anatomy of a Test      |
-| `m03` | Module 3, The Web, for Automation    |
-| `m04` | Module 4, Locators and Actions       |
-| `m05` | Module 5, Asynchrony and Waiting     |
-| `m06` | Module 6, API Tests                  |
-| `m07` | Module 7, State, Setup and Test Data |
+| Tag   | The suite at the end of                               |
+| ----- | ----------------------------------------------------- |
+| `m01` | Module 1, What Automation Is For                      |
+| `m02` | Module 2, The Anatomy of a Test                       |
+| `m03` | Module 3, The Web, for Automation                     |
+| `m04` | Module 4, Locators and Actions                        |
+| `m05` | Module 5, Asynchrony and Waiting                      |
+| `m06` | Module 6, API Tests                                   |
+| `m07` | Module 7, State, Setup and Test Data                  |
+| `m08` | Module 8, Structure: Page Objects and Readable Suites |
 
 `git switch -c my-suite m01` above starts your own branch,
 `my-suite`, from the tag. Your work goes there, and `git diff m01`

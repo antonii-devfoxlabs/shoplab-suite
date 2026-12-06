@@ -4,6 +4,10 @@ import {
   type APIRequestContext,
 } from "@playwright/test";
 
+// The password of every customer this file signs up. A test that
+// signs in again reads it from here, so the copies cannot drift apart.
+const customerPassword = "practice-only";
+
 // Signs up a new invented customer. The shop signs them in at once.
 async function signUpCustomer(request: APIRequestContext) {
   const email = `ana.${crypto.randomUUID()}@example.com`;
@@ -12,7 +16,7 @@ async function signUpCustomer(request: APIRequestContext) {
       firstName: "Ana",
       lastName: "Lopez",
       email,
-      password: "practice-only",
+      password: customerPassword,
     },
   });
   expect(response.status()).toBe(201);
@@ -102,7 +106,7 @@ test.describe("the orders API", () => {
 
     // Act
     const signIn = await customer.request.post("/api/v1/auth/sign-in", {
-      data: { email: customer.email, password: "practice-only" },
+      data: { email: customer.email, password: customerPassword },
     });
 
     // Assert
@@ -263,7 +267,7 @@ test.describe("what the orders API refuses", () => {
     const body = await response.json();
     expect(body.error.code).toBe("not_found");
     const signIn = await request.post("/api/v1/auth/sign-in", {
-      data: { email, password: "practice-only" },
+      data: { email, password: customerPassword },
     });
     expect(signIn.status()).toBe(200);
     const read = await request.get(`/api/v1/orders/${orderId}`);
