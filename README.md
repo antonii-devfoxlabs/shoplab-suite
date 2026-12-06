@@ -30,13 +30,16 @@ These files are in the repository, so every copy has them:
 | `pages/catalogue-page.ts`     | The catalogue page object: its parts and actions (Module 8)      |
 | `components/site-header.ts`   | The header: its links and the cart badge (Module 8)              |
 | `components/cart-table.ts`    | The cart table: each product's row and its actions (Module 8)    |
+| `helpers/customers.ts`        | Shared steps: sign up a customer, cancel their orders (Module 8) |
+| `helpers/cart.ts`             | Shared steps: put a product in the cart (Module 8)               |
+| `fixtures/shop.ts`            | Shared fixtures: the open catalogue, the header (Module 8)       |
 | `docs/checkout-map.md`        | The checkout flow, its controls' locators (Modules 3, 4)         |
 | `docs/locator-strategy.md`    | Finding elements and acting on them (Module 4)                   |
 | `playwright.config.ts`        | Test folder, shop address from a setting, language, deadlines    |
 | `.env.example`                | The names of the settings, with no values (Module 7)             |
 | `package.json`                | The packages the suite needs, at fixed versions                  |
 | `package-lock.json`           | The exact version of every package, theirs included              |
-| `tsconfig.json`               | How TypeScript checks tests, page and component objects          |
+| `tsconfig.json`               | How TypeScript checks the tests and the code they share          |
 | `.oxlintrc.json`              | Lint rules: awaited promises, no fixed sleep (Module 5)          |
 | `.nvmrc`                      | The Node.js version the suite is written for: 24                 |
 | `.gitignore`                  | What Git leaves out: what the commands below make                |

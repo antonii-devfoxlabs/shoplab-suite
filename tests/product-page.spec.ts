@@ -1,10 +1,11 @@
-import { test, expect } from "@playwright/test";
-import { CataloguePage } from "../pages/catalogue-page.ts";
-import { SiteHeader } from "../components/site-header.ts";
+import { test, expect } from "../fixtures/shop.ts";
 import { CartTable } from "../components/cart-table.ts";
 
 test.describe("the product page", () => {
-  test("choosing 3 Desk Mats makes the badge say 3", async ({ page }) => {
+  test("choosing 3 Desk Mats makes the badge say 3", async ({
+    page,
+    header,
+  }) => {
     // Arrange
     await page.goto("/products/11");
 
@@ -13,7 +14,6 @@ test.describe("the product page", () => {
     await page.getByRole("button", { name: "Add to Cart" }).click();
 
     // Assert
-    const header = new SiteHeader(page);
     await expect(header.cartCount).toHaveText("3");
   });
 
@@ -37,11 +37,7 @@ test.describe("the product page", () => {
     await expect(cartTable.row("Desk Mat")).toHaveCount(1);
   });
 
-  test("Desk Mat opens in a new tab", async ({ page, context }) => {
-    // Arrange
-    const catalogue = new CataloguePage(page);
-    await catalogue.goto();
-
+  test("Desk Mat opens in a new tab", async ({ catalogue, context }) => {
     // Act
     const tabOpened = context.waitForEvent("page");
     await catalogue

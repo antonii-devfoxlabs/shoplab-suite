@@ -1,14 +1,5 @@
 import { test, expect } from "@playwright/test";
-
-// A new invented customer, with an email no other test has used
-function newCustomer() {
-  return {
-    firstName: "Ana",
-    lastName: "Lopez",
-    email: `ana.${crypto.randomUUID()}@example.com`,
-    password: "practice-only",
-  };
-}
+import { newCustomer } from "../helpers/customers.ts";
 
 test("a new customer can sign up", async ({ page }) => {
   // Arrange

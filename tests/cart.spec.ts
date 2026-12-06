@@ -1,13 +1,9 @@
-import { test, expect } from "@playwright/test";
-import { CataloguePage } from "../pages/catalogue-page.ts";
+import { test, expect } from "../fixtures/shop.ts";
 import { CartTable } from "../components/cart-table.ts";
+import { addToCart } from "../helpers/cart.ts";
 
 test.describe("the cart badge", () => {
-  test("adding a product makes it say 1", async ({ page }) => {
-    // Arrange
-    const catalogue = new CataloguePage(page);
-    await catalogue.goto();
-
+  test("adding a product makes it say 1", async ({ catalogue }) => {
     // Act
     await catalogue.addToCart("Cable Organizer");
 
@@ -19,14 +15,8 @@ test.describe("the cart badge", () => {
 test.describe("the cart lines", () => {
   test("removing Desk Mat leaves Cable Organizer", async ({ page }) => {
     // Arrange: two lines in the page's cart, added through the API
-    const cableAdded = await page.request.post("/api/v1/cart/items", {
-      data: { productId: 10, quantity: 1 },
-    });
-    expect(cableAdded.status()).toBe(201);
-    const deskMatAdded = await page.request.post("/api/v1/cart/items", {
-      data: { productId: 11, quantity: 1 },
-    });
-    expect(deskMatAdded.status()).toBe(201);
+    const cableItemId = await addToCart(page.request, 10);
+    await addToCart(page.request, 11);
     await page.goto("/cart");
     const cartTable = new CartTable(page);
 
@@ -38,8 +28,6 @@ test.describe("the cart lines", () => {
     await expect(cartTable.row("Desk Mat")).toHaveCount(0);
 
     // Clean up
-    const cableBody = await cableAdded.json();
-    const cableItemId = cableBody.cart.lines[0].itemId;
     const removed = await page.request.delete(
       `/api/v1/cart/items/${cableItemId}`,
     );

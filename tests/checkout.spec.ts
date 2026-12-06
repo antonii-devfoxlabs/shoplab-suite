@@ -4,6 +4,8 @@ import {
   type APIRequestContext,
   type Page,
 } from "@playwright/test";
+import { addToCart } from "../helpers/cart.ts";
+import { cancelOpenOrders, signUpCustomer } from "../helpers/customers.ts";
 
 // A new customer, signed in on the page: their email, and the page's
 // own request, which shares the page's cookies
@@ -11,41 +13,20 @@ type Customer = { email: string; request: APIRequestContext };
 
 const test = base.extend<{ customer: Customer; cart: string }>({
   customer: async ({ page }, use) => {
-    // Setup: sign up a new invented customer through the page's request
-    const email = `ana.${crypto.randomUUID()}@example.com`;
-    const signUp = await page.request.post("/api/v1/auth/sign-up", {
-      data: {
-        firstName: "Ana",
-        lastName: "Lopez",
-        email,
-        password: "practice-only",
-      },
-    });
-    expect(signUp.status()).toBe(201);
+    // Setup: a new invented customer, signed up through the page's
+    // request, so the page is signed in too
+    const email = await signUpCustomer(page.request);
 
     await use({ email, request: page.request });
 
     // Teardown: cancel every order the test left open
-    const response = await page.request.get("/api/v1/orders");
-    expect(response.status()).toBe(200);
-    const body = await response.json();
-    for (const order of body.orders) {
-      if (order.canCancel) {
-        const cancelled = await page.request.post(
-          `/api/v1/orders/${order.id}/cancel`,
-        );
-        expect(cancelled.status()).toBe(200);
-      }
-    }
+    await cancelOpenOrders(page.request);
   },
 
   cart: async ({ customer }, use) => {
     // Setup: one Desk Mat in the customer's cart. The value is the
     // product's name, as the pages show it.
-    const added = await customer.request.post("/api/v1/cart/items", {
-      data: { productId: 11, quantity: 1 },
-    });
-    expect(added.status()).toBe(201);
+    await addToCart(customer.request, 11);
 
     await use("Desk Mat");
   },

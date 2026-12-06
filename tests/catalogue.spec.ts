@@ -1,12 +1,10 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "../fixtures/shop.ts";
 import { CataloguePage } from "../pages/catalogue-page.ts";
 
 test.describe("the category list", () => {
-  test("choosing a category shows it in the heading", async ({ page }) => {
-    // Arrange
-    const catalogue = new CataloguePage(page);
-    await catalogue.goto();
-
+  test("choosing a category shows it in the heading", async ({
+    catalogue,
+  }) => {
     // Act
     await catalogue.chooseCategory("Travel");
 
@@ -14,11 +12,7 @@ test.describe("the category list", () => {
     await expect(catalogue.heading).toHaveText("Travel");
   });
 
-  test("choosing Travel shows 7 products", async ({ page }) => {
-    // Arrange
-    const catalogue = new CataloguePage(page);
-    await catalogue.goto();
-
+  test("choosing Travel shows 7 products", async ({ catalogue }) => {
     // Act
     await catalogue.chooseCategory("Travel");
 
@@ -26,11 +20,10 @@ test.describe("the category list", () => {
     await expect(catalogue.products).toHaveCount(7);
   });
 
-  test("choosing Kitchen puts it in the address", async ({ page }) => {
-    // Arrange
-    const catalogue = new CataloguePage(page);
-    await catalogue.goto();
-
+  test("choosing Kitchen puts it in the address", async ({
+    catalogue,
+    page,
+  }) => {
     // Act
     await catalogue.chooseCategory("Kitchen");
 
@@ -40,11 +33,10 @@ test.describe("the category list", () => {
 });
 
 test.describe("the pages of results", () => {
-  test("opening page 2 puts it in the address", async ({ page }) => {
-    // Arrange
-    const catalogue = new CataloguePage(page);
-    await catalogue.goto();
-
+  test("opening page 2 puts it in the address", async ({
+    catalogue,
+    page,
+  }) => {
     // Act
     await catalogue.openResultsPage(2);
 
@@ -54,11 +46,10 @@ test.describe("the pages of results", () => {
 });
 
 test.describe("the product cards", () => {
-  test("opening Cable Organizer shows its page", async ({ page }) => {
-    // Arrange
-    const catalogue = new CataloguePage(page);
-    await catalogue.goto();
-
+  test("opening Cable Organizer shows its page", async ({
+    catalogue,
+    page,
+  }) => {
     // Act
     await catalogue.openProduct("Cable Organizer");
 
@@ -68,11 +59,10 @@ test.describe("the product cards", () => {
     );
   });
 
-  test("opening Cable Organizer shows its price", async ({ page }) => {
-    // Arrange
-    const catalogue = new CataloguePage(page);
-    await catalogue.goto();
-
+  test("opening Cable Organizer shows its price", async ({
+    catalogue,
+    page,
+  }) => {
     // Act
     await catalogue.openProduct("Cable Organizer");
 
@@ -83,12 +73,8 @@ test.describe("the product cards", () => {
 
 test.describe("the search", () => {
   test("searching for Desk shows the three desk products", async ({
-    page,
+    catalogue,
   }) => {
-    // Arrange
-    const catalogue = new CataloguePage(page);
-    await catalogue.goto();
-
     // Act
     await catalogue.search("Desk");
 
@@ -97,11 +83,10 @@ test.describe("the search", () => {
     await expect(catalogue.product("Desk Clock")).toBeVisible();
   });
 
-  test("searching for Teapot shows no products", async ({ page }) => {
-    // Arrange
-    const catalogue = new CataloguePage(page);
-    await catalogue.goto();
-
+  test("searching for Teapot shows no products", async ({
+    catalogue,
+    page,
+  }) => {
     // Act
     await catalogue.search("Teapot");
 

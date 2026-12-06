@@ -1,12 +1,12 @@
-import { test, expect } from "@playwright/test";
-import { CataloguePage } from "../pages/catalogue-page.ts";
+import { test, expect } from "../fixtures/shop.ts";
 import { CartTable } from "../components/cart-table.ts";
 
 test.describe("the cart quantity", () => {
-  test("changing Desk Mat to 2 doubles its total", async ({ page }) => {
+  test("changing Desk Mat to 2 doubles its total", async ({
+    catalogue,
+    page,
+  }) => {
     // Arrange
-    const catalogue = new CataloguePage(page);
-    await catalogue.goto();
     await catalogue.addToCart("Cable Organizer");
     await expect(catalogue.header.cartCount).toHaveText("1");
     await catalogue.addToCart("Desk Mat");

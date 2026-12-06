@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { addToCart } from "../helpers/cart.ts";
 
 // The shape every answer of the cart API has
 const cartShape = {
@@ -39,12 +40,7 @@ test.describe("the cart API", () => {
     request,
   }) => {
     // Arrange
-    const added = await request.post("/api/v1/cart/items", {
-      data: { productId: 11, quantity: 1 },
-    });
-    expect(added.status()).toBe(201);
-    const addedBody = await added.json();
-    const itemId = addedBody.cart.lines[0].itemId;
+    const itemId = await addToCart(request, 11);
 
     // Act
     const response = await request.patch(`/api/v1/cart/items/${itemId}`, {
@@ -64,12 +60,7 @@ test.describe("the cart API", () => {
 
   test("removing the Desk Mat line empties the cart", async ({ request }) => {
     // Arrange
-    const added = await request.post("/api/v1/cart/items", {
-      data: { productId: 11, quantity: 1 },
-    });
-    expect(added.status()).toBe(201);
-    const addedBody = await added.json();
-    const itemId = addedBody.cart.lines[0].itemId;
+    const itemId = await addToCart(request, 11);
 
     // Act
     const response = await request.delete(`/api/v1/cart/items/${itemId}`);

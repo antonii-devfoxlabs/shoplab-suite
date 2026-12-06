@@ -3,25 +3,12 @@ import {
   expect,
   type APIRequestContext,
 } from "@playwright/test";
-
-// The password of every customer this file signs up. A test that
-// signs in again reads it from here, so the copies always stay the same.
-const customerPassword = "practice-only";
-
-// Signs up a new invented customer. The shop signs them in at once.
-async function signUpCustomer(request: APIRequestContext) {
-  const email = `ana.${crypto.randomUUID()}@example.com`;
-  const response = await request.post("/api/v1/auth/sign-up", {
-    data: {
-      firstName: "Ana",
-      lastName: "Lopez",
-      email,
-      password: customerPassword,
-    },
-  });
-  expect(response.status()).toBe(201);
-  return email;
-}
+import { addToCart } from "../helpers/cart.ts";
+import {
+  cancelOpenOrders,
+  customerPassword,
+  signUpCustomer,
+} from "../helpers/customers.ts";
 
 // What the checkout form sends for an order
 type CheckoutDetails = {
@@ -73,17 +60,7 @@ const test = base.extend<{ customer: Customer }>({
     await use({ email, request });
 
     // Teardown: cancel every order the test left open
-    const response = await request.get("/api/v1/orders");
-    expect(response.status()).toBe(200);
-    const body = await response.json();
-    for (const order of body.orders) {
-      if (order.canCancel) {
-        const cancelled = await request.post(
-          `/api/v1/orders/${order.id}/cancel`,
-        );
-        expect(cancelled.status()).toBe(200);
-      }
-    }
+    await cancelOpenOrders(request);
   },
 });
 
@@ -117,10 +94,7 @@ test.describe("the orders API", () => {
 
   test("a placed order can be read back", async ({ customer }) => {
     // Arrange
-    const added = await customer.request.post("/api/v1/cart/items", {
-      data: { productId: 11, quantity: 1 },
-    });
-    expect(added.status()).toBe(201);
+    await addToCart(customer.request, 11);
 
     // Act
     const placed = await placeOrder(customer.request, checkoutDetails());
@@ -141,10 +115,7 @@ test.describe("the orders API", () => {
 
   test("cancelling a new order marks it cancelled", async ({ customer }) => {
     // Arrange
-    const added = await customer.request.post("/api/v1/cart/items", {
-      data: { productId: 11, quantity: 1 },
-    });
-    expect(added.status()).toBe(201);
+    await addToCart(customer.request, 11);
     const placed = await placeOrder(customer.request, checkoutDetails());
     expect(placed.status()).toBe(201);
     const placedBody = await placed.json();
@@ -190,10 +161,7 @@ test.describe("the phone rule at checkout", () => {
       customer,
     }) => {
       // Arrange
-      const added = await customer.request.post("/api/v1/cart/items", {
-        data: { productId: 11, quantity: 1 },
-      });
-      expect(added.status()).toBe(201);
+      await addToCart(customer.request, 11);
 
       // Act
       const placed = await placeOrder(
@@ -213,12 +181,7 @@ test.describe("the phone rule at checkout", () => {
       customer,
     }) => {
       // Arrange
-      const added = await customer.request.post("/api/v1/cart/items", {
-        data: { productId: 11, quantity: 1 },
-      });
-      expect(added.status()).toBe(201);
-      const addedBody = await added.json();
-      const itemId = addedBody.cart.lines[0].itemId;
+      const itemId = await addToCart(customer.request, 11);
 
       // Act
       const placed = await placeOrder(
@@ -249,10 +212,7 @@ test.describe("what the orders API refuses", () => {
   test("another customer cannot cancel the order", async ({ request }) => {
     // Arrange: Ana places an order, then a second customer signs up
     const email = await signUpCustomer(request);
-    const added = await request.post("/api/v1/cart/items", {
-      data: { productId: 11, quantity: 1 },
-    });
-    expect(added.status()).toBe(201);
+    await addToCart(request, 11);
     const placed = await placeOrder(request, checkoutDetails());
     expect(placed.status()).toBe(201);
     const placedBody = await placed.json();
