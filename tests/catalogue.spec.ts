@@ -83,3 +83,22 @@ test.describe("the product cards", () => {
     await expect(page.getByTestId("product-price")).toHaveText("€9.99");
   });
 });
+
+test.describe("the search", () => {
+  test("searching for Desk shows the three desk products", async ({
+    page,
+  }) => {
+    // Arrange
+    await page.goto("/catalogue");
+
+    // Act
+    await page.getByLabel("Search by name").fill("Desk");
+    await page.getByRole("button", { name: "Search" }).click();
+
+    // Assert
+    await expect(page.getByRole("listitem")).toHaveCount(3);
+    await expect(
+      page.getByRole("listitem").filter({ hasText: "Desk Clock" }),
+    ).toBeVisible();
+  });
+});
