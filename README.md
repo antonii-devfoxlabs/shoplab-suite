@@ -19,6 +19,7 @@ These files are in the repository, so every copy has them:
 | `tests/catalogue.spec.ts`     | Seven catalogue tests, one per behaviour (Modules 2, 4, 5) |
 | `tests/cart-quantity.spec.ts` | Changing a cart line's quantity (Modules 4, 5)             |
 | `tests/product-page.spec.ts`  | The product page: badge, cart, new tab (Module 5)          |
+| `tests/catalogue-api.spec.ts` | The products API: search, with no browser (Module 6)       |
 | `docs/checkout-map.md`        | The checkout flow, its controls' locators (Modules 3, 4)   |
 | `docs/locator-strategy.md`    | Finding elements and acting on them (Module 4)             |
 | `playwright.config.ts`        | Test folder, shop address, language, deadlines             |
@@ -95,6 +96,7 @@ your work with the course's at the same point:
 | `m03` | Module 3, The Web, for Automation |
 | `m04` | Module 4, Locators and Actions    |
 | `m05` | Module 5, Asynchrony and Waiting  |
+| `m06` | Module 6, API Tests               |
 
 `git switch -c my-suite m01` above starts your own branch,
 `my-suite`, from the tag. Your work goes there, and `git diff m01`
