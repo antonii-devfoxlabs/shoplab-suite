@@ -40,7 +40,7 @@ These files are in the repository, so every copy has them:
 | `package.json`                   | The packages the suite needs, at fixed versions                      |
 | `package-lock.json`              | The exact version of every package, theirs included                  |
 | `tsconfig.json`                  | How TypeScript checks the tests and the code they share              |
-| `.oxlintrc.json`                 | Lint rules: awaited promises, no fixed sleep (Module 5)              |
+| `.oxlintrc.json`                 | Lint rules: awaited promises, no fixed sleep or `any` (Modules 5, 8) |
 | `.nvmrc`                         | The Node.js version the suite is written for: 24                     |
 | `.gitignore`                     | What Git leaves out: what the commands below make                    |
 
@@ -101,9 +101,10 @@ both; never commit `.env`.
 
 `npx tsc --noEmit` checks the test code without running it.
 `npm run lint` reads it for a step nobody awaits (lesson 5.1
-explains why) and for a fixed sleep (lesson 5.4 explains why).
-`npm run check` runs all three. It also fails when a test file still
-holds a `test.only` (lesson 2.4 explains why).
+explains why), for a fixed sleep (lesson 5.4) and for a function
+that hands back a value of type `any` (lesson 8.6). `npm run check`
+runs all three. It also fails when a test file still holds a
+`test.only` (lesson 2.4 explains why).
 
 ## How the suite is laid out
 
