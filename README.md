@@ -23,6 +23,8 @@ These files are in the repository, so every copy has them:
 | `tests/cart-api.spec.ts`      | The cart API: add, change, remove; out of stock (Module 6) |
 | `tests/orders-api.spec.ts`    | Orders API: place, read, cancel; a fixture (Modules 6, 7)  |
 | `tests/sign-up.spec.ts`       | Signing up a new customer with unique data (Module 7)      |
+| `tests/auth.setup.ts`         | One shared customer, signed up and saved (Module 7)        |
+| `tests/account.spec.ts`       | Pages of a signed-in customer, from that save (Module 7)   |
 | `docs/checkout-map.md`        | The checkout flow, its controls' locators (Modules 3, 4)   |
 | `docs/locator-strategy.md`    | Finding elements and acting on them (Module 4)             |
 | `playwright.config.ts`        | Test folder, shop address, language, deadlines             |
@@ -41,6 +43,7 @@ it out:
 | `npm install`                     | `node_modules/`: the packages themselves |
 | `npx playwright install chromium` | The browser, in a cache folder of yours  |
 | `npx playwright test`             | `test-results/`: what the last run left  |
+| `npx playwright test`             | `playwright/.auth/`: a saved sign-in     |
 
 The course explains every file. Lesson 1.1 reads the test for its
 three parts; lesson 1.6 installs the tools, runs the test and says
