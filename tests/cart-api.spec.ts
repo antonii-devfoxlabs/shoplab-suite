@@ -1,5 +1,17 @@
 import { test, expect } from "@playwright/test";
 
+// The shape every answer of the cart API has
+const cartShape = {
+  lines: expect.any(Array),
+  itemCount: expect.any(Number),
+  price: {
+    subtotalCents: expect.any(Number),
+    discountCents: expect.any(Number),
+    deliveryCents: expect.any(Number),
+    totalCents: expect.any(Number),
+  },
+};
+
 test.describe("the cart API", () => {
   test("adding Desk Mat puts one item in the cart", async ({ request }) => {
     // Act
@@ -9,7 +21,12 @@ test.describe("the cart API", () => {
 
     // Assert
     expect(response.status()).toBe(201);
+    expect(response.headers()["content-type"]).toBe("application/json");
     const body = await response.json();
+    expect(body.cart).toMatchObject(cartShape);
+    expect(body.cart.lines).toMatchObject([
+      { productId: 11, productName: "Desk Mat", quantity: 1 },
+    ]);
     expect(body.cart.itemCount).toBe(1);
   });
 
@@ -31,6 +48,7 @@ test.describe("the cart API", () => {
     // Assert
     expect(response.status()).toBe(200);
     const body = await response.json();
+    expect(body.cart).toMatchObject(cartShape);
     expect(body.cart.itemCount).toBe(3);
   });
 
@@ -48,6 +66,7 @@ test.describe("the cart API", () => {
     // Assert
     expect(response.status()).toBe(200);
     const body = await response.json();
+    expect(body.cart).toMatchObject(cartShape);
     expect(body.cart.itemCount).toBe(0);
   });
 });
