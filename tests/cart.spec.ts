@@ -19,20 +19,15 @@ test.describe("the cart badge", () => {
 
 test.describe("the cart lines", () => {
   test("removing Desk Mat leaves Cable Organizer", async ({ page }) => {
-    // Arrange
-    await page.goto("/catalogue");
-    await page
-      .getByRole("listitem")
-      .filter({ hasText: "Cable Organizer" })
-      .getByRole("button", { name: "Add to Cart" })
-      .click();
-    await expect(page.getByLabel("items in the cart")).toHaveText("1");
-    await page
-      .getByRole("listitem")
-      .filter({ hasText: "Desk Mat" })
-      .getByRole("button", { name: "Add to Cart" })
-      .click();
-    await expect(page.getByLabel("items in the cart")).toHaveText("2");
+    // Arrange: two lines in the page's cart, added through the API
+    const cableAdded = await page.request.post("/api/v1/cart/items", {
+      data: { productId: 10, quantity: 1 },
+    });
+    expect(cableAdded.status()).toBe(201);
+    const deskMatAdded = await page.request.post("/api/v1/cart/items", {
+      data: { productId: 11, quantity: 1 },
+    });
+    expect(deskMatAdded.status()).toBe(201);
     await page.goto("/cart");
 
     // Act
@@ -44,10 +39,18 @@ test.describe("the cart lines", () => {
 
     // Assert
     await expect(
-      page.getByRole("row").filter({ hasText: "Desk Mat" }),
-    ).toHaveCount(0);
-    await expect(
       page.getByRole("row").filter({ hasText: "Cable Organizer" }),
     ).toHaveCount(1);
+    await expect(
+      page.getByRole("row").filter({ hasText: "Desk Mat" }),
+    ).toHaveCount(0);
+
+    // Clean up
+    const cableBody = await cableAdded.json();
+    const cableItemId = cableBody.cart.lines[0].itemId;
+    const removed = await page.request.delete(
+      `/api/v1/cart/items/${cableItemId}`,
+    );
+    expect(removed.status()).toBe(200);
   });
 });
