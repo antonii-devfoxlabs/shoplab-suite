@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { newCustomer } from "../helpers/customers.ts";
+import { newCustomer } from "../../helpers/customers.ts";
 
 test("a new customer can sign up", async ({ page }) => {
   // Arrange

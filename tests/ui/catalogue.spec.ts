@@ -1,5 +1,5 @@
-import { test, expect } from "../fixtures/shop.ts";
-import { CataloguePage } from "../pages/catalogue-page.ts";
+import { test, expect } from "../../fixtures/shop.ts";
+import { CataloguePage } from "../../pages/catalogue-page.ts";
 
 test.describe("the category list", () => {
   test("choosing a category shows it in the heading", async ({

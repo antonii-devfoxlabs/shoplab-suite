@@ -3,12 +3,12 @@ import {
   expect,
   type APIRequestContext,
 } from "@playwright/test";
-import { addToCart } from "../helpers/cart.ts";
+import { addToCart } from "../../helpers/cart.ts";
 import {
   cancelOpenOrders,
   customerPassword,
   signUpCustomer,
-} from "../helpers/customers.ts";
+} from "../../helpers/customers.ts";
 
 // What the checkout form sends for an order
 type CheckoutDetails = {

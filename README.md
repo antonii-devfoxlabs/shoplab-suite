@@ -13,36 +13,36 @@ Every test here passes on ShopLab build 1.0.
 
 These files are in the repository, so every copy has them:
 
-| Path                          | What                                                             |
-| ----------------------------- | ---------------------------------------------------------------- |
-| `tests/cart.spec.ts`          | The cart: badge, lines, a failed load (Modules 1, 4, 6, 8)       |
-| `tests/catalogue.spec.ts`     | The catalogue; a shop that fails (Modules 2, 4, 5, 6, 8)         |
-| `tests/cart-quantity.spec.ts` | Changing a cart line's quantity (Modules 4, 5, 8)                |
-| `tests/product-page.spec.ts`  | The product page: badge, cart, new tab (Modules 5, 8)            |
-| `tests/catalogue-api.spec.ts` | The products API: search, with no browser (Module 6)             |
-| `tests/cart-api.spec.ts`      | The cart API: add, change, remove; out of stock (Module 6)       |
-| `tests/orders-api.spec.ts`    | Orders API: place, read, cancel; the phone rule (Modules 6 to 8) |
-| `tests/sign-up.spec.ts`       | Signing up a new customer with unique data (Module 7)            |
-| `tests/auth.setup.ts`         | One shared customer, signed up or in, and saved (Module 7)       |
-| `tests/account.spec.ts`       | Pages of a signed-in customer, from that save (Module 7)         |
-| `tests/checkout.spec.ts`      | The checkout form: an order, and every required field (Module 7) |
-| `tests/header.spec.ts`        | The header on the empty cart page (Module 8)                     |
-| `pages/catalogue-page.ts`     | The catalogue page object: its parts and actions (Module 8)      |
-| `components/site-header.ts`   | The header: its links and the cart badge (Module 8)              |
-| `components/cart-table.ts`    | The cart table: each product's row and its actions (Module 8)    |
-| `helpers/customers.ts`        | Shared steps: sign up a customer, cancel their orders (Module 8) |
-| `helpers/cart.ts`             | Shared steps: put a product in the cart (Module 8)               |
-| `fixtures/shop.ts`            | Shared fixtures: the open catalogue, the header (Module 8)       |
-| `docs/checkout-map.md`        | The checkout flow, its controls' locators (Modules 3, 4)         |
-| `docs/locator-strategy.md`    | Finding elements and acting on them (Module 4)                   |
-| `playwright.config.ts`        | Test folder, shop address from a setting, language, deadlines    |
-| `.env.example`                | The names of the settings, with no values (Module 7)             |
-| `package.json`                | The packages the suite needs, at fixed versions                  |
-| `package-lock.json`           | The exact version of every package, theirs included              |
-| `tsconfig.json`               | How TypeScript checks the tests and the code they share          |
-| `.oxlintrc.json`              | Lint rules: awaited promises, no fixed sleep (Module 5)          |
-| `.nvmrc`                      | The Node.js version the suite is written for: 24                 |
-| `.gitignore`                  | What Git leaves out: what the commands below make                |
+| Path                             | What                                                                 |
+| -------------------------------- | -------------------------------------------------------------------- |
+| `tests/auth.setup.ts`            | One shared customer, signed up or in, and saved (Module 7)           |
+| `tests/api/catalogue.spec.ts`    | The products API: search, with no browser (Modules 6, 8)             |
+| `tests/api/cart.spec.ts`         | The cart API: add, change, remove; out of stock (Modules 6, 8)       |
+| `tests/api/orders.spec.ts`       | Orders API: place, read, cancel; the phone rule (Modules 6 to 8)     |
+| `tests/ui/catalogue.spec.ts`     | The catalogue; a shop that fails (Modules 2, 4, 5, 6, 8)             |
+| `tests/ui/product-page.spec.ts`  | The product page: badge, cart, new tab (Modules 5, 8)                |
+| `tests/ui/cart.spec.ts`          | The cart: badge, lines, a failed load (Modules 1, 4, 6, 8)           |
+| `tests/ui/cart-quantity.spec.ts` | Changing a cart line's quantity (Modules 4, 5, 8)                    |
+| `tests/ui/header.spec.ts`        | The header on the empty cart page (Module 8)                         |
+| `tests/ui/sign-up.spec.ts`       | Signing up a new customer with unique data (Modules 7, 8)            |
+| `tests/ui/account.spec.ts`       | Pages of a signed-in customer, from that save (Modules 7, 8)         |
+| `tests/ui/checkout.spec.ts`      | The checkout form: an order, and every required field (Modules 7, 8) |
+| `pages/catalogue-page.ts`        | The catalogue page object: its parts and actions (Module 8)          |
+| `components/site-header.ts`      | The header: its links and the cart badge (Module 8)                  |
+| `components/cart-table.ts`       | The cart table: each product's row and its actions (Module 8)        |
+| `helpers/customers.ts`           | Shared steps: sign up a customer, cancel their orders (Module 8)     |
+| `helpers/cart.ts`                | Shared steps: put a product in the cart (Module 8)                   |
+| `fixtures/shop.ts`               | Shared fixtures: the open catalogue, the header (Module 8)           |
+| `docs/checkout-map.md`           | The checkout flow, its controls' locators (Modules 3, 4)             |
+| `docs/locator-strategy.md`       | Finding elements and acting on them (Module 4)                       |
+| `playwright.config.ts`           | Test folder, shop address from a setting, language, deadlines        |
+| `.env.example`                   | The names of the settings, with no values (Module 7)                 |
+| `package.json`                   | The packages the suite needs, at fixed versions                      |
+| `package-lock.json`              | The exact version of every package, theirs included                  |
+| `tsconfig.json`                  | How TypeScript checks the tests and the code they share              |
+| `.oxlintrc.json`                 | Lint rules: awaited promises, no fixed sleep (Module 5)              |
+| `.nvmrc`                         | The Node.js version the suite is written for: 24                     |
+| `.gitignore`                     | What Git leaves out: what the commands below make                    |
 
 The commands below make the rest on your computer, and Git leaves
 it out:

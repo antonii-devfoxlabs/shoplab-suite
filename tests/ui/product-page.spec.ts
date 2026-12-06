@@ -1,5 +1,5 @@
-import { test, expect } from "../fixtures/shop.ts";
-import { CartTable } from "../components/cart-table.ts";
+import { test, expect } from "../../fixtures/shop.ts";
+import { CartTable } from "../../components/cart-table.ts";
 
 test.describe("the product page", () => {
   test("choosing 3 Desk Mats makes the badge say 3", async ({

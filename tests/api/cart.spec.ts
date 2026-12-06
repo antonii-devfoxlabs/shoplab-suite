@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { addToCart } from "../helpers/cart.ts";
+import { addToCart } from "../../helpers/cart.ts";
 
 // The shape every answer of the cart API has
 const cartShape = {

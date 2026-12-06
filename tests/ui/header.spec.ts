@@ -1,4 +1,4 @@
-import { test, expect } from "../fixtures/shop.ts";
+import { test, expect } from "../../fixtures/shop.ts";
 
 test.describe("the header", () => {
   test("Catalogue leads from the empty cart to the catalogue", async ({

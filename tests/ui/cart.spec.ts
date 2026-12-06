@@ -1,6 +1,6 @@
-import { test, expect } from "../fixtures/shop.ts";
-import { CartTable } from "../components/cart-table.ts";
-import { addToCart } from "../helpers/cart.ts";
+import { test, expect } from "../../fixtures/shop.ts";
+import { CartTable } from "../../components/cart-table.ts";
+import { addToCart } from "../../helpers/cart.ts";
 
 test.describe("the cart badge", () => {
   test("adding a product makes it say 1", async ({ catalogue }) => {

@@ -4,8 +4,8 @@ import {
   type APIRequestContext,
   type Page,
 } from "@playwright/test";
-import { addToCart } from "../helpers/cart.ts";
-import { cancelOpenOrders, signUpCustomer } from "../helpers/customers.ts";
+import { addToCart } from "../../helpers/cart.ts";
+import { cancelOpenOrders, signUpCustomer } from "../../helpers/customers.ts";
 
 // A new customer, signed in on the page: their email, and the page's
 // own request, which shares the page's cookies
