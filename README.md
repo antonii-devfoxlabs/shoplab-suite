@@ -16,7 +16,7 @@ These files are in the repository, so every copy has them:
 | Path                          | What                                                       |
 | ----------------------------- | ---------------------------------------------------------- |
 | `tests/cart.spec.ts`          | The cart badge and the cart lines (Modules 1, 4, 6)        |
-| `tests/catalogue.spec.ts`     | Seven catalogue tests, one per behaviour (Modules 2, 4, 5) |
+| `tests/catalogue.spec.ts`     | The catalogue; a shop that fails (Modules 2, 4, 5, 6)      |
 | `tests/cart-quantity.spec.ts` | Changing a cart line's quantity (Modules 4, 5)             |
 | `tests/product-page.spec.ts`  | The product page: badge, cart, new tab (Module 5)          |
 | `tests/catalogue-api.spec.ts` | The products API: search, with no browser (Module 6)       |

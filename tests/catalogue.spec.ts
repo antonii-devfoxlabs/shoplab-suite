@@ -102,3 +102,42 @@ test.describe("the search", () => {
     ).toBeVisible();
   });
 });
+
+test.describe("when the shop fails", () => {
+  test("a catalogue that cannot load says so", async ({ page }) => {
+    // Arrange: answer the page's request for products with a 500
+    await page.route("**/api/v1/products?*", (route) =>
+      route.fulfill({ status: 500 }),
+    );
+
+    // Act
+    await page.goto("/catalogue");
+
+    // Assert
+    await expect(
+      page.getByText("Something went wrong. Please try again."),
+    ).toBeVisible();
+    await expect(page.getByRole("listitem")).toHaveCount(0);
+  });
+
+  test("a slow catalogue says it is loading", async ({ page }) => {
+    // Arrange: hold the shop's answer until the test lets it through
+    let letTheAnswerThrough = () => {};
+    const answerAllowed = new Promise<void>((resolve) => {
+      letTheAnswerThrough = resolve;
+    });
+    await page.route("**/api/v1/products?*", async (route) => {
+      await answerAllowed;
+      await route.continue();
+    });
+
+    // Act
+    await page.goto("/catalogue");
+
+    // Assert
+    await expect(page.getByText("Loading the catalogue…")).toBeVisible();
+    letTheAnswerThrough();
+    await expect(page.getByRole("listitem")).toHaveCount(12);
+    await expect(page.getByText("Loading the catalogue…")).toBeHidden();
+  });
+});
