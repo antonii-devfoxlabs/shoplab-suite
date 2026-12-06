@@ -80,4 +80,20 @@ test.describe("the cart API", () => {
     expect(body.cart).toMatchObject(cartShape);
     expect(body.cart.itemCount).toBe(0);
   });
+
+  test("a product out of stock is refused", async ({ request }) => {
+    // Act
+    const response = await request.post("/api/v1/cart/items", {
+      data: { productId: 21, quantity: 1 },
+    });
+
+    // Assert
+    expect(response.status()).toBe(409);
+    const body = await response.json();
+    expect(body.error.code).toBe("out_of_stock");
+    const cart = await request.get("/api/v1/cart");
+    expect(cart.status()).toBe(200);
+    const cartBody = await cart.json();
+    expect(cartBody.cart.itemCount).toBe(0);
+  });
 });

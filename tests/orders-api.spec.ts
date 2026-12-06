@@ -16,12 +16,13 @@ async function signUpCustomer(request: APIRequestContext) {
 }
 
 // Places an order for what is in the cart, with invented details
-async function placeOrder(request: APIRequestContext) {
+// and the phone number given
+async function placeOrder(request: APIRequestContext, phone: string) {
   const response = await request.post("/api/v1/orders", {
     data: {
       deliveryMethod: "courier",
       fullName: "Ana Lopez",
-      phone: "+44 20 7946 0000",
+      phone,
       addressLine: "1 Test Street",
       city: "London",
       postcode: "SW1A1AA",
@@ -72,7 +73,7 @@ test.describe("the orders API", () => {
     expect(added.status()).toBe(201);
 
     // Act
-    const placed = await placeOrder(request);
+    const placed = await placeOrder(request, "+44 20 7946 0000");
 
     // Assert
     expect(placed.status()).toBe(201);
@@ -99,7 +100,7 @@ test.describe("the orders API", () => {
       data: { productId: 11, quantity: 1 },
     });
     expect(added.status()).toBe(201);
-    const placed = await placeOrder(request);
+    const placed = await placeOrder(request, "+44 20 7946 0000");
     expect(placed.status()).toBe(201);
     const placedBody = await placed.json();
     const orderId = placedBody.order.id;
@@ -118,5 +119,93 @@ test.describe("the orders API", () => {
     expect(read.status()).toBe(200);
     const readBody = await read.json();
     expect(readBody.order.status).toBe("cancelled");
+  });
+});
+
+test.describe("what the orders API refuses", () => {
+  test("a phone with 6 digits is refused, and no order is placed", async ({
+    request,
+  }) => {
+    // Arrange
+    await signUpCustomer(request);
+    const added = await request.post("/api/v1/cart/items", {
+      data: { productId: 11, quantity: 1 },
+    });
+    expect(added.status()).toBe(201);
+    const addedBody = await added.json();
+    const itemId = addedBody.cart.lines[0].itemId;
+
+    // Act
+    const placed = await placeOrder(request, "123456");
+
+    // Assert
+    expect(placed.status()).toBe(400);
+    const body = await placed.json();
+    expect(body.error.code).toBe("validation_failed");
+    expect(body.error.fields).toEqual({ phone: expect.any(String) });
+    const orders = await request.get("/api/v1/orders");
+    expect(orders.status()).toBe(200);
+    const ordersBody = await orders.json();
+    expect(ordersBody.orders).toEqual([]);
+
+    // Clean up
+    const removed = await request.delete(`/api/v1/cart/items/${itemId}`);
+    expect(removed.status()).toBe(200);
+  });
+
+  test("a phone with 7 digits is accepted", async ({ request }) => {
+    // Arrange
+    await signUpCustomer(request);
+    const added = await request.post("/api/v1/cart/items", {
+      data: { productId: 11, quantity: 1 },
+    });
+    expect(added.status()).toBe(201);
+
+    // Act
+    const placed = await placeOrder(request, "1234567");
+
+    // Assert
+    expect(placed.status()).toBe(201);
+    const placedBody = await placed.json();
+    expect(placedBody.order.phone).toBe("1234567");
+
+    // Clean up
+    const orderId = placedBody.order.id;
+    const cancelled = await request.post(`/api/v1/orders/${orderId}/cancel`);
+    expect(cancelled.status()).toBe(200);
+  });
+
+  test("another customer cannot cancel the order", async ({ request }) => {
+    // Arrange: Ana places an order, then a second customer signs up
+    const email = await signUpCustomer(request);
+    const added = await request.post("/api/v1/cart/items", {
+      data: { productId: 11, quantity: 1 },
+    });
+    expect(added.status()).toBe(201);
+    const placed = await placeOrder(request, "+44 20 7946 0000");
+    expect(placed.status()).toBe(201);
+    const placedBody = await placed.json();
+    const orderId = placedBody.order.id;
+    await signUpCustomer(request);
+
+    // Act
+    const response = await request.post(`/api/v1/orders/${orderId}/cancel`);
+
+    // Assert
+    expect(response.status()).toBe(404);
+    const body = await response.json();
+    expect(body.error.code).toBe("not_found");
+    const signIn = await request.post("/api/v1/auth/sign-in", {
+      data: { email, password: "practice-only" },
+    });
+    expect(signIn.status()).toBe(200);
+    const read = await request.get(`/api/v1/orders/${orderId}`);
+    expect(read.status()).toBe(200);
+    const readBody = await read.json();
+    expect(readBody.order.status).toBe("processing");
+
+    // Clean up
+    const cancelled = await request.post(`/api/v1/orders/${orderId}/cancel`);
+    expect(cancelled.status()).toBe(200);
   });
 });
