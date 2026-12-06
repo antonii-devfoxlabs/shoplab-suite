@@ -6,7 +6,7 @@ import {
 
 // Signs up a new invented customer. The shop signs them in at once.
 async function signUpCustomer(request: APIRequestContext) {
-  const email = `ana.${Date.now()}@example.com`;
+  const email = `ana.${crypto.randomUUID()}@example.com`;
   const response = await request.post("/api/v1/auth/sign-up", {
     data: {
       firstName: "Ana",
@@ -19,20 +19,40 @@ async function signUpCustomer(request: APIRequestContext) {
   return email;
 }
 
-// Places an order for what is in the cart, with invented details
-// and the phone number given
-async function placeOrder(request: APIRequestContext, phone: string) {
-  const response = await request.post("/api/v1/orders", {
-    data: {
-      deliveryMethod: "courier",
-      fullName: "Ana Lopez",
-      phone,
-      addressLine: "1 Test Street",
-      city: "London",
-      postcode: "SW1A1AA",
-      idempotencyKey: `order-${Date.now()}`,
-    },
-  });
+// What the checkout form sends for an order
+type CheckoutDetails = {
+  deliveryMethod: string;
+  fullName: string;
+  phone: string;
+  addressLine: string;
+  city: string;
+  postcode: string;
+  idempotencyKey: string;
+};
+
+// Valid, invented checkout details, with a new idempotency key on every
+// call. A test passes only the fields it is about.
+function checkoutDetails(
+  changes: Partial<CheckoutDetails> = {},
+): CheckoutDetails {
+  return {
+    deliveryMethod: "courier",
+    fullName: "Ana Lopez",
+    phone: "+44 20 7946 0000",
+    addressLine: "1 Test Street",
+    city: "London",
+    postcode: "SW1A1AA",
+    idempotencyKey: `order-${crypto.randomUUID()}`,
+    ...changes,
+  };
+}
+
+// Places an order for what is in the cart, with the details given
+async function placeOrder(
+  request: APIRequestContext,
+  details: CheckoutDetails,
+) {
+  const response = await request.post("/api/v1/orders", { data: details });
   return response;
 }
 
@@ -99,7 +119,7 @@ test.describe("the orders API", () => {
     expect(added.status()).toBe(201);
 
     // Act
-    const placed = await placeOrder(customer.request, "+44 20 7946 0000");
+    const placed = await placeOrder(customer.request, checkoutDetails());
 
     // Assert
     expect(placed.status()).toBe(201);
@@ -121,7 +141,7 @@ test.describe("the orders API", () => {
       data: { productId: 11, quantity: 1 },
     });
     expect(added.status()).toBe(201);
-    const placed = await placeOrder(customer.request, "+44 20 7946 0000");
+    const placed = await placeOrder(customer.request, checkoutDetails());
     expect(placed.status()).toBe(201);
     const placedBody = await placed.json();
     const orderId = placedBody.order.id;
@@ -158,7 +178,10 @@ test.describe("what the orders API refuses", () => {
     const itemId = addedBody.cart.lines[0].itemId;
 
     // Act
-    const placed = await placeOrder(customer.request, "123456");
+    const placed = await placeOrder(
+      customer.request,
+      checkoutDetails({ phone: "123456" }),
+    );
 
     // Assert
     expect(placed.status()).toBe(400);
@@ -185,7 +208,10 @@ test.describe("what the orders API refuses", () => {
     expect(added.status()).toBe(201);
 
     // Act
-    const placed = await placeOrder(customer.request, "1234567");
+    const placed = await placeOrder(
+      customer.request,
+      checkoutDetails({ phone: "1234567" }),
+    );
 
     // Assert
     expect(placed.status()).toBe(201);
@@ -200,7 +226,7 @@ test.describe("what the orders API refuses", () => {
       data: { productId: 11, quantity: 1 },
     });
     expect(added.status()).toBe(201);
-    const placed = await placeOrder(request, "+44 20 7946 0000");
+    const placed = await placeOrder(request, checkoutDetails());
     expect(placed.status()).toBe(201);
     const placedBody = await placed.json();
     const orderId = placedBody.order.id;

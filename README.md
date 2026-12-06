@@ -22,6 +22,7 @@ These files are in the repository, so every copy has them:
 | `tests/catalogue-api.spec.ts` | The products API: search, with no browser (Module 6)       |
 | `tests/cart-api.spec.ts`      | The cart API: add, change, remove; out of stock (Module 6) |
 | `tests/orders-api.spec.ts`    | Orders API: place, read, cancel; a fixture (Modules 6, 7)  |
+| `tests/sign-up.spec.ts`       | Signing up a new customer with unique data (Module 7)      |
 | `docs/checkout-map.md`        | The checkout flow, its controls' locators (Modules 3, 4)   |
 | `docs/locator-strategy.md`    | Finding elements and acting on them (Module 4)             |
 | `playwright.config.ts`        | Test folder, shop address, language, deadlines             |
