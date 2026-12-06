@@ -5,7 +5,7 @@ import {
 } from "@playwright/test";
 
 // The password of every customer this file signs up. A test that
-// signs in again reads it from here, so the copies cannot drift apart.
+// signs in again reads it from here, so the copies always stay the same.
 const customerPassword = "practice-only";
 
 // Signs up a new invented customer. The shop signs them in at once.
