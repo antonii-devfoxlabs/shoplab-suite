@@ -54,3 +54,39 @@ test.describe("the cart lines", () => {
     expect(removed.status()).toBe(200);
   });
 });
+
+test.describe("when the cart cannot load", () => {
+  test("a cart answer of 500 says so", async ({ page }) => {
+    // Arrange: answer the page's request for the cart with a 500
+    await page.route("**/api/v1/cart", (route) =>
+      route.fulfill({ status: 500 }),
+    );
+
+    // Act
+    await page.goto("/cart");
+
+    // Assert
+    await expect(
+      page.getByText("Something went wrong. Please try again."),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Your cart" }),
+    ).toHaveCount(0);
+  });
+
+  test("a cart request with no answer says so", async ({ page }) => {
+    // Arrange: fail the page's request for the cart, as a lost connection
+    await page.route("**/api/v1/cart", (route) => route.abort());
+
+    // Act
+    await page.goto("/cart");
+
+    // Assert
+    await expect(
+      page.getByText("The shop did not answer. Check your connection."),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Your cart" }),
+    ).toHaveCount(0);
+  });
+});
