@@ -64,7 +64,7 @@ const test = base.extend<{ customer: Customer }>({
   },
 });
 
-test.describe("the orders API", () => {
+test.describe("the orders API", { tag: "@SL-8" }, () => {
   test("a new customer has no orders yet", async ({ customer }) => {
     // Act
     const response = await customer.request.get("/api/v1/orders");
@@ -155,7 +155,7 @@ const refusedPhones = [
   { phone: "", why: "an empty phone" },
 ];
 
-test.describe("the phone rule at checkout", () => {
+test.describe("the phone rule at checkout", { tag: "@SL-7" }, () => {
   for (const phoneCase of acceptedPhones) {
     test(`accepts ${phoneCase.why}: "${phoneCase.phone}"`, async ({
       customer,
@@ -208,7 +208,7 @@ test.describe("the phone rule at checkout", () => {
   }
 });
 
-test.describe("what the orders API refuses", () => {
+test.describe("what the orders API refuses", { tag: "@SL-8" }, () => {
   test("another customer cannot cancel the order", async ({ request }) => {
     // Arrange: Ana places an order, then a second customer signs up
     const email = await signUpCustomer(request);

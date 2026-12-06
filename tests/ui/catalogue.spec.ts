@@ -1,7 +1,7 @@
 import { test, expect } from "../../fixtures/shop.ts";
 import { CataloguePage } from "../../pages/catalogue-page.ts";
 
-test.describe("the category list", () => {
+test.describe("the category list", { tag: "@SL-3" }, () => {
   test("choosing a category shows it in the heading", async ({
     catalogue,
   }) => {
@@ -32,7 +32,7 @@ test.describe("the category list", () => {
   });
 });
 
-test.describe("the pages of results", () => {
+test.describe("the pages of results", { tag: "@SL-3" }, () => {
   test("opening page 2 puts it in the address", async ({
     catalogue,
     page,
@@ -45,7 +45,7 @@ test.describe("the pages of results", () => {
   });
 });
 
-test.describe("the product cards", () => {
+test.describe("the product cards", { tag: "@SL-3" }, () => {
   test("opening Cable Organizer shows its page", async ({
     catalogue,
     page,
@@ -71,7 +71,7 @@ test.describe("the product cards", () => {
   });
 });
 
-test.describe("the search", () => {
+test.describe("the search", { tag: "@SL-3" }, () => {
   test("searching for Desk shows the three desk products", async ({
     catalogue,
   }) => {

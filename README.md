@@ -105,9 +105,48 @@ explains why) and for a fixed sleep (lesson 5.4 explains why).
 `npm run check` runs all three. It also fails when a test file still
 holds a `test.only` (lesson 2.4 explains why).
 
-## One tag per module
+## How the suite is laid out
 
-The suite is tagged at the end of each module, so you can compare
+Every new file and test follows these rules, so anyone can find it,
+read what it is from its name, and run it with the tests like it
+(Module 8).
+
+**Folders**
+
+- `tests/api/`: tests that only send requests; no browser opens.
+- `tests/ui/`: tests that use the shop's pages in a browser.
+- `tests/auth.setup.ts`: the setup the other tests wait for.
+- `pages/`, `components/`, `helpers/`, `fixtures/`: the code the
+  tests share. No test file goes there, and their code never
+  imports a test.
+
+**Names**
+
+- A test file is named after the part of the shop it tests, in
+  lower case with `-` between words, and ends in `.spec.ts`:
+  `tests/ui/cart-quantity.spec.ts`. The folder says API or UI, so
+  the name does not.
+- A page object: `pages/<page>-page.ts`, its class `<Page>Page`:
+  `catalogue-page.ts`, `CataloguePage`.
+- A component object: `components/<part>.ts`, its class named after
+  the part: `cart-table.ts`, `CartTable`.
+- Helpers: `helpers/<what they work on>.ts`, each function named for
+  what it does: `helpers/customers.ts`, `signUpCustomer`.
+- A group names a feature; a test names an action and its result.
+
+**Tags**
+
+- A test that checks a rule of a ShopLab story carries the story's
+  id as a tag: `@SL-4`. The stories are on the shop's page
+  `/docs/requirements`.
+- When every test of a group checks one story, the group carries
+  the tag, once.
+- A test that checks no story's rule carries no tag.
+- `npx playwright test --grep "@SL-4"` runs the tests of one story.
+
+## One Git tag per module
+
+The suite has a Git tag at the end of each module, so you can compare
 your work with the course's at the same point:
 
 | Tag   | The suite at the end of                               |

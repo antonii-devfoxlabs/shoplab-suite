@@ -51,7 +51,7 @@ const requiredFields = [
   { label: "Postcode", message: "Postcode is required" },
 ];
 
-test.describe("the checkout form", () => {
+test.describe("the checkout form", { tag: "@SL-7" }, () => {
   test("places the order when every field is filled", async ({
     page,
     cart,

@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test.describe("the products API", () => {
+test.describe("the products API", { tag: "@SL-3" }, () => {
   test("searching for Desk finds the three desk products", async ({
     request,
   }) => {

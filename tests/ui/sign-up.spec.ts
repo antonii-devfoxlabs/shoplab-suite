@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { newCustomer } from "../../helpers/customers.ts";
 
-test("a new customer can sign up", async ({ page }) => {
+test("a new customer can sign up", { tag: "@SL-1" }, async ({ page }) => {
   // Arrange
   const customer = newCustomer();
   await page.goto("/sign-up");

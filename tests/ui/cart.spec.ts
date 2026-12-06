@@ -2,7 +2,7 @@ import { test, expect } from "../../fixtures/shop.ts";
 import { CartTable } from "../../components/cart-table.ts";
 import { addToCart } from "../../helpers/cart.ts";
 
-test.describe("the cart badge", () => {
+test.describe("the cart badge", { tag: "@SL-4" }, () => {
   test("adding a product makes it say 1", async ({ catalogue }) => {
     // Act
     await catalogue.addToCart("Cable Organizer");
@@ -12,7 +12,7 @@ test.describe("the cart badge", () => {
   });
 });
 
-test.describe("the cart lines", () => {
+test.describe("the cart lines", { tag: "@SL-4" }, () => {
   test("removing Desk Mat leaves Cable Organizer", async ({ page }) => {
     // Arrange: two lines in the page's cart, added through the API
     const cableItemId = await addToCart(page.request, 10);

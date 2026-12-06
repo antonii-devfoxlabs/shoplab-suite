@@ -13,7 +13,7 @@ const cartShape = {
   },
 };
 
-test.describe("the cart API", () => {
+test.describe("the cart API", { tag: "@SL-4" }, () => {
   test("adding Desk Mat puts one item in the cart", async ({ request }) => {
     // Act
     const response = await request.post("/api/v1/cart/items", {
