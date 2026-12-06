@@ -34,7 +34,7 @@ test.describe("the product page", () => {
     // Assert
     expect(addResponse.status()).toBe(201);
     const cartTable = new CartTable(page);
-    await expect(cartTable.line("Desk Mat")).toHaveCount(1);
+    await expect(cartTable.row("Desk Mat")).toHaveCount(1);
   });
 
   test("Desk Mat opens in a new tab", async ({ page, context }) => {

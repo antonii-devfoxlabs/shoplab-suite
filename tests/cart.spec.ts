@@ -34,8 +34,8 @@ test.describe("the cart lines", () => {
     await cartTable.remove("Desk Mat");
 
     // Assert
-    await expect(cartTable.line("Cable Organizer")).toHaveCount(1);
-    await expect(cartTable.line("Desk Mat")).toHaveCount(0);
+    await expect(cartTable.row("Cable Organizer")).toHaveCount(1);
+    await expect(cartTable.row("Desk Mat")).toHaveCount(0);
 
     // Clean up
     const cableBody = await cableAdded.json();

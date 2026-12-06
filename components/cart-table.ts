@@ -10,16 +10,16 @@ export class CartTable {
   }
 
   // The row of one product, found by the product's name
-  line(name: string) {
+  row(name: string) {
     return this.root.getByRole("row").filter({ hasText: name });
   }
 
   async changeQuantity(name: string, quantity: number) {
-    await this.line(name).getByRole("spinbutton").fill(`${quantity}`);
-    await this.line(name).getByRole("button", { name: "Update" }).click();
+    await this.row(name).getByRole("spinbutton").fill(`${quantity}`);
+    await this.row(name).getByRole("button", { name: "Update" }).click();
   }
 
   async remove(name: string) {
-    await this.line(name).getByRole("button", { name: "Remove" }).click();
+    await this.row(name).getByRole("button", { name: "Remove" }).click();
   }
 }
