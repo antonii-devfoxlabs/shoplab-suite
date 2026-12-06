@@ -36,6 +36,7 @@ These files are in the repository, so every copy has them:
 | `fixtures/shop.ts`               | Fixtures: the open catalogue, product page and header (Module 8)     |
 | `docs/checkout-map.md`           | The checkout flow, its controls' locators (Modules 3, 4)             |
 | `docs/locator-strategy.md`       | Finding elements and acting on them (Module 4)                       |
+| `docs/review-checklist.md`       | What to check before a change goes in (Module 8)                     |
 | `playwright.config.ts`           | Test folder, shop address from a setting, language, deadlines        |
 | `.env.example`                   | The names of the settings, with no values (Module 7)                 |
 | `package.json`                   | The packages the suite needs, at fixed versions                      |
@@ -110,6 +111,8 @@ sets (lesson 8.6). `npm run check:code` runs the three checks that
 read the code: `tsc`, the linter, and Prettier's check of the layout.
 `npm run check` runs them first, then the tests. It also fails when a
 test file still holds a `test.only` (lesson 2.4 explains why).
+Before you ask anyone to review a change, read it against
+`docs/review-checklist.md` (lesson 8.8).
 
 ## How the suite is laid out
 
