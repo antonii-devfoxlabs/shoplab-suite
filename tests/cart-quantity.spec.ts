@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { CataloguePage } from "../pages/catalogue-page.ts";
+import { CartTable } from "../components/cart-table.ts";
 
 test.describe("the cart quantity", () => {
   test("changing Desk Mat to 2 doubles its total", async ({ page }) => {
@@ -7,23 +8,19 @@ test.describe("the cart quantity", () => {
     const catalogue = new CataloguePage(page);
     await catalogue.goto();
     await catalogue.addToCart("Cable Organizer");
-    await expect(page.getByLabel("items in the cart")).toHaveText("1");
+    await expect(catalogue.header.cartCount).toHaveText("1");
     await catalogue.addToCart("Desk Mat");
-    await expect(page.getByLabel("items in the cart")).toHaveText("2");
-    await page.goto("/cart");
+    await expect(catalogue.header.cartCount).toHaveText("2");
+    await catalogue.header.openCart();
+    const cartTable = new CartTable(page);
 
     // Act
-    await page.getByLabel("Quantity of Desk Mat").fill("2");
     const updateAnswered = page.waitForResponse(
       (response) =>
         response.request().method() === "PATCH" &&
         response.url().includes("/api/v1/cart/items/"),
     );
-    await page
-      .getByRole("row")
-      .filter({ hasText: "Desk Mat" })
-      .getByRole("button", { name: "Update" })
-      .click();
+    await cartTable.changeQuantity("Desk Mat", 2);
     const updateResponse = await updateAnswered;
 
     // Assert

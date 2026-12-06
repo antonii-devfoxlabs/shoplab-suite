@@ -1,5 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { CataloguePage } from "../pages/catalogue-page.ts";
+import { SiteHeader } from "../components/site-header.ts";
+import { CartTable } from "../components/cart-table.ts";
 
 test.describe("the product page", () => {
   test("choosing 3 Desk Mats makes the badge say 3", async ({ page }) => {
@@ -11,8 +13,8 @@ test.describe("the product page", () => {
     await page.getByRole("button", { name: "Add to Cart" }).click();
 
     // Assert
-    const badge = page.getByLabel("items in the cart");
-    await expect(badge).toHaveText("3");
+    const header = new SiteHeader(page);
+    await expect(header.cartCount).toHaveText("3");
   });
 
   test("adding Desk Mat puts one line in the cart", async ({ page }) => {
@@ -31,8 +33,8 @@ test.describe("the product page", () => {
 
     // Assert
     expect(addResponse.status()).toBe(201);
-    const deskMatRows = page.getByRole("row").filter({ hasText: "Desk Mat" });
-    await expect(deskMatRows).toHaveCount(1);
+    const cartTable = new CartTable(page);
+    await expect(cartTable.line("Desk Mat")).toHaveCount(1);
   });
 
   test("Desk Mat opens in a new tab", async ({ page, context }) => {

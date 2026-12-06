@@ -26,14 +26,17 @@ These files are in the repository, so every copy has them:
 | `tests/auth.setup.ts`         | One shared customer, signed up or in, and saved (Module 7)       |
 | `tests/account.spec.ts`       | Pages of a signed-in customer, from that save (Module 7)         |
 | `tests/checkout.spec.ts`      | The checkout form: an order, and every required field (Module 7) |
+| `tests/header.spec.ts`        | The header on the empty cart page (Module 8)                     |
 | `pages/catalogue-page.ts`     | The catalogue page object: its parts and actions (Module 8)      |
+| `components/site-header.ts`   | The header: its links and the cart badge (Module 8)              |
+| `components/cart-table.ts`    | The cart table: each product's row and its actions (Module 8)    |
 | `docs/checkout-map.md`        | The checkout flow, its controls' locators (Modules 3, 4)         |
 | `docs/locator-strategy.md`    | Finding elements and acting on them (Module 4)                   |
 | `playwright.config.ts`        | Test folder, shop address from a setting, language, deadlines    |
 | `.env.example`                | The names of the settings, with no values (Module 7)             |
 | `package.json`                | The packages the suite needs, at fixed versions                  |
 | `package-lock.json`           | The exact version of every package, theirs included              |
-| `tsconfig.json`               | How TypeScript checks the test code and the page objects         |
+| `tsconfig.json`               | How TypeScript checks tests, page and component objects          |
 | `.oxlintrc.json`              | Lint rules: awaited promises, no fixed sleep (Module 5)          |
 | `.nvmrc`                      | The Node.js version the suite is written for: 24                 |
 | `.gitignore`                  | What Git leaves out: what the commands below make                |

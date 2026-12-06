@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { CataloguePage } from "../pages/catalogue-page.ts";
+import { CartTable } from "../components/cart-table.ts";
 
 test.describe("the cart badge", () => {
   test("adding a product makes it say 1", async ({ page }) => {
@@ -11,7 +12,7 @@ test.describe("the cart badge", () => {
     await catalogue.addToCart("Cable Organizer");
 
     // Assert
-    await expect(page.getByLabel("items in the cart")).toHaveText("1");
+    await expect(catalogue.header.cartCount).toHaveText("1");
   });
 });
 
@@ -27,21 +28,14 @@ test.describe("the cart lines", () => {
     });
     expect(deskMatAdded.status()).toBe(201);
     await page.goto("/cart");
+    const cartTable = new CartTable(page);
 
     // Act
-    await page
-      .getByRole("row")
-      .filter({ hasText: "Desk Mat" })
-      .getByRole("button", { name: "Remove" })
-      .click();
+    await cartTable.remove("Desk Mat");
 
     // Assert
-    await expect(
-      page.getByRole("row").filter({ hasText: "Cable Organizer" }),
-    ).toHaveCount(1);
-    await expect(
-      page.getByRole("row").filter({ hasText: "Desk Mat" }),
-    ).toHaveCount(0);
+    await expect(cartTable.line("Cable Organizer")).toHaveCount(1);
+    await expect(cartTable.line("Desk Mat")).toHaveCount(0);
 
     // Clean up
     const cableBody = await cableAdded.json();

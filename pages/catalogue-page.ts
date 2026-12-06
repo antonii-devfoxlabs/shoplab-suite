@@ -1,4 +1,5 @@
 import { type Locator, type Page } from "@playwright/test";
+import { SiteHeader } from "../components/site-header.ts";
 
 // The catalogue page: where its parts are, and what a shopper does there.
 // It finds and it acts. It checks nothing: every check stays in the test.
@@ -9,6 +10,7 @@ export class CataloguePage {
   readonly searchBox: Locator;
   readonly searchButton: Locator;
   readonly products: Locator;
+  readonly header: SiteHeader;
 
   constructor(page: Page) {
     this.page = page;
@@ -17,6 +19,7 @@ export class CataloguePage {
     this.searchBox = page.getByLabel("Search by name");
     this.searchButton = page.getByRole("button", { name: "Search" });
     this.products = page.getByRole("listitem");
+    this.header = new SiteHeader(page);
   }
 
   async goto() {
