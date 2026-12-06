@@ -2,8 +2,9 @@
 
 Every change to this suite is read against this list: your own change
 before you ask anyone to review it, and a teammate's before you approve
-it. Go in order. The first questions cost the least, and a "no" there
-means the later ones can wait.
+it. Go in order. The first questions cost the least. If the first one
+gets a no, stop and send the change back. After that, write down every
+no you find, so the author can fix them all at once.
 
 ## 1. Does it run?
 
@@ -14,8 +15,8 @@ means the later ones can wait.
 
 ## 2. Can it fail?
 
-- [ ] You saw it red: undo its action, or change the value it expects,
-      and it fails. Then put it back, and it passes.
+- [ ] You saw it red: skip its action, or change the value it expects,
+      and it fails. Then undo it, and it passes.
 - [ ] The failure says what went wrong: what was expected, and what the
       page showed.
 
