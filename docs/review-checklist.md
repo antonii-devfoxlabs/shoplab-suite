@@ -1,0 +1,52 @@
+# The review checklist
+
+Every change to this suite is read against this list: your own change
+before you ask anyone to review it, and a teammate's before you approve
+it. Go in order. The first questions cost the least, and a "no" there
+means the later ones can wait.
+
+## 1. Does it run?
+
+- [ ] `npm run check` passes: types, lint rules, layout, and every test,
+      with no `test.only` left.
+- [ ] The new test is in the run: the count of tests went up by one, and
+      its title is in the output.
+
+## 2. Can it fail?
+
+- [ ] You saw it red: undo its action, or change the value it expects,
+      and it fails. Then put it back, and it passes.
+- [ ] The failure says what went wrong: what was expected, and what the
+      page showed.
+
+## 3. Does it check what its title says?
+
+- [ ] The title names an action and its result.
+- [ ] An assertion checks that result, as a shopper would see it, with
+      `await expect(…)` on a locator, which retries.
+
+## 4. Will it pass tomorrow?
+
+- [ ] Every locator follows `docs/locator-strategy.md`: a role, a label or
+      a test id, found inside its part. No place in a list, such as
+      `first()`, and no generated class name.
+- [ ] It waits for a condition, never for a fixed time.
+- [ ] It makes its own data, needs no other test to run first, and cleans
+      up what it leaves in the shop.
+
+## 5. Does it fit the suite?
+
+- [ ] It is in the right folder and file, named and tagged as the README
+      says.
+- [ ] It uses the page objects, components, helpers and fixtures the
+      suite has. New shared code goes to its home.
+- [ ] The diff holds only what the change is for (`git diff --stat`), and
+      the commit is worded like the ones before it.
+
+## A review comment
+
+- **Where**: the file and the line.
+- **What happens**: what the line does, and what that costs.
+- **A way out**: the change you suggest.
+- **How much it matters**: _must_ (the change waits for it) or _nit_ (a
+  matter of taste: the author decides).
