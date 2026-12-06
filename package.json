@@ -1,0 +1,19 @@
+{
+    "name": "shoplab-web-tests",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "test": "playwright test",
+        "lint": "oxlint",
+        "format": "prettier --write .",
+        "verify": "tsc --noEmit && oxlint && prettier --check . && playwright test --forbid-only"
+    },
+    "devDependencies": {
+        "@playwright/test": "1.65.1",
+        "@types/node": "24.10.1",
+        "oxlint": "1.96.0",
+        "oxlint-tsgolint": "7.0.2009",
+        "prettier": "3.10.2",
+        "typescript": "7.0.2"
+    }
+}
