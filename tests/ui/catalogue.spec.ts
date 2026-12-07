@@ -49,26 +49,24 @@ test.describe("the product cards", { tag: "@SL-3" }, () => {
   test(
     "opening Cable Organizer shows its page",
     { tag: "@smoke" },
-    async ({ catalogue, page }) => {
+    async ({ catalogue, productPage }) => {
       // Act
       await catalogue.openProduct("Cable Organizer");
 
-      // Assert: on the product page, which has no page object yet
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-        "Cable Organizer",
-      );
+      // Assert: on the product page
+      await expect(productPage.heading).toHaveText("Cable Organizer");
     },
   );
 
   test("opening Cable Organizer shows its price", async ({
     catalogue,
-    page,
+    productPage,
   }) => {
     // Act
     await catalogue.openProduct("Cable Organizer");
 
-    // Assert: on the product page, which has no page object yet
-    await expect(page.getByTestId("product-price")).toHaveText("€9.99");
+    // Assert: on the product page
+    await expect(productPage.price).toHaveText("€9.99");
   });
 });
 

@@ -5,12 +5,14 @@ import { type Locator, type Page } from "@playwright/test";
 export class ProductPage {
   readonly page: Page;
   readonly heading: Locator;
+  readonly price: Locator;
   readonly quantity: Locator;
   readonly addToCartButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
     this.heading = page.getByRole("heading", { level: 1 });
+    this.price = page.getByTestId("product-price");
     this.quantity = page.getByLabel("Quantity");
     this.addToCartButton = page.getByRole("button", { name: "Add to Cart" });
   }
