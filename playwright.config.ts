@@ -10,6 +10,9 @@ if (existsSync(".env")) {
 export default defineConfig({
   testDir: "./tests",
   timeout: 30_000,
+  // No retries: a test that passes only on a second try is flaky. Find
+  // its cause and fix it; a retry would only hide it (lesson 9.5).
+  retries: 0,
   expect: { timeout: 5_000 },
   use: {
     // The shop to test: SHOPLAB_URL if it is set, build 1.0 if not

@@ -37,7 +37,7 @@ These files are in the repository, so every copy has them:
 | `docs/checkout-map.md`           | The checkout flow, its controls' locators (Modules 3, 4)              |
 | `docs/locator-strategy.md`       | Finding elements and acting on them (Module 4)                        |
 | `docs/review-checklist.md`       | What to check before a change goes in (Module 8)                      |
-| `playwright.config.ts`           | Test folder, shop address, deadlines, what a failure keeps (Module 9) |
+| `playwright.config.ts`           | Shop address, deadlines, no retries, what a failure keeps (Module 9)  |
 | `.env.example`                   | The names of the settings, with no values (Module 7)                  |
 | `package.json`                   | The packages the suite needs, at fixed versions                       |
 | `package-lock.json`              | The exact version of every package, theirs included                   |
