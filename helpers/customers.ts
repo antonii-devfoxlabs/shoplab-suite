@@ -1,11 +1,23 @@
-import { expect, type APIRequestContext } from "@playwright/test";
+import { test, expect, type APIRequestContext } from "@playwright/test";
 
 // The password of every customer the suite signs up. A test that signs
 // in again reads it from here, so the copies always stay the same.
 export const customerPassword = "practice-only";
 
-// A new invented customer, with an email no other test has used
+// A CI server signs nobody up unless its repository says it may. It
+// runs on every push, and each run would leave a new customer on a shop
+// other learners share (lesson 10.2).
+export function skipSignUpOnCiUnlessAllowed() {
+  test.skip(
+    Boolean(process.env.CI) && process.env.SHOPLAB_ALLOW_SIGN_UP !== "yes",
+    "signs up a customer; on CI only when SHOPLAB_ALLOW_SIGN_UP is yes",
+  );
+}
+
+// A new invented customer, with an email no other test has used. Every
+// test that signs up starts here, so on CI it is skipped here too.
 export function newCustomer() {
+  skipSignUpOnCiUnlessAllowed();
   return {
     firstName: "Ana",
     lastName: "Lopez",
