@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "playwright test",
+    "smoke": "playwright test --grep @smoke",
     "lint": "oxlint",
     "format": "prettier --write .",
     "check:code": "tsc --noEmit && oxlint && prettier --check .",
