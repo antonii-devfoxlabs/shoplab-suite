@@ -10,7 +10,7 @@ export class SiteHeader {
 
   constructor(page: Page) {
     this.root = page.getByRole("banner");
-    this.catalogueLink = this.root.getByRole("link", { name: "Catalogue" });
+    this.catalogueLink = this.root.getByRole("link", { name: "Products" });
     this.cartLink = this.root.getByRole("link", { name: "Cart" });
     this.cartCount = this.root.getByLabel("items in the cart");
   }

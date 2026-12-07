@@ -1,9 +1,5 @@
-import {
-  test as base,
-  expect,
-  type APIRequestContext,
-  type Page,
-} from "@playwright/test";
+import { type APIRequestContext, type Page } from "@playwright/test";
+import { test as base, expect } from "../../fixtures/shop.ts";
 import { addToCart } from "../../helpers/cart.ts";
 import { cancelOpenOrders, signUpCustomer } from "../../helpers/customers.ts";
 

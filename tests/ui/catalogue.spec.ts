@@ -66,8 +66,11 @@ test.describe("the product cards", { tag: "@SL-3" }, () => {
     // Act
     await catalogue.openProduct("Cable Organizer");
 
-    // Assert: on the product page, which has no page object yet
-    await expect(page.getByTestId("product-price")).toHaveText("€9.99");
+    // Assert: on the product page, which has no page object yet. The
+    // product page loads fast, so one second is plenty.
+    await expect(page.getByTestId("product-price")).toHaveText("€9.99", {
+      timeout: 1_000,
+    });
   });
 });
 
@@ -91,7 +94,7 @@ test.describe("the search", { tag: "@SL-3" }, () => {
     await catalogue.search("Teapot");
 
     // Assert
-    await expect(page.getByText("No products match")).toBeVisible();
+    await expect(page.getByText("No products found")).toBeVisible();
     await expect(catalogue.products).toHaveCount(0);
   });
 });
