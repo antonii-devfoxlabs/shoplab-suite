@@ -38,8 +38,9 @@ These files are in the repository, so every copy has them:
 | `docs/locator-strategy.md`       | Finding elements and acting on them (Module 4)                        |
 | `docs/review-checklist.md`       | What to check before a change goes in (Module 8)                      |
 | `docs/bug-report.md`             | How to report a red that is the shop's fault (Module 9)               |
+| `docs/level-1-checklist.md`      | The whole suite against Level 1's promise (Module 10)                 |
 | `pull_request_template.md`       | What every pull request says before its review (Module 10)            |
-| `.github/workflows/tests.yml`    | Runs the suite on GitHub on every push and pull request (Module 10)   |
+| `.github/workflows/tests.yml`    | Runs the suite on GitHub on every push, and every night (Module 10)   |
 | `playwright.config.ts`           | Shop address, deadlines, no retries, evidence, report (Modules 9, 10) |
 | `.env.example`                   | The names of the settings, with no values (Module 7)                  |
 | `package.json`                   | The packages the suite needs, at fixed versions                       |
@@ -135,6 +136,8 @@ any order.
 On GitHub the smoke set runs first, and the whole suite only after it
 passes. The workflow also runs every night at 02:30 UTC, and by hand
 from the **Run workflow** button on the **Actions** tab (lesson 10.6).
+Once a module, and before you call the suite done, read the whole
+suite against `docs/level-1-checklist.md` (lesson 10.7).
 
 ## How the suite is laid out
 
@@ -196,6 +199,7 @@ your work with the course's at the same point:
 | `m07` | Module 7, State, Setup and Test Data                  |
 | `m08` | Module 8, Structure: Page Objects and Readable Suites |
 | `m09` | Module 9, Failures and Debugging                      |
+| `m10` | Module 10, Tests in the Pipeline                      |
 
 `git switch -c my-suite m01` above starts your own branch,
 `my-suite`, from the tag. Your work goes there, and `git diff m01`
