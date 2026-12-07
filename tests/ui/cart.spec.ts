@@ -3,13 +3,17 @@ import { CartTable } from "../../components/cart-table.ts";
 import { addToCart } from "../../helpers/cart.ts";
 
 test.describe("the cart badge", { tag: "@SL-4" }, () => {
-  test("adding a product makes it say 1", async ({ catalogue }) => {
-    // Act
-    await catalogue.addToCart("Cable Organizer");
+  test(
+    "adding a product makes it say 1",
+    { tag: "@smoke" },
+    async ({ catalogue }) => {
+      // Act
+      await catalogue.addToCart("Cable Organizer");
 
-    // Assert
-    await expect(catalogue.header.cartCount).toHaveText("1");
-  });
+      // Assert
+      await expect(catalogue.header.cartCount).toHaveText("1");
+    },
+  );
 });
 
 test.describe("the cart lines", { tag: "@SL-4" }, () => {
