@@ -14,6 +14,10 @@
       {
         "property": "waitForTimeout",
         "message": "A fixed sleep waits for time. Wait on a condition."
+      },
+      {
+        "property": "pause",
+        "message": "A pause waits for a person. Remove it before you commit."
       }
     ],
     "no-restricted-globals": [
