@@ -1,11 +1,17 @@
 # Runs the suite on GitHub after every push to the main branch and to
-# every pull request, so each change shows its result before the merge
+# every pull request, so each change shows its result before the merge,
+# and once every night, to catch a change in the shop itself
 name: Tests
 
 on:
   push:
     branches: [main, my-suite]
   pull_request:
+  schedule:
+    # 02:30 UTC every day. Off the hour: GitHub is busiest at the hour
+    - cron: "30 2 * * *"
+  # A Run workflow button on the Actions tab, to run it by hand
+  workflow_dispatch:
 
 jobs:
   test:
@@ -25,6 +31,13 @@ jobs:
 
       - name: Install the browser
         run: npx playwright install --with-deps chromium
+
+      - name: Run the smoke tests
+        # The shop's main road first: if it is broken, the run stops
+        # here, before the whole suite runs
+        run: npm run smoke
+        env:
+          SHOPLAB_ALLOW_SIGN_UP: ${{ vars.SHOPLAB_ALLOW_SIGN_UP }}
 
       - name: Check the code and run the tests
         run: npm run check

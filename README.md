@@ -132,6 +132,9 @@ from the run's page (lesson 10.4).
 The workers take the tests one at a time, not a file at a time
 (`fullyParallel`, lesson 10.5), so every test must pass alone and in
 any order.
+On GitHub the smoke set runs first, and the whole suite only after it
+passes. The workflow also runs every night at 02:30 UTC, and by hand
+from the **Run workflow** button on the **Actions** tab (lesson 10.6).
 
 ## How the suite is laid out
 
@@ -172,6 +175,10 @@ like it.
   story carries that story's tag too.
 - A test that checks no story carries no tag.
 - `npx playwright test --grep "@SL-4"` runs the tests of one story.
+- A few tests also carry `@smoke`: the smoke set, one test for each
+  part of the shop's main road (lesson 10.6). It runs only as a
+  guest, because the pipeline signs nobody up. `npm run smoke` runs
+  it.
 
 ## One Git tag per module
 
