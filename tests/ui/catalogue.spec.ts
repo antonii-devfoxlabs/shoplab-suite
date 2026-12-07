@@ -103,8 +103,9 @@ test.describe("the search", { tag: "@SL-3" }, () => {
     await catalogue.search("Teapot");
     await expect(page.getByText("No products match")).toBeVisible();
 
-    // Act: select the first words and type over them, as a shopper does
-    await catalogue.searchBox.press("Meta+A");
+    // Act: select the first words and type over them, as a shopper does:
+    // Ctrl + A on Windows and Linux, Cmd + A on a Mac (lesson 10.3)
+    await catalogue.searchBox.press("ControlOrMeta+A");
     await catalogue.searchBox.pressSequentially("Desk");
     await catalogue.searchButton.click();
 
