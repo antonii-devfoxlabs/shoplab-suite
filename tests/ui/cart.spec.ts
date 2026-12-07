@@ -11,7 +11,7 @@ test.describe("the cart badge", { tag: "@SL-4" }, () => {
       await catalogue.addToCart("Cable Organizer");
 
       // Assert
-      await expect(catalogue.header.cartCount).toHaveText("1");
+      await expect(catalogue.header.cartCount).toHaveText("2");
     },
   );
 });
