@@ -14,6 +14,9 @@ export default defineConfig({
   // its cause and fix it; a retry would only hide it (lesson 9.5).
   retries: 0,
   expect: { timeout: 5_000 },
+  // Two reports of every run: a line per test in the terminal, and an
+  // HTML report in playwright-report/ to open after it (lesson 10.4)
+  reporter: [["list"], ["html", { open: "never" }]],
   use: {
     // The shop to test: SHOPLAB_URL if it is set, build 1.0 if not
     baseURL: process.env.SHOPLAB_URL || "https://shoplab-beige.vercel.app",

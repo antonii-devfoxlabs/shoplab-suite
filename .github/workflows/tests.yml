@@ -32,3 +32,12 @@ jobs:
           # Empty unless the repository sets it to yes: then the tests
           # that sign up a customer run here too
           SHOPLAB_ALLOW_SIGN_UP: ${{ vars.SHOPLAB_ALLOW_SIGN_UP }}
+
+      - name: Keep the report
+        # Also after a red step: a red run is when you need it most
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 30
