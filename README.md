@@ -37,6 +37,7 @@ These files are in the repository, so every copy has them:
 | `docs/checkout-map.md`           | The checkout flow, its controls' locators (Modules 3, 4)              |
 | `docs/locator-strategy.md`       | Finding elements and acting on them (Module 4)                        |
 | `docs/review-checklist.md`       | What to check before a change goes in (Module 8)                      |
+| `docs/bug-report.md`             | How to report a red that is the shop's fault (Module 9)               |
 | `playwright.config.ts`           | Shop address, deadlines, no retries, what a failure keeps (Module 9)  |
 | `.env.example`                   | The names of the settings, with no values (Module 7)                  |
 | `package.json`                   | The packages the suite needs, at fixed versions                       |
@@ -113,7 +114,8 @@ read the code: `tsc`, the linter, and Prettier's check of the layout.
 `npm run check` runs them first, then the tests. It also fails when a
 test file still holds a `test.only` (lesson 2.4 explains why).
 Before you ask anyone to review a change, read it against
-`docs/review-checklist.md` (lesson 8.8).
+`docs/review-checklist.md` (lesson 8.8). When a red test is the
+shop's fault, report it as `docs/bug-report.md` says (lesson 9.6).
 
 ## How the suite is laid out
 
@@ -170,6 +172,7 @@ your work with the course's at the same point:
 | `m06` | Module 6, API Tests                                   |
 | `m07` | Module 7, State, Setup and Test Data                  |
 | `m08` | Module 8, Structure: Page Objects and Readable Suites |
+| `m09` | Module 9, Failures and Debugging                      |
 
 `git switch -c my-suite m01` above starts your own branch,
 `my-suite`, from the tag. Your work goes there, and `git diff m01`
