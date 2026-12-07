@@ -38,6 +38,7 @@ These files are in the repository, so every copy has them:
 | `docs/locator-strategy.md`       | Finding elements and acting on them (Module 4)                        |
 | `docs/review-checklist.md`       | What to check before a change goes in (Module 8)                      |
 | `docs/bug-report.md`             | How to report a red that is the shop's fault (Module 9)               |
+| `pull_request_template.md`       | What every pull request says before its review (Module 10)            |
 | `playwright.config.ts`           | Shop address, deadlines, no retries, what a failure keeps (Module 9)  |
 | `.env.example`                   | The names of the settings, with no values (Module 7)                  |
 | `package.json`                   | The packages the suite needs, at fixed versions                       |
@@ -116,6 +117,8 @@ test file still holds a `test.only` (lesson 2.4 explains why).
 Before you ask anyone to review a change, read it against
 `docs/review-checklist.md` (lesson 8.8). When a red test is the
 shop's fault, report it as `docs/bug-report.md` says (lesson 9.6).
+Every change joins the suite through a pull request of its own,
+which `pull_request_template.md` fills in (lesson 10.1).
 
 ## How the suite is laid out
 
