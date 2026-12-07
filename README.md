@@ -39,6 +39,7 @@ These files are in the repository, so every copy has them:
 | `docs/review-checklist.md`       | What to check before a change goes in (Module 8)                      |
 | `docs/bug-report.md`             | How to report a red that is the shop's fault (Module 9)               |
 | `pull_request_template.md`       | What every pull request says before its review (Module 10)            |
+| `.github/workflows/tests.yml`    | Runs the suite on GitHub on every push and pull request (Module 10)   |
 | `playwright.config.ts`           | Shop address, deadlines, no retries, what a failure keeps (Module 9)  |
 | `.env.example`                   | The names of the settings, with no values (Module 7)                  |
 | `package.json`                   | The packages the suite needs, at fixed versions                       |
@@ -119,6 +120,10 @@ Before you ask anyone to review a change, read it against
 shop's fault, report it as `docs/bug-report.md` says (lesson 9.6).
 Every change joins the suite through a pull request of its own,
 which `pull_request_template.md` fills in (lesson 10.1).
+GitHub runs `npm run check` on every push to the main branch and to
+every pull request, as `.github/workflows/tests.yml` says (lesson
+10.2). There it skips the tests that sign up a customer, unless the
+repository's variable `SHOPLAB_ALLOW_SIGN_UP` is `yes`.
 
 ## How the suite is laid out
 
