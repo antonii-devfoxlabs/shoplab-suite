@@ -12,7 +12,7 @@ test.describe("pages of a signed-in customer", () => {
       await page.goto("/account");
 
       // Assert
-      await expect(page.getByTestId("account-name")).toHaveText("Ana Lopez");
+      await expect(page.getByTestId("account-name")).toHaveText("Lena Berg");
     },
   );
 

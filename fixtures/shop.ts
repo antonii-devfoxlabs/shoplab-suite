@@ -1,4 +1,4 @@
-import { test as base } from "@playwright/test";
+import { test as base } from "../planted/network.ts";
 import { CataloguePage } from "../pages/catalogue-page.ts";
 import { ProductPage } from "../pages/product-page.ts";
 import { SiteHeader } from "../components/site-header.ts";
