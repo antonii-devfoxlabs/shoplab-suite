@@ -40,7 +40,7 @@ These files are in the repository, so every copy has them:
 | `docs/bug-report.md`             | How to report a red that is the shop's fault (Module 9)               |
 | `pull_request_template.md`       | What every pull request says before its review (Module 10)            |
 | `.github/workflows/tests.yml`    | Runs the suite on GitHub on every push and pull request (Module 10)   |
-| `playwright.config.ts`           | Shop address, deadlines, no retries, what a failure keeps (Module 9)  |
+| `playwright.config.ts`           | Shop address, deadlines, no retries, evidence, report (Modules 9, 10) |
 | `.env.example`                   | The names of the settings, with no values (Module 7)                  |
 | `package.json`                   | The packages the suite needs, at fixed versions                       |
 | `package-lock.json`              | The exact version of every package, theirs included                   |
@@ -58,6 +58,7 @@ it out:
 | `npm install`                     | `node_modules/`: the packages themselves |
 | `npx playwright install chromium` | The browser, in a cache folder of yours  |
 | `npx playwright test`             | `test-results/`: what the last run left  |
+| `npx playwright test`             | `playwright-report/`: its HTML report    |
 | `npx playwright test`             | `playwright/.auth/`: a saved sign-in     |
 | You, from `.env.example`          | `.env`: your settings and passwords      |
 
@@ -124,6 +125,10 @@ GitHub runs `npm run check` on every push to the main branch and to
 every pull request, as `.github/workflows/tests.yml` says (lesson
 10.2). There it skips the tests that sign up a customer, unless the
 repository's variable `SHOPLAB_ALLOW_SIGN_UP` is `yes`.
+Every run writes an HTML report to `playwright-report/`, and
+`npx playwright show-report` opens it. On GitHub the run keeps that
+report as an artifact called `playwright-report`, which you download
+from the run's page (lesson 10.4).
 
 ## How the suite is laid out
 
