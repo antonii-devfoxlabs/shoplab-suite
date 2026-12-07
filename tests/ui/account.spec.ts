@@ -1,7 +1,11 @@
 import { test, expect } from "@playwright/test";
+import { skipSignUpOnCiUnlessAllowed } from "../../helpers/customers.ts";
 
 // Every test in this file starts signed in as the shared customer
 test.use({ storageState: "playwright/.auth/customer.json" });
+
+// The setup signs that customer up, so where it may not, these wait too
+skipSignUpOnCiUnlessAllowed();
 
 test.describe("pages of a signed-in customer", () => {
   test(
