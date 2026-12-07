@@ -34,8 +34,6 @@ jobs:
           SHOPLAB_ALLOW_SIGN_UP: ${{ vars.SHOPLAB_ALLOW_SIGN_UP }}
 
       - name: Keep the report
-        # Also after a red step: a red run is when you need it most
-        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
           name: playwright-report
