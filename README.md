@@ -40,7 +40,7 @@ These files are in the repository, so every copy has them:
 | `docs/checkout-map.md`           | The checkout flow, its controls' locators (Modules 3, 4)                     |
 | `docs/locator-strategy.md`       | Finding elements and acting on them (Module 4)                               |
 | `docs/review-checklist.md`       | What to check before a change goes in (Module 8)                             |
-| `docs/layers.md`                 | The suite's six layers, and what each may use (lesson 2.2.1)                 |
+| `docs/layers.md`                 | The six layers, what each may use, the kind of framework (2.2.1, 2.2.2)      |
 | `docs/bug-report.md`             | How to report a red that is the shop's fault (Module 9)                      |
 | `docs/level-1-checklist.md`      | The whole suite against Level 1's promise (Module 10)                        |
 | `pull_request_template.md`       | What every pull request says before its review (Module 10)                   |

@@ -24,6 +24,22 @@ setting itself.
 `components/` imports nothing from `tests/`, `fixtures/`, `domain/` or
 `helpers/` (lesson 2.2.1).
 
+## The kind of framework it is
+
+A hybrid of two kinds (lesson 2.2.2):
+
+- **Modular**: the steps that tests repeat live once, in page clients,
+  helpers and fixtures, and the tests call them.
+- **Data-driven**: where one rule has many cases, the test is written
+  once and runs for each row of a list: `requiredFields` in
+  `tests/ui/checkout.spec.ts`, the phone lists in
+  `tests/api/orders.spec.ts`.
+
+It is not keyword-driven. Every test is TypeScript, written by people
+who write code, so `tsc` catches a misspelt step before any test runs.
+A table of keywords would pay only if people who do not write code
+wrote the tests.
+
 ## Where the suite does not follow it yet
 
 - `tests/auth.setup.ts` and `helpers/customers.ts` read settings from
