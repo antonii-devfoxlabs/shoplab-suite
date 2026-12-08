@@ -49,6 +49,27 @@
           }
         ]
       }
+    },
+    {
+      "files": ["api/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "**/tests/**",
+                  "**/fixtures/**",
+                  "**/domain/**",
+                  "**/helpers/**"
+                ],
+                "message": "An API client knows its API; pass values in."
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }
