@@ -1,4 +1,5 @@
 import { test, expect } from "../../fixtures/shop.ts";
+import { CartApi } from "../../api/cart-api.ts";
 import { CartTable } from "../../components/cart-table.ts";
 import { addToCart } from "../../helpers/cart.ts";
 
@@ -32,9 +33,7 @@ test.describe("the cart lines", { tag: "@SL-4" }, () => {
     await expect(cartTable.row("Desk Mat")).toHaveCount(0);
 
     // Clean up
-    const removed = await page.request.delete(
-      `/api/v1/cart/items/${cableItemId}`,
-    );
+    const removed = await new CartApi(page.request).remove(cableItemId);
     expect(removed.status()).toBe(200);
   });
 });
