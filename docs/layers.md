@@ -132,8 +132,8 @@ who do not write code write or review the scenarios of every story.
 
 - `tests/auth.setup.ts` and `helpers/customers.ts` read settings from
   the environment themselves (lesson 2.3.7).
-- The orders, sign-up, sign-in and product search requests are still
-  sent by the tests and helpers themselves: `tests/api/orders.spec.ts`,
+- The sign-up, sign-in and product search requests are still sent by
+  the tests and helpers themselves: `tests/api/orders.spec.ts`,
   `tests/api/catalogue.spec.ts`, `tests/auth.setup.ts` and
   `helpers/customers.ts`. Give a part of the API its client when you
   next change a test that uses it.

@@ -35,6 +35,7 @@ These files are in the repository, so every copy has them:
 | `components/site-header.ts`      | The header: its links and the cart badge (Module 8)                                 |
 | `components/cart-table.ts`       | The cart table: each product's row and its actions (Module 8)                       |
 | `api/cart-api.ts`                | The cart API: its paths, a schema of the cart (lesson 2.2.7)                        |
+| `api/orders-api.ts`              | The orders API: its paths, a schema of an order (lesson 2.2.7)                      |
 | `api/api-error.ts`               | The error every API answer may hold, read by a schema (2.2.7)                       |
 | `helpers/customers.ts`           | Shared steps: sign up a customer, cancel their orders (Module 8)                    |
 | `helpers/cart.ts`                | Shared steps: put a product in the cart (Module 8)                                  |
