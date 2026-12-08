@@ -33,5 +33,6 @@ setting itself.
   words and the requests (lesson 2.2.7).
 - `tests/ui/checkout.spec.ts` and `tests/api/orders.spec.ts` each write
   their own `customer` fixture (lesson 2.2.5).
-- `tests/ui/sign-up.spec.ts` and `tests/ui/account.spec.ts` find the
-  page's parts in the test (lesson 2.2.3).
+- `tests/ui/sign-up.spec.ts` fills its form in the test, and several
+  UI tests (account, cart, catalogue, header, cart quantity) find the
+  page's text and parts in the test (lesson 2.2.3).
