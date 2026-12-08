@@ -77,15 +77,15 @@ the same journeys through both the pages and the API.
 The fixtures are parts that a test asks for, not a parent that every
 test inherits from (lesson 2.2.5):
 
-- **One part per file.** `fixtures/pages.ts` makes the page clients;
-  `fixtures/customers.ts` makes a new customer. Each fixture asks for
-  what it needs by name.
+- **One kind of part per file.** `fixtures/pages.ts` makes the page
+  clients; `fixtures/customers.ts` makes a new customer. Each fixture
+  asks for what it needs by name.
 - **Merged where the tests need them.** `fixtures/shop.ts` merges both
-  parts for the UI tests, and gives the customer the page's own
+  files for the UI tests, and gives the customer the page's own
   request. The API tests import `fixtures/customers.ts` alone, with no
   browser.
-- **One `extend` on top, never a ladder.** A spec file may add a part
-  of its own, as `tests/ui/checkout.spec.ts` adds `cart`.
+- **One `extend` on top, never a chain of them.** A spec file may add
+  a part of its own, as `tests/ui/checkout.spec.ts` adds `cart`.
 - **No fixture builds everything.** A test gets the parts it names,
   and nothing else.
 

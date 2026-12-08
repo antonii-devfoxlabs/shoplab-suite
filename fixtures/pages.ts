@@ -6,7 +6,7 @@ import { ProductPage } from "../pages/product-page.ts";
 import { SignUpPage } from "../pages/sign-up-page.ts";
 import { SiteHeader } from "../components/site-header.ts";
 
-// One part of the shop's fixtures: a client for each page, made on
+// One file of the shop's fixtures: a client for each page, made on
 // the test's own page
 type PageFixtures = {
   catalogue: CataloguePage;

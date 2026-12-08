@@ -2,8 +2,8 @@ import { mergeTests } from "@playwright/test";
 import { test as customers } from "./customers.ts";
 import { test as pages } from "./pages.ts";
 
-// The fixtures of every test of the shop's pages, made of two parts:
-// the page clients, and a new customer
+// The fixtures of every test of the shop's pages, merged from two
+// files: the page clients, and a new customer
 export const test = mergeTests(pages, customers).extend({
   // A page test's customer signs up on the page's own request, which
   // shares the page's cookies, so the page is signed in too
