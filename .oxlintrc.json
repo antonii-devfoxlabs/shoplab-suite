@@ -43,7 +43,7 @@
                   "**/domain/**",
                   "**/helpers/**"
                 ],
-                "message": "A page or component client knows the page only. The layers above it pass the values in."
+                "message": "A page client knows its page; pass values in."
               }
             ]
           }
