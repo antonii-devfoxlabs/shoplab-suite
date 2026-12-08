@@ -3,6 +3,7 @@ import { CataloguePage } from "../pages/catalogue-page.ts";
 import { CheckoutPage } from "../pages/checkout-page.ts";
 import { OrderPage } from "../pages/order-page.ts";
 import { ProductPage } from "../pages/product-page.ts";
+import { SignUpPage } from "../pages/sign-up-page.ts";
 import { SiteHeader } from "../components/site-header.ts";
 
 // The fixtures every test of the shop's pages can ask for
@@ -11,6 +12,7 @@ type ShopFixtures = {
   productPage: ProductPage;
   checkoutPage: CheckoutPage;
   orderPage: OrderPage;
+  signUpPage: SignUpPage;
   header: SiteHeader;
 };
 
@@ -35,6 +37,11 @@ export const test = base.extend<ShopFixtures>({
   // The page of an order, which opens after Place Order
   orderPage: async ({ page }, use) => {
     await use(new OrderPage(page));
+  },
+
+  // The sign-up page, not yet open
+  signUpPage: async ({ page }, use) => {
+    await use(new SignUpPage(page));
   },
 
   // The header of whatever page the test opens

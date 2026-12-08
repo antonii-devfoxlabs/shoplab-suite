@@ -1,18 +1,18 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "../../fixtures/shop.ts";
 import { newCustomer } from "../../helpers/customers.ts";
 
-test("a new customer can sign up", { tag: "@SL-1" }, async ({ page }) => {
-  // Arrange
-  const customer = newCustomer();
-  await page.goto("/sign-up");
-  await page.getByLabel("First name").fill(customer.firstName);
-  await page.getByLabel("Last name").fill(customer.lastName);
-  await page.getByLabel("Email").fill(customer.email);
-  await page.getByLabel("Password").fill(customer.password);
+test(
+  "a new customer can sign up",
+  { tag: "@SL-1" },
+  async ({ page, signUpPage }) => {
+    // Arrange
+    await signUpPage.goto();
+    await signUpPage.fill(newCustomer());
 
-  // Act
-  await page.getByRole("button", { name: "Create Account" }).click();
+    // Act
+    await signUpPage.createAccount();
 
-  // Assert
-  await expect(page).toHaveURL("/catalogue");
-});
+    // Assert
+    await expect(page).toHaveURL("/catalogue");
+  },
+);

@@ -24,13 +24,14 @@ These files are in the repository, so every copy has them:
 | `tests/ui/cart.spec.ts`          | The cart: badge, lines, a failed load (Modules 1, 4, 6, 8)                   |
 | `tests/ui/cart-quantity.spec.ts` | Changing a cart line's quantity (Modules 4, 5, 8)                            |
 | `tests/ui/header.spec.ts`        | The header on the empty cart page (Module 8)                                 |
-| `tests/ui/sign-up.spec.ts`       | Signing up a new customer with unique data (Modules 7, 8)                    |
+| `tests/ui/sign-up.spec.ts`       | Signing up a new customer with unique data (Modules 7, 8, 2.2.3)             |
 | `tests/ui/account.spec.ts`       | Pages of a signed-in customer, from that save (Modules 7, 8)                 |
 | `tests/ui/checkout.spec.ts`      | The checkout form, every required field; cancelling an order (7, 8, 2.2.3)   |
 | `pages/catalogue-page.ts`        | The catalogue page object: its parts and actions (Module 8)                  |
 | `pages/product-page.ts`          | The product page object: its parts and actions (Module 8)                    |
 | `pages/checkout-page.ts`         | The checkout page: its form and Place Order (lesson 2.2.1)                   |
 | `pages/order-page.ts`            | The page of an order: lines, status, Cancel Order (2.2.1, 2.2.3)             |
+| `pages/sign-up-page.ts`          | The sign-up page: its form and Create Account (lesson 2.2.3)                 |
 | `components/site-header.ts`      | The header: its links and the cart badge (Module 8)                          |
 | `components/cart-table.ts`       | The cart table: each product's row and its actions (Module 8)                |
 | `helpers/customers.ts`           | Shared steps: sign up a customer, cancel their orders (Module 8)             |
