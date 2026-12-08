@@ -1,0 +1,64 @@
+import { type APIRequestContext, type APIResponse } from "@playwright/test";
+import { z } from "zod";
+
+// One line of the cart, as the cart API sends it: the fields the suite
+// reads. A field the shop adds passes; a field missing, or of another
+// type, stops the test where the answer is read.
+const cartLineSchema = z.object({
+  itemId: z.number(),
+  productId: z.number(),
+  productName: z.string(),
+  quantity: z.number(),
+});
+
+const cartSchema = z.object({
+  lines: z.array(cartLineSchema),
+  itemCount: z.number(),
+  price: z.object({
+    subtotalCents: z.number(),
+    discountCents: z.number(),
+    deliveryCents: z.number(),
+    totalCents: z.number(),
+  }),
+});
+
+// The types the tests are checked with, made from the schemas, so the
+// two can never say different things
+export type CartLine = z.infer<typeof cartLineSchema>;
+export type Cart = z.infer<typeof cartSchema>;
+
+// Reads the cart out of an answer of the cart API, and checks its shape
+export async function readCart(response: APIResponse): Promise<Cart> {
+  const body = z.object({ cart: cartSchema }).parse(await response.json());
+  return body.cart;
+}
+
+// The cart API: its paths, and the request each change sends. Each
+// method hands back the answer; the test checks its status.
+export class CartApi {
+  readonly request: APIRequestContext;
+
+  constructor(request: APIRequestContext) {
+    this.request = request;
+  }
+
+  async read() {
+    return this.request.get("/api/v1/cart");
+  }
+
+  async add(productId: number, quantity = 1) {
+    return this.request.post("/api/v1/cart/items", {
+      data: { productId, quantity },
+    });
+  }
+
+  async changeQuantity(itemId: number, quantity: number) {
+    return this.request.patch(`/api/v1/cart/items/${itemId}`, {
+      data: { quantity },
+    });
+  }
+
+  async remove(itemId: number) {
+    return this.request.delete(`/api/v1/cart/items/${itemId}`);
+  }
+}

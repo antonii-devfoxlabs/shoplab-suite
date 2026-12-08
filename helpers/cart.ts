@@ -1,16 +1,5 @@
 import { expect, type APIRequestContext } from "@playwright/test";
-
-// The part of the cart API's answer that this file reads
-type CartAnswer = {
-  cart: {
-    lines: CartLine[];
-  };
-};
-
-type CartLine = {
-  itemId: number;
-  productId: number;
-};
+import { CartApi, readCart } from "../api/cart-api.ts";
 
 // Puts a product in the cart of the request, through the API, and hands
 // back the item id of its line. A test that removes or changes the line
@@ -20,12 +9,10 @@ export async function addToCart(
   productId: number,
   quantity = 1,
 ): Promise<number> {
-  const response = await request.post("/api/v1/cart/items", {
-    data: { productId, quantity },
-  });
+  const response = await new CartApi(request).add(productId, quantity);
   expect(response.status()).toBe(201);
-  const body: CartAnswer = await response.json();
-  const lines = body.cart.lines.filter(
+  const cart = await readCart(response);
+  const lines = cart.lines.filter(
     (cartLine) => cartLine.productId === productId,
   );
   return lines[0].itemId;
