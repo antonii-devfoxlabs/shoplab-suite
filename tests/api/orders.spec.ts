@@ -3,6 +3,7 @@ import {
   expect,
   type APIRequestContext,
 } from "@playwright/test";
+import { deliveryAddress } from "../../domain/checkout.ts";
 import { addToCart } from "../../helpers/cart.ts";
 import {
   cancelOpenOrders,
@@ -28,11 +29,7 @@ function checkoutDetails(
 ): CheckoutDetails {
   return {
     deliveryMethod: "courier",
-    fullName: "Ana Lopez",
-    phone: "+44 20 7946 0000",
-    addressLine: "1 Test Street",
-    city: "London",
-    postcode: "SW1A1AA",
+    ...deliveryAddress,
     idempotencyKey: `order-${crypto.randomUUID()}`,
     ...changes,
   };

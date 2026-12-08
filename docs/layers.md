@@ -1,0 +1,34 @@
+# The suite's layers
+
+The code the tests stand on is sorted into six layers. Each has one
+job. A layer may use the layers below it, and never one above it, so a
+change in the shop is made in one layer only.
+
+| Layer               | Its job                                          | Here                                   |
+| ------------------- | ------------------------------------------------ | -------------------------------------- |
+| Tests               | What is checked, in the shop's words             | `tests/`                               |
+| Domain              | The shop's words: customers, addresses, orders   | `domain/`                              |
+| Page and API client | How to reach the shop: its pages, its API        | `pages/`, `components/`                |
+| Core                | What every test runs on: runner, browser, wiring | `@playwright/test`, `fixtures/shop.ts` |
+| Configuration       | Where and how: the shop's address, time limits   | `playwright.config.ts`, `.env`         |
+| Reporting           | What a run tells people: reports, traces         | `reporter` in `playwright.config.ts`   |
+
+Configuration and reporting stand beside the other four: the core
+reads the settings and writes the reports, so a test never reads a
+setting itself.
+
+`npm run lint` checks one rule of it: a file in `pages/` or
+`components/` imports nothing from `tests/`, `fixtures/`, `domain/` or
+`helpers/` (lesson 2.2.1).
+
+## Where the suite does not follow it yet
+
+- `tests/auth.setup.ts` and `helpers/customers.ts` read settings from
+  the environment themselves (lesson 2.3.7).
+- The API tests and `helpers/` send requests themselves: there is no
+  API client yet, and `helpers/customers.ts` holds both the shop's
+  words and the requests (lesson 2.2.7).
+- `tests/ui/checkout.spec.ts` and `tests/api/orders.spec.ts` each write
+  their own `customer` fixture (lesson 2.2.5).
+- `tests/ui/sign-up.spec.ts` and `tests/ui/account.spec.ts` find the
+  page's parts in the test (lesson 2.2.3).

@@ -27,5 +27,28 @@
         "message": "A fixed sleep waits for time. Wait on a condition."
       }
     ]
-  }
+  },
+  "overrides": [
+    {
+      "files": ["pages/**", "components/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "**/tests/**",
+                  "**/fixtures/**",
+                  "**/domain/**",
+                  "**/helpers/**"
+                ],
+                "message": "A page or component client knows the page only. The layers above it pass the values in."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
 }
