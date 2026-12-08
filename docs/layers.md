@@ -22,7 +22,7 @@ setting itself.
 
 `npm run lint` checks one rule of it: a file in `pages/`,
 `components/` or `api/` imports nothing from `tests/`, `fixtures/`,
-`domain/` or `helpers/` (lessons 2.2.1, 2.2.8).
+`domain/` or `helpers/` (lessons 2.2.1, 2.2.9).
 
 ## The kind of framework it is
 
@@ -59,7 +59,7 @@ The suite's choices for its page clients (lesson 2.2.3):
 
 ## How the API clients are written
 
-The suite's choices for its API clients (lesson 2.2.8):
+The suite's choices for its API clients (lesson 2.2.9):
 
 - **One part of the API each.** A client knows the paths of one part
   of the API: `api/cart-api.ts` the cart's. A test that uses two parts
@@ -94,7 +94,7 @@ the same journeys through both the pages and the API.
 ## How the fixtures are built
 
 The fixtures are parts that a test asks for, not a parent that every
-test inherits from (lesson 2.2.5):
+test inherits from (lesson 2.2.6):
 
 - **One kind of part per file.** `fixtures/pages.ts` makes the page
   clients; `fixtures/customers.ts` makes a new customer. Each fixture
@@ -110,7 +110,7 @@ test inherits from (lesson 2.2.5):
 
 ## Gherkin: tried on a branch, not used here
 
-Lesson 2.2.6 tried Gherkin, the language of behaviour-driven
+Lesson 2.2.7 tried Gherkin, the language of behaviour-driven
 development, on the branch `bdd-prototype`. It wrote the order cancel
 test as a scenario in plain words, and playwright-bdd ran it on the
 suite's own fixtures. It stays on that branch, because here it would
