@@ -1,6 +1,6 @@
 # 1. The suite's architecture
 
-- Status: accepted, 8 December 2026 (lesson 2.2.8)
+- Status: accepted, 8 December 2026 (lesson 2.2.9)
 - Tried on: `keywords-prototype`, `screenplay-prototype`,
   `bdd-prototype`
 
