@@ -36,14 +36,14 @@ These files are in the repository, so every copy has them:
 | `components/cart-table.ts`       | The cart table: each product's row and its actions (Module 8)                |
 | `helpers/customers.ts`           | Shared steps: sign up a customer, cancel their orders (Module 8)             |
 | `helpers/cart.ts`                | Shared steps: put a product in the cart (Module 8)                           |
-| `fixtures/shop.ts`               | Fixtures of the UI tests: the pages and customers files, merged (2.2.5)      |
+| `fixtures/shop.ts`               | Fixtures of the UI tests: the pages and customers files, merged (2.2.6)      |
 | `fixtures/pages.ts`              | Fixtures: the open catalogue, the pages, the header (Module 8, 2.2.1)        |
-| `fixtures/customers.ts`          | Fixtures: a new customer, signed in, on any request (lesson 2.2.5)           |
+| `fixtures/customers.ts`          | Fixtures: a new customer, signed in, on any request (lesson 2.2.6)           |
 | `domain/checkout.ts`             | The shop's words for a checkout: an invented address (lesson 2.2.1)          |
 | `docs/checkout-map.md`           | The checkout flow, its controls' locators (Modules 3, 4)                     |
 | `docs/locator-strategy.md`       | Finding elements and acting on them (Module 4)                               |
 | `docs/review-checklist.md`       | What to check before a change goes in (Module 8)                             |
-| `docs/layers.md`                 | Layers, kinds, page clients, Screenplay, fixtures, Gherkin (2.2.1–7)         |
+| `docs/layers.md`                 | Layers, kinds, page clients, Screenplay, fixtures, Gherkin (2.2.1–8)         |
 | `docs/bug-report.md`             | How to report a red that is the shop's fault (Module 9)                      |
 | `docs/level-1-checklist.md`      | The whole suite against Level 1's promise (Module 10)                        |
 | `pull_request_template.md`       | What every pull request says before its review (Module 10)                   |

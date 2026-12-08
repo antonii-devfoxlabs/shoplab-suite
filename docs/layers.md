@@ -75,7 +75,7 @@ the same journeys through both the pages and the API.
 ## How the fixtures are built
 
 The fixtures are parts that a test asks for, not a parent that every
-test inherits from (lesson 2.2.5):
+test inherits from (lesson 2.2.6):
 
 - **One kind of part per file.** `fixtures/pages.ts` makes the page
   clients; `fixtures/customers.ts` makes a new customer. Each fixture
@@ -91,7 +91,7 @@ test inherits from (lesson 2.2.5):
 
 ## Gherkin: tried on a branch, not used here
 
-Lesson 2.2.6 tried Gherkin, the language of behaviour-driven
+Lesson 2.2.7 tried Gherkin, the language of behaviour-driven
 development, on the branch `bdd-prototype`. It wrote the order cancel
 test as a scenario in plain words, and playwright-bdd ran it on the
 suite's own fixtures. It stays on that branch, because here it would
@@ -115,7 +115,7 @@ who do not write code write or review the scenarios of every story.
   the environment themselves (lesson 2.3.7).
 - The API tests and `helpers/` send requests themselves: there is no
   API client yet, and `helpers/customers.ts` holds both the shop's
-  words and the requests (lesson 2.2.8).
+  words and the requests (lesson 2.2.9).
 - Several UI tests (account, cart, catalogue, header, cart quantity)
   still find a few of the page's parts and texts themselves. Move a
   part into its page's client when you next change the test.
