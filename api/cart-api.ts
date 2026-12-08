@@ -14,12 +14,6 @@ const cartLineSchema = z.object({
 const cartSchema = z.object({
   lines: z.array(cartLineSchema),
   itemCount: z.number(),
-  price: z.object({
-    subtotalCents: z.number(),
-    discountCents: z.number(),
-    deliveryCents: z.number(),
-    totalCents: z.number(),
-  }),
 });
 
 // The types the tests are checked with, made from the schemas, so the
