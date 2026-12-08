@@ -1,25 +1,9 @@
-import { type APIRequestContext } from "@playwright/test";
 import { test as base, expect } from "../../fixtures/shop.ts";
 import { deliveryAddress } from "../../domain/checkout.ts";
 import { addToCart } from "../../helpers/cart.ts";
-import { cancelOpenOrders, signUpCustomer } from "../../helpers/customers.ts";
 
-// A new customer, signed in on the page: their email, and the page's
-// own request, which shares the page's cookies
-type Customer = { email: string; request: APIRequestContext };
-
-const test = base.extend<{ customer: Customer; cart: string }>({
-  customer: async ({ page }, use) => {
-    // Setup: a new invented customer, signed up through the page's
-    // request, so the page is signed in too
-    const email = await signUpCustomer(page.request);
-
-    await use({ email, request: page.request });
-
-    // Teardown: cancel every order the test left open
-    await cancelOpenOrders(page.request);
-  },
-
+// The checkout's own part, on top of the shop's: a cart to check out
+const test = base.extend<{ cart: string }>({
   cart: async ({ customer }, use) => {
     // Setup: one Desk Mat in the customer's cart. The value is the
     // product's name, as the pages show it.
