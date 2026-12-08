@@ -4,14 +4,17 @@ The code the tests stand on is sorted into six layers. Each has one
 job. A layer may use the layers below it, and never one above it, so a
 change in the shop is made in one layer only.
 
-| Layer               | Its job                                          | Here                                   |
-| ------------------- | ------------------------------------------------ | -------------------------------------- |
-| Tests               | What is checked, in the shop's words             | `tests/`                               |
-| Domain              | The shop's words: customers, addresses, orders   | `domain/`                              |
-| Page and API client | How to reach the shop: its pages, its API        | `pages/`, `components/`                |
-| Core                | What every test runs on: runner, browser, wiring | `@playwright/test`, `fixtures/shop.ts` |
-| Configuration       | Where and how: the shop's address, time limits   | `playwright.config.ts`, `.env`         |
-| Reporting           | What a run tells people: reports, traces         | `reporter` in `playwright.config.ts`   |
+| Layer               | Its job                                            | Here                                    |
+| ------------------- | -------------------------------------------------- | --------------------------------------- |
+| Tests               | What is checked, in the shop's words               | `tests/`, and `fixtures/` that serve it |
+| Domain              | The shop's words: customers, addresses, orders     | `domain/`                               |
+| Page and API client | How to reach the shop: its pages, its API          | `pages/`, `components/`                 |
+| Core                | What every test runs on: runner, browser, requests | `@playwright/test`                      |
+| Configuration       | Where and how: the shop's address, time limits     | `playwright.config.ts`, `.env`          |
+| Reporting           | What a run tells people: reports, traces           | `reporter` in `playwright.config.ts`    |
+
+The fixtures belong to the tests: they hand each test the clients and
+the data it asks for, so they may use every layer under the tests.
 
 Configuration and reporting stand beside the other four: the core
 reads the settings and writes the reports, so a test never reads a
