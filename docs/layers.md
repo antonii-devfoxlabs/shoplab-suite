@@ -63,9 +63,9 @@ The suite's choices for its page clients (lesson 2.2.3):
   the environment themselves (lesson 2.3.7).
 - The API tests and `helpers/` send requests themselves: there is no
   API client yet, and `helpers/customers.ts` holds both the shop's
-  words and the requests (lesson 2.2.7).
+  words and the requests (lesson 2.2.9).
 - `tests/ui/checkout.spec.ts` and `tests/api/orders.spec.ts` each write
-  their own `customer` fixture (lesson 2.2.5).
+  their own `customer` fixture (lesson 2.2.6).
 - Several UI tests (account, cart, catalogue, header, cart quantity)
   still find a few of the page's parts and texts themselves. Move a
   part into its page's client when you next change the test.
