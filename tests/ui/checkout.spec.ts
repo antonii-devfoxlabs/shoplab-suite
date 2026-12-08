@@ -78,3 +78,24 @@ test.describe("the checkout form", { tag: "@SL-7" }, () => {
     });
   }
 });
+
+test.describe("an order", { tag: "@SL-8" }, () => {
+  test("can be cancelled while it is Processing", async ({
+    checkoutPage,
+    orderPage,
+    cart,
+  }) => {
+    // Arrange: an order, placed through the checkout
+    await checkoutPage.goto();
+    await checkoutPage.fill(deliveryAddress);
+    await checkoutPage.placeOrder();
+    await expect(orderPage.line(cart)).toBeVisible();
+
+    // Act
+    await orderPage.cancelOrder();
+
+    // Assert
+    await expect(orderPage.status).toHaveText("Cancelled");
+    await expect(orderPage.cancelOrderButton).toHaveCount(0);
+  });
+});

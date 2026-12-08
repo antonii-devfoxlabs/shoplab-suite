@@ -40,6 +40,23 @@ who write code, so `tsc` catches a misspelt step before any test runs.
 A table of keywords would pay only if people who do not write code
 wrote the tests.
 
+## How the page clients are written
+
+The suite's choices for its page clients (lesson 2.2.3):
+
+- **One page each.** A client knows one page, or one part that many
+  pages show (`components/`). A test that crosses pages calls each
+  page's client in turn; no client walks a whole journey.
+- **Locators out, not values.** A client hands out locators, so a
+  test's `expect` keeps retrying until the page is ready. It never
+  reads a value off the page and returns it.
+- **Actions return nothing.** One action can end on two pages: Place
+  Order opens the order, or stays on the checkout with a message. The
+  test asks for the next page's client itself.
+- **No checks, no requests, no test data.** Checks stay in the tests,
+  setup goes into fixtures and helpers, and the values come from the
+  test or from `domain/`.
+
 ## Where the suite does not follow it yet
 
 - `tests/auth.setup.ts` and `helpers/customers.ts` read settings from
@@ -50,5 +67,6 @@ wrote the tests.
 - `tests/ui/checkout.spec.ts` and `tests/api/orders.spec.ts` each write
   their own `customer` fixture (lesson 2.2.5).
 - `tests/ui/sign-up.spec.ts` fills its form in the test, and several
-  UI tests (account, cart, catalogue, header, cart quantity) find the
-  page's text and parts in the test (lesson 2.2.3).
+  UI tests (account, cart, catalogue, header, cart quantity) still find
+  a few of the page's parts and texts themselves. Move a part into its
+  page's client when you next change the test.
