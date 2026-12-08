@@ -1,0 +1,7 @@
+sign up a new customer
+add to the cart   | 11
+open the checkout
+fill the address
+empty the field   | City
+place the order
+see the text      | City is required
