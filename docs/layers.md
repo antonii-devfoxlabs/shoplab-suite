@@ -91,18 +91,19 @@ test inherits from (lesson 2.2.5):
 
 ## Gherkin: tried on a branch, not used here
 
-Lesson 2.2.6 tried behaviour-driven development's Gherkin on the branch
-`bdd-prototype`: the order cancel test as a scenario in plain words,
-run by playwright-bdd on the suite's own fixtures. It stays on that
-branch, because here it would cost more than it gives:
+Lesson 2.2.6 tried Gherkin, the language of behaviour-driven
+development, on the branch `bdd-prototype`. It wrote the order cancel
+test as a scenario in plain words, and playwright-bdd ran it on the
+suite's own fixtures. It stays on that branch, because here it would
+cost more than it gives:
 
 - Everyone who writes or changes the tests writes code. The product
   owner agrees a story's examples with the team before it is built,
   and that talk is where the value is; nobody else writes or reviews
   the scenario files.
 - It adds a second file for each test's words, steps whose words must
-  match them exactly, a step that generates the tests (`bddgen`), and
-  a dependency.
+  match them exactly, a command that generates the tests (`bddgen`),
+  and a dependency.
 
 The agreed examples become tests whose titles use the shop's words,
 tagged with their story (`@SL-8`). Look at Gherkin again when people
