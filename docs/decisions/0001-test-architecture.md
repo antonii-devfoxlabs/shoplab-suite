@@ -23,16 +23,17 @@ built from parts: a hybrid of modular and data-driven
 function over those clients (a domain action, Module 3), not a new
 layer.
 
-The weighted scores, out of 39: page clients 37, keywords 23,
-Screenplay 23, Gherkin 19. The lead is 14 points; the heaviest weight
-is 3.
+The weighted scores, out of 39: page clients 37, Screenplay 27,
+keywords 25, Gherkin 21. The lead is 10 points; the heaviest weight
+is 3, so the lead is clear.
 
 ## Alternatives rejected
 
 - **Screenplay.** The checkout test reads well as tasks (14 lines,
-  against 16 with page clients), but it needs the actor layer, about
-  140 lines, five new terms, and two new questions for its two checks.
-  It pays when many tests have two or more people.
+  against 16 with page clients), but it stands on about 140 lines of
+  layer, five new terms, and it needed two new questions for its two
+  checks. It is the best at journeys through the pages and the API,
+  and it pays when many tests have two or more people.
 - **Gherkin.** A second file for each test's words, steps whose words
   must match, a generate step and a package. It pays when people who
   do not write code write or review the scenarios.
