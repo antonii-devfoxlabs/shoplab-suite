@@ -57,6 +57,21 @@ The suite's choices for its page clients (lesson 2.2.3):
   setup goes into fixtures and helpers, and the values come from the
   test or from `domain/`.
 
+## Screenplay: tried on a branch, not used here
+
+Lesson 2.2.4 tried the Screenplay pattern on the branch
+`screenplay-prototype`: an actor with a browser of their own, tasks
+in the shop's words, questions that hand out locators. It stays on
+that branch, because here it would cost more than it saves:
+
+- Almost every test has one customer, and the page clients, fixtures
+  and helpers already keep those tests short.
+- It adds a layer (`screenplay/`, about 100 lines), a fixture and a
+  second way to write a test, which every new teammate must learn.
+
+Look at it again when many tests need two or more people at once, or
+the same journeys through both the pages and the API.
+
 ## Where the suite does not follow it yet
 
 - `tests/auth.setup.ts` and `helpers/customers.ts` read settings from

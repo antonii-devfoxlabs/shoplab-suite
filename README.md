@@ -41,7 +41,7 @@ These files are in the repository, so every copy has them:
 | `docs/checkout-map.md`           | The checkout flow, its controls' locators (Modules 3, 4)                     |
 | `docs/locator-strategy.md`       | Finding elements and acting on them (Module 4)                               |
 | `docs/review-checklist.md`       | What to check before a change goes in (Module 8)                             |
-| `docs/layers.md`                 | The layers, the kind of framework, how page clients are written (2.2.1–3)    |
+| `docs/layers.md`                 | The layers, the kind of framework, page clients, Screenplay (2.2.1–4)        |
 | `docs/bug-report.md`             | How to report a red that is the shop's fault (Module 9)                      |
 | `docs/level-1-checklist.md`      | The whole suite against Level 1's promise (Module 10)                        |
 | `pull_request_template.md`       | What every pull request says before its review (Module 10)                   |
