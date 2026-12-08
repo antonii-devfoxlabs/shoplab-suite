@@ -16,20 +16,23 @@ export function skipSignUpOnCiUnlessAllowed() {
 
 // A new invented customer, with an email no other test has used. Every
 // test that signs up starts here, so on CI it is skipped here too.
-export function newCustomer() {
+export function newCustomer(firstName = "Ana") {
   skipSignUpOnCiUnlessAllowed();
   return {
-    firstName: "Ana",
+    firstName,
     lastName: "Lopez",
-    email: `ana.${crypto.randomUUID()}@example.com`,
+    email: `${firstName.toLowerCase()}.${crypto.randomUUID()}@example.com`,
     password: customerPassword,
   };
 }
 
 // Signs up a new invented customer through the API. The shop signs them
 // in at once, on the request that sent the sign-up.
-export async function signUpCustomer(request: APIRequestContext) {
-  const customer = newCustomer();
+export async function signUpCustomer(
+  request: APIRequestContext,
+  firstName = "Ana",
+) {
+  const customer = newCustomer(firstName);
   const response = await request.post("/api/v1/auth/sign-up", {
     data: customer,
   });

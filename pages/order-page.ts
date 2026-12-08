@@ -6,6 +6,7 @@ export class OrderPage {
   readonly page: Page;
   readonly status: Locator;
   readonly cancelOrderButton: Locator;
+  readonly loadError: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -13,6 +14,7 @@ export class OrderPage {
     this.cancelOrderButton = page.getByRole("button", {
       name: "Cancel Order",
     });
+    this.loadError = page.getByTestId("order-load-error");
   }
 
   // The order's line of one product, found by the product's name
