@@ -34,9 +34,9 @@ These files are in the repository, so every copy has them:
 | `pages/sign-up-page.ts`                    | The sign-up page: its form and Create Account (lesson 2.2.3)                        |
 | `components/site-header.ts`                | The header: its links and the cart badge (Module 8)                                 |
 | `components/cart-table.ts`                 | The cart table: each product's row and its actions (Module 8)                       |
-| `api/cart-api.ts`                          | The cart API: its paths, a schema of the cart (lesson 2.2.7)                        |
-| `api/orders-api.ts`                        | The orders API: its paths, a schema of an order (lesson 2.2.8)                      |
-| `api/api-error.ts`                         | The error every API answer may hold, read by a schema (2.2.7)                       |
+| `api/cart-api.ts`                          | The cart API: its paths, a schema of the cart (lesson 2.2.8)                        |
+| `api/orders-api.ts`                        | The orders API: its paths, a schema of an order (lesson 2.2.9)                      |
+| `api/api-error.ts`                         | The error every API answer may hold, read by a schema (2.2.8)                       |
 | `helpers/customers.ts`                     | Shared steps: sign up a customer, cancel their orders (Module 8)                    |
 | `helpers/cart.ts`                          | Shared steps: put a product in the cart (Module 8)                                  |
 | `fixtures/shop.ts`                         | Fixtures of the UI tests: the pages and customers files, merged (2.2.5)             |
@@ -46,8 +46,8 @@ These files are in the repository, so every copy has them:
 | `docs/checkout-map.md`                     | The checkout flow, its controls' locators (Modules 3, 4)                            |
 | `docs/locator-strategy.md`                 | Finding elements and acting on them (Module 4)                                      |
 | `docs/review-checklist.md`                 | What to check before a change goes in (Module 8)                                    |
-| `docs/layers.md`                           | Layers, kinds, page and API clients, Screenplay, fixtures, Gherkin (2.2.1–8)        |
-| `docs/decisions/0001-test-architecture.md` | Why this architecture, and the ones it rejected (lesson 2.2.9)                      |
+| `docs/layers.md`                           | Layers, kinds, page and API clients, Screenplay, fixtures, Gherkin (2.2.1–9)        |
+| `docs/decisions/0001-test-architecture.md` | Why this architecture, and the ones it rejected (lesson 2.2.10)                     |
 | `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                             |
 | `docs/level-1-checklist.md`                | The whole suite against Level 1's promise (Module 10)                               |
 | `pull_request_template.md`                 | What every pull request says before its review (Module 10)                          |
@@ -57,7 +57,7 @@ These files are in the repository, so every copy has them:
 | `package.json`                             | The packages the suite needs, at fixed versions                                     |
 | `package-lock.json`                        | The exact version of every package, theirs included                                 |
 | `tsconfig.json`                            | How TypeScript checks the tests and the code they share                             |
-| `.oxlintrc.json`                           | Lint rules: awaited steps; no sleep, `any` or pause; layers (5, 8, 9, 2.2.1, 2.2.7) |
+| `.oxlintrc.json`                           | Lint rules: awaited steps; no sleep, `any` or pause; layers (5, 8, 9, 2.2.1, 2.2.8) |
 | `.prettierrc.json`                         | How Prettier lays every file out: lines of 78 or less (Module 8)                    |
 | `.nvmrc`                                   | The Node.js version the suite is written for: 24                                    |
 | `.gitignore`                               | What Git leaves out: what the commands below make                                   |
