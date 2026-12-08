@@ -115,7 +115,7 @@ who do not write code write or review the scenarios of every story.
   the environment themselves (lesson 2.3.7).
 - The API tests and `helpers/` send requests themselves: there is no
   API client yet, and `helpers/customers.ts` holds both the shop's
-  words and the requests (lesson 2.2.7).
+  words and the requests (lesson 2.2.8).
 - Several UI tests (account, cart, catalogue, header, cart quantity)
   still find a few of the page's parts and texts themselves. Move a
   part into its page's client when you next change the test.
