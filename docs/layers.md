@@ -4,6 +4,9 @@ The code the tests stand on is sorted into six layers. Each has one
 job. A layer may use the layers below it, and never one above it, so a
 change in the shop is made in one layer only.
 
+Why the suite is built this way, and the architectures it rejected:
+`docs/decisions/0001-test-architecture.md` (lesson 2.2.8).
+
 | Layer               | Its job                                            | Here                                    |
 | ------------------- | -------------------------------------------------- | --------------------------------------- |
 | Tests               | What is checked, in the shop's words               | `tests/`, and `fixtures/` that serve it |
