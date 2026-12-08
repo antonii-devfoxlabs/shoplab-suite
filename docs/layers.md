@@ -5,7 +5,7 @@ job. A layer may use the layers below it, and never one above it, so a
 change in the shop is made in one layer only.
 
 Why the suite is built this way, and the architectures it rejected:
-`docs/decisions/0001-test-architecture.md` (lesson 2.2.9).
+`docs/decisions/0001-test-architecture.md` (lesson 2.2.10).
 
 | Layer               | Its job                                            | Here                                    |
 | ------------------- | -------------------------------------------------- | --------------------------------------- |
@@ -25,7 +25,7 @@ setting itself.
 
 `npm run lint` checks one rule of it: a file in `pages/`,
 `components/` or `api/` imports nothing from `tests/`, `fixtures/`,
-`domain/` or `helpers/` (lessons 2.2.1, 2.2.7).
+`domain/` or `helpers/` (lessons 2.2.1, 2.2.8).
 
 ## The kind of framework it is
 
@@ -62,7 +62,7 @@ The suite's choices for its page clients (lesson 2.2.3):
 
 ## How the API clients are written
 
-The suite's choices for its API clients (lessons 2.2.7 and 2.2.8):
+The suite's choices for its API clients (lessons 2.2.8 and 2.2.9):
 
 - **One part of the API each.** A client knows the paths of one part
   of the API: `api/cart-api.ts` the cart's. A test that uses two parts
