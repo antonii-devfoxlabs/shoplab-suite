@@ -1,25 +1,19 @@
-import { type APIRequestContext } from "@playwright/test";
 import { test, expect } from "../../fixtures/customers.ts";
+import { readError } from "../../api/api-error.ts";
+import { CartApi } from "../../api/cart-api.ts";
+import {
+  OrdersApi,
+  readOrder,
+  readOrders,
+  type OrderRequest,
+} from "../../api/orders-api.ts";
 import { deliveryAddress } from "../../domain/checkout.ts";
 import { addToCart } from "../../helpers/cart.ts";
 import { customerPassword, signUpCustomer } from "../../helpers/customers.ts";
 
-// What the checkout form sends for an order
-type CheckoutDetails = {
-  deliveryMethod: string;
-  fullName: string;
-  phone: string;
-  addressLine: string;
-  city: string;
-  postcode: string;
-  idempotencyKey: string;
-};
-
 // Valid, invented checkout details, with a new idempotency key on every
 // call. A test passes only the fields it is about.
-function checkoutDetails(
-  changes: Partial<CheckoutDetails> = {},
-): CheckoutDetails {
+function checkoutDetails(changes: Partial<OrderRequest> = {}): OrderRequest {
   return {
     deliveryMethod: "courier",
     ...deliveryAddress,
@@ -28,24 +22,16 @@ function checkoutDetails(
   };
 }
 
-// Places an order for what is in the cart, with the details given
-async function placeOrder(
-  request: APIRequestContext,
-  details: CheckoutDetails,
-) {
-  const response = await request.post("/api/v1/orders", { data: details });
-  return response;
-}
-
 test.describe("the orders API", { tag: "@SL-8" }, () => {
   test("a new customer has no orders yet", async ({ customer }) => {
+    const ordersApi = new OrdersApi(customer.request);
+
     // Act
-    const response = await customer.request.get("/api/v1/orders");
+    const response = await ordersApi.list();
 
     // Assert
     expect(response.status()).toBe(200);
-    const body = await response.json();
-    expect(body.orders).toEqual([]);
+    expect(await readOrders(response)).toEqual([]);
   });
 
   test("a customer who signs in again can read the orders", async ({
@@ -61,26 +47,25 @@ test.describe("the orders API", { tag: "@SL-8" }, () => {
 
     // Assert
     expect(signIn.status()).toBe(200);
-    const response = await customer.request.get("/api/v1/orders");
+    const response = await new OrdersApi(customer.request).list();
     expect(response.status()).toBe(200);
   });
 
   test("a placed order can be read back", async ({ customer }) => {
     // Arrange
+    const ordersApi = new OrdersApi(customer.request);
     await addToCart(customer.request, 11);
 
     // Act
-    const placed = await placeOrder(customer.request, checkoutDetails());
+    const placed = await ordersApi.place(checkoutDetails());
 
     // Assert
     expect(placed.status()).toBe(201);
-    const placedBody = await placed.json();
-    const orderId = placedBody.order.id;
-    const read = await customer.request.get(`/api/v1/orders/${orderId}`);
+    const order = await readOrder(placed);
+    const read = await ordersApi.read(order.id);
     expect(read.status()).toBe(200);
-    const readBody = await read.json();
-    expect(readBody.order).toMatchObject({
-      id: orderId,
+    expect(await readOrder(read)).toMatchObject({
+      id: order.id,
       status: "processing",
       lines: [{ productName: "Desk Mat", quantity: 1 }],
     });
@@ -88,28 +73,24 @@ test.describe("the orders API", { tag: "@SL-8" }, () => {
 
   test("cancelling a new order marks it cancelled", async ({ customer }) => {
     // Arrange
+    const ordersApi = new OrdersApi(customer.request);
     await addToCart(customer.request, 11);
-    const placed = await placeOrder(customer.request, checkoutDetails());
+    const placed = await ordersApi.place(checkoutDetails());
     expect(placed.status()).toBe(201);
-    const placedBody = await placed.json();
-    const orderId = placedBody.order.id;
+    const order = await readOrder(placed);
 
     // Act
-    const response = await customer.request.post(
-      `/api/v1/orders/${orderId}/cancel`,
-    );
+    const response = await ordersApi.cancel(order.id);
 
     // Assert
     expect(response.status()).toBe(200);
-    const body = await response.json();
-    expect(body.order).toMatchObject({
+    expect(await readOrder(response)).toMatchObject({
       status: "cancelled",
       canCancel: false,
     });
-    const read = await customer.request.get(`/api/v1/orders/${orderId}`);
+    const read = await ordersApi.read(order.id);
     expect(read.status()).toBe(200);
-    const readBody = await read.json();
-    expect(readBody.order.status).toBe("cancelled");
+    expect((await readOrder(read)).status).toBe("cancelled");
   });
 });
 
@@ -134,18 +115,17 @@ test.describe("the phone rule at checkout", { tag: "@SL-7" }, () => {
       customer,
     }) => {
       // Arrange
+      const ordersApi = new OrdersApi(customer.request);
       await addToCart(customer.request, 11);
 
       // Act
-      const placed = await placeOrder(
-        customer.request,
+      const placed = await ordersApi.place(
         checkoutDetails({ phone: phoneCase.phone }),
       );
 
       // Assert
       expect(placed.status()).toBe(201);
-      const placedBody = await placed.json();
-      expect(placedBody.order.phone).toBe(phoneCase.phone);
+      expect((await readOrder(placed)).phone).toBe(phoneCase.phone);
     });
   }
 
@@ -154,28 +134,25 @@ test.describe("the phone rule at checkout", { tag: "@SL-7" }, () => {
       customer,
     }) => {
       // Arrange
+      const ordersApi = new OrdersApi(customer.request);
       const itemId = await addToCart(customer.request, 11);
 
       // Act
-      const placed = await placeOrder(
-        customer.request,
+      const placed = await ordersApi.place(
         checkoutDetails({ phone: phoneCase.phone }),
       );
 
       // Assert
       expect(placed.status()).toBe(400);
-      const body = await placed.json();
-      expect(body.error.code).toBe("validation_failed");
-      expect(body.error.fields).toEqual({ phone: expect.any(String) });
-      const orders = await customer.request.get("/api/v1/orders");
+      const error = await readError(placed);
+      expect(error.code).toBe("validation_failed");
+      expect(error.fields).toEqual({ phone: expect.any(String) });
+      const orders = await ordersApi.list();
       expect(orders.status()).toBe(200);
-      const ordersBody = await orders.json();
-      expect(ordersBody.orders).toEqual([]);
+      expect(await readOrders(orders)).toEqual([]);
 
       // Clean up
-      const removed = await customer.request.delete(
-        `/api/v1/cart/items/${itemId}`,
-      );
+      const removed = await new CartApi(customer.request).remove(itemId);
       expect(removed.status()).toBe(200);
     });
   }
@@ -184,32 +161,30 @@ test.describe("the phone rule at checkout", { tag: "@SL-7" }, () => {
 test.describe("what the orders API refuses", { tag: "@SL-8" }, () => {
   test("another customer cannot cancel the order", async ({ request }) => {
     // Arrange: Ana places an order, then a second customer signs up
+    const ordersApi = new OrdersApi(request);
     const email = await signUpCustomer(request);
     await addToCart(request, 11);
-    const placed = await placeOrder(request, checkoutDetails());
+    const placed = await ordersApi.place(checkoutDetails());
     expect(placed.status()).toBe(201);
-    const placedBody = await placed.json();
-    const orderId = placedBody.order.id;
+    const order = await readOrder(placed);
     await signUpCustomer(request);
 
     // Act
-    const response = await request.post(`/api/v1/orders/${orderId}/cancel`);
+    const response = await ordersApi.cancel(order.id);
 
     // Assert
     expect(response.status()).toBe(404);
-    const body = await response.json();
-    expect(body.error.code).toBe("not_found");
+    expect((await readError(response)).code).toBe("not_found");
     const signIn = await request.post("/api/v1/auth/sign-in", {
       data: { email, password: customerPassword },
     });
     expect(signIn.status()).toBe(200);
-    const read = await request.get(`/api/v1/orders/${orderId}`);
+    const read = await ordersApi.read(order.id);
     expect(read.status()).toBe(200);
-    const readBody = await read.json();
-    expect(readBody.order.status).toBe("processing");
+    expect((await readOrder(read)).status).toBe("processing");
 
     // Clean up
-    const cancelled = await request.post(`/api/v1/orders/${orderId}/cancel`);
+    const cancelled = await ordersApi.cancel(order.id);
     expect(cancelled.status()).toBe(200);
   });
 });

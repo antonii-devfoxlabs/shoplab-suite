@@ -1,4 +1,5 @@
 import { test, expect, type APIRequestContext } from "@playwright/test";
+import { OrdersApi, readOrders } from "../api/orders-api.ts";
 
 // The password of every customer the suite signs up. A test that signs
 // in again reads it from here, so the copies always stay the same.
@@ -40,14 +41,12 @@ export async function signUpCustomer(request: APIRequestContext) {
 // Cancels every order of the signed-in customer that can still be
 // cancelled
 export async function cancelOpenOrders(request: APIRequestContext) {
-  const response = await request.get("/api/v1/orders");
+  const ordersApi = new OrdersApi(request);
+  const response = await ordersApi.list();
   expect(response.status()).toBe(200);
-  const body = await response.json();
-  for (const order of body.orders) {
+  for (const order of await readOrders(response)) {
     if (order.canCancel) {
-      const cancelled = await request.post(
-        `/api/v1/orders/${order.id}/cancel`,
-      );
+      const cancelled = await ordersApi.cancel(order.id);
       expect(cancelled.status()).toBe(200);
     }
   }
