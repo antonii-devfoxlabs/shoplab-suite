@@ -8,7 +8,7 @@ change in the shop is made in one layer only.
 | ------------------- | -------------------------------------------------- | --------------------------------------- |
 | Tests               | What is checked, in the shop's words               | `tests/`, and `fixtures/` that serve it |
 | Domain              | The shop's words: customers, addresses, orders     | `domain/`                               |
-| Page and API client | How to reach the shop: its pages, its API          | `pages/`, `components/`                 |
+| Page and API client | How to reach the shop: its pages, its API          | `pages/`, `components/`, `api/`         |
 | Core                | What every test runs on: runner, browser, requests | `@playwright/test`                      |
 | Configuration       | Where and how: the shop's address, time limits     | `playwright.config.ts`, `.env`          |
 | Reporting           | What a run tells people: reports, traces           | `reporter` in `playwright.config.ts`    |
@@ -20,9 +20,9 @@ Configuration and reporting stand beside the other four: the core
 reads the settings and writes the reports, so a test never reads a
 setting itself.
 
-`npm run lint` checks one rule of it: a file in `pages/` or
-`components/` imports nothing from `tests/`, `fixtures/`, `domain/` or
-`helpers/` (lesson 2.2.1).
+`npm run lint` checks one rule of it: a file in `pages/`,
+`components/` or `api/` imports nothing from `tests/`, `fixtures/`,
+`domain/` or `helpers/` (lessons 2.2.1, 2.2.7).
 
 ## The kind of framework it is
 
@@ -56,6 +56,25 @@ The suite's choices for its page clients (lesson 2.2.3):
 - **No checks, no requests, no test data.** Checks stay in the tests,
   setup goes into fixtures and helpers, and the values come from the
   test or from `domain/`.
+
+## How the API clients are written
+
+The suite's choices for its API clients (lesson 2.2.7):
+
+- **One part of the API each.** A client knows the paths of one part
+  of the API: `api/cart-api.ts` the cart's. A test that uses two parts
+  uses two clients.
+- **Answers out, statuses in the test.** A method sends one request
+  and hands back the answer. The test checks the status, because a
+  status is often what an API test is about.
+- **Every answer is read through a schema.** `readCart` checks the
+  answer's shape at run time, then hands the test a typed `Cart`. A
+  field that is missing or of another type stops the test there, and
+  the message names the field.
+- **A schema names the fields the suite reads.** A field the shop adds
+  passes. The types come from the schemas (`z.infer`), so the two
+  never disagree. What the suite sends is a type alone: the compiler
+  checks the code that builds it.
 
 ## Screenplay: tried on a branch, not used here
 
@@ -113,9 +132,11 @@ who do not write code write or review the scenarios of every story.
 
 - `tests/auth.setup.ts` and `helpers/customers.ts` read settings from
   the environment themselves (lesson 2.3.7).
-- The API tests and `helpers/` send requests themselves: there is no
-  API client yet, and `helpers/customers.ts` holds both the shop's
-  words and the requests (lesson 2.2.7).
+- The orders, sign-up, sign-in and product search requests are still
+  sent by the tests and helpers themselves: `tests/api/orders.spec.ts`,
+  `tests/api/catalogue.spec.ts`, `tests/auth.setup.ts` and
+  `helpers/customers.ts`. Give a part of the API its client when you
+  next change a test that uses it.
 - Several UI tests (account, cart, catalogue, header, cart quantity)
   still find a few of the page's parts and texts themselves. Move a
   part into its page's client when you next change the test.
