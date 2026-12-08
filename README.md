@@ -36,7 +36,7 @@ These files are in the repository, so every copy has them:
 | `components/cart-table.ts`       | The cart table: each product's row and its actions (Module 8)                |
 | `helpers/customers.ts`           | Shared steps: sign up a customer, cancel their orders (Module 8)             |
 | `helpers/cart.ts`                | Shared steps: put a product in the cart (Module 8)                           |
-| `fixtures/shop.ts`               | Fixtures of the UI tests: the pages and customers parts, merged (2.2.5)      |
+| `fixtures/shop.ts`               | Fixtures of the UI tests: the pages and customers files, merged (2.2.5)      |
 | `fixtures/pages.ts`              | Fixtures: the open catalogue, the pages, the header (Module 8, 2.2.1)        |
 | `fixtures/customers.ts`          | Fixtures: a new customer, signed in, on any request (lesson 2.2.5)           |
 | `domain/checkout.ts`             | The shop's words for a checkout: an invented address (lesson 2.2.1)          |

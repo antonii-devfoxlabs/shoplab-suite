@@ -5,7 +5,7 @@ import { cancelOpenOrders, signUpCustomer } from "../helpers/customers.ts";
 // signed in as them
 export type Customer = { email: string; request: APIRequestContext };
 
-// One part of the shop's fixtures: a new customer for each test
+// One file of the shop's fixtures: a new customer for each test
 type CustomerFixtures = {
   customerRequest: APIRequestContext;
   customer: Customer;
