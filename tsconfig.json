@@ -14,6 +14,7 @@
     "components",
     "helpers",
     "fixtures",
-    "domain"
+    "domain",
+    "screenplay"
   ]
 }
