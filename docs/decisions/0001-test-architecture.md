@@ -20,8 +20,8 @@
 The tests stay TypeScript, on page clients, API clients and fixtures
 built from parts: a hybrid of modular and data-driven
 (`docs/layers.md`). A journey that many tests repeat becomes one
-function over those clients (a domain action, Module 3), not a new
-layer.
+function over those clients (a domain action, Module 3), in the domain
+layer; no new layer sits between the tests and the clients.
 
 The weighted scores, out of 39: page clients 37, Screenplay 27,
 keywords 25, Gherkin 21. The lead is 10 points; the heaviest weight
@@ -30,16 +30,18 @@ is 3, so the lead is clear.
 ## Alternatives rejected
 
 - **Screenplay.** The checkout test reads well as tasks (14 lines,
-  against 16 with page clients), but it stands on about 140 lines of
-  layer, five new terms, and it needed two new questions for its two
-  checks. It is the best at journeys through the pages and the API,
-  and it pays when many tests have two or more people.
+  against 16 with page clients). But it stands on about 140 lines of
+  layer and fixture and five new terms, and it needed two new
+  questions for its two checks. It is the best at journeys through the
+  pages and the API, and it pays when many tests have two or more
+  people.
 - **Gherkin.** A second file for each test's words, steps whose words
   must match, a generate step and a package. It pays when people who
   do not write code write or review the scenarios.
-- **Keyword-driven.** A table runner and a keyword library between the
-  tests and the clients; a misspelt keyword passes every check until
-  the test runs. It pays when many people who do not code write tests.
+- **Keywords (keyword-driven).** A table runner and a keyword library
+  between the tests and the clients; a misspelled keyword passes every
+  check until the test runs. It pays when many people who do not code
+  write tests.
 - **Linear.** Every step written out in each test: fine for a few
   tests that live a few months, not for a suite that lives for years.
 
