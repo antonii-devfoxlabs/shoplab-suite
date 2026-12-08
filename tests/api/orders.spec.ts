@@ -1,15 +1,8 @@
-import {
-  test as base,
-  expect,
-  type APIRequestContext,
-} from "@playwright/test";
+import { type APIRequestContext } from "@playwright/test";
+import { test, expect } from "../../fixtures/customers.ts";
 import { deliveryAddress } from "../../domain/checkout.ts";
 import { addToCart } from "../../helpers/cart.ts";
-import {
-  cancelOpenOrders,
-  customerPassword,
-  signUpCustomer,
-} from "../../helpers/customers.ts";
+import { customerPassword, signUpCustomer } from "../../helpers/customers.ts";
 
 // What the checkout form sends for an order
 type CheckoutDetails = {
@@ -43,23 +36,6 @@ async function placeOrder(
   const response = await request.post("/api/v1/orders", { data: details });
   return response;
 }
-
-// A new customer, signed in: their email, and the request that is
-// signed in as them
-type Customer = { email: string; request: APIRequestContext };
-
-const test = base.extend<{ customer: Customer }>({
-  customer: async ({ request }, use) => {
-    // Setup: a new customer, signed in, with no orders
-    const email = await signUpCustomer(request);
-
-    // The test runs here
-    await use({ email, request });
-
-    // Teardown: cancel every order the test left open
-    await cancelOpenOrders(request);
-  },
-});
 
 test.describe("the orders API", { tag: "@SL-8" }, () => {
   test("a new customer has no orders yet", async ({ customer }) => {

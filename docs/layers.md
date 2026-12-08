@@ -72,6 +72,23 @@ that branch, because here it would cost more than it saves:
 Look at it again when many tests need two or more people at once, or
 the same journeys through both the pages and the API.
 
+## How the fixtures are built
+
+The fixtures are parts that a test asks for, not a parent that every
+test inherits from (lesson 2.2.5):
+
+- **One part per file.** `fixtures/pages.ts` makes the page clients;
+  `fixtures/customers.ts` makes a new customer. Each fixture asks for
+  what it needs by name.
+- **Merged where the tests need them.** `fixtures/shop.ts` merges both
+  parts for the UI tests, and gives the customer the page's own
+  request. The API tests import `fixtures/customers.ts` alone, with no
+  browser.
+- **One `extend` on top, never a ladder.** A spec file may add a part
+  of its own, as `tests/ui/checkout.spec.ts` adds `cart`.
+- **No fixture builds everything.** A test gets the parts it names,
+  and nothing else.
+
 ## Where the suite does not follow it yet
 
 - `tests/auth.setup.ts` and `helpers/customers.ts` read settings from
@@ -79,8 +96,6 @@ the same journeys through both the pages and the API.
 - The API tests and `helpers/` send requests themselves: there is no
   API client yet, and `helpers/customers.ts` holds both the shop's
   words and the requests (lesson 2.2.7).
-- `tests/ui/checkout.spec.ts` and `tests/api/orders.spec.ts` each write
-  their own `customer` fixture (lesson 2.2.5).
 - Several UI tests (account, cart, catalogue, header, cart quantity)
   still find a few of the page's parts and texts themselves. Move a
   part into its page's client when you next change the test.
