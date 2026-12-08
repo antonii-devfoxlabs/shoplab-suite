@@ -59,7 +59,7 @@ The suite's choices for its page clients (lesson 2.2.3):
 
 ## How the API clients are written
 
-The suite's choices for its API clients (lesson 2.2.7):
+The suite's choices for its API clients (lessons 2.2.7 and 2.2.8):
 
 - **One part of the API each.** A client knows the paths of one part
   of the API: `api/cart-api.ts` the cart's. A test that uses two parts
