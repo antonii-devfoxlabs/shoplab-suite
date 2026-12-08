@@ -1,9 +1,6 @@
-import {
-  test as base,
-  expect,
-  type APIRequestContext,
-  type Page,
-} from "@playwright/test";
+import { type APIRequestContext } from "@playwright/test";
+import { test as base, expect } from "../../fixtures/shop.ts";
+import { deliveryAddress } from "../../domain/checkout.ts";
 import { addToCart } from "../../helpers/cart.ts";
 import { cancelOpenOrders, signUpCustomer } from "../../helpers/customers.ts";
 
@@ -32,15 +29,6 @@ const test = base.extend<{ customer: Customer; cart: string }>({
   },
 });
 
-// Fills every field of the checkout form with valid, invented values.
-// The full name is filled in already, from the account.
-async function fillCheckoutForm(page: Page) {
-  await page.getByLabel("Phone").fill("+44 20 7946 0000");
-  await page.getByLabel("Address").fill("1 Test Street");
-  await page.getByLabel("City").fill("London");
-  await page.getByLabel("Postcode").fill("SW1A1AA");
-}
-
 // Every field the form needs, with the message the shop shows when it
 // is empty
 const requiredFields = [
@@ -53,37 +41,40 @@ const requiredFields = [
 
 test.describe("the checkout form", { tag: "@SL-7" }, () => {
   test("places the order when every field is filled", async ({
-    page,
+    checkoutPage,
+    orderPage,
     cart,
   }) => {
     // Arrange
-    await page.goto("/checkout");
-    await fillCheckoutForm(page);
+    await checkoutPage.goto();
+    await checkoutPage.fill(deliveryAddress);
 
     // Act
-    await page.getByRole("button", { name: "Place Order" }).click();
+    await checkoutPage.placeOrder();
 
     // Assert
-    await expect(
-      page.getByRole("button", { name: "Cancel Order" }),
-    ).toBeVisible();
-    await expect(page.getByRole("cell", { name: cart })).toBeVisible();
+    await expect(orderPage.cancelOrderButton).toBeVisible();
+    await expect(orderPage.line(cart)).toBeVisible();
   });
 
   for (const field of requiredFields) {
-    test(`refuses an empty field: ${field.label}`, async ({ page, cart }) => {
+    test(`refuses an empty field: ${field.label}`, async ({
+      page,
+      checkoutPage,
+      cart,
+    }) => {
       // Arrange
-      await page.goto("/checkout");
-      await fillCheckoutForm(page);
-      await page.getByLabel(field.label).fill("");
+      await checkoutPage.goto();
+      await checkoutPage.fill(deliveryAddress);
+      await checkoutPage.field(field.label).fill("");
 
       // Act
-      await page.getByRole("button", { name: "Place Order" }).click();
+      await checkoutPage.placeOrder();
 
       // Assert
-      await expect(page.getByText(field.message)).toBeVisible();
+      await expect(checkoutPage.text(field.message)).toBeVisible();
       await expect(page).toHaveURL("/checkout");
-      await expect(page.getByText(`${cart} × 1`)).toBeVisible();
+      await expect(checkoutPage.text(`${cart} × 1`)).toBeVisible();
     });
   }
 });

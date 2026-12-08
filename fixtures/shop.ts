@@ -1,5 +1,7 @@
 import { test as base } from "@playwright/test";
 import { CataloguePage } from "../pages/catalogue-page.ts";
+import { CheckoutPage } from "../pages/checkout-page.ts";
+import { OrderPage } from "../pages/order-page.ts";
 import { ProductPage } from "../pages/product-page.ts";
 import { SiteHeader } from "../components/site-header.ts";
 
@@ -7,6 +9,8 @@ import { SiteHeader } from "../components/site-header.ts";
 type ShopFixtures = {
   catalogue: CataloguePage;
   productPage: ProductPage;
+  checkoutPage: CheckoutPage;
+  orderPage: OrderPage;
   header: SiteHeader;
 };
 
@@ -21,6 +25,16 @@ export const test = base.extend<ShopFixtures>({
   // The product page, not yet open: the test says which product
   productPage: async ({ page }, use) => {
     await use(new ProductPage(page));
+  },
+
+  // The checkout page, not yet open: the test fills the cart first
+  checkoutPage: async ({ page }, use) => {
+    await use(new CheckoutPage(page));
+  },
+
+  // The page of an order, which opens after Place Order
+  orderPage: async ({ page }, use) => {
+    await use(new OrderPage(page));
   },
 
   // The header of whatever page the test opens
