@@ -89,6 +89,25 @@ test inherits from (lesson 2.2.5):
 - **No fixture builds everything.** A test gets the parts it names,
   and nothing else.
 
+## Gherkin: tried on a branch, not used here
+
+Lesson 2.2.6 tried behaviour-driven development's Gherkin on the branch
+`bdd-prototype`: the order cancel test as a scenario in plain words,
+run by playwright-bdd on the suite's own fixtures. It stays on that
+branch, because here it would cost more than it gives:
+
+- Everyone who writes or changes the tests writes code. The product
+  owner agrees a story's examples with the team before it is built,
+  and that talk is where the value is; nobody else writes or reviews
+  the scenario files.
+- It adds a second file for each test's words, steps whose words must
+  match them exactly, a step that generates the tests (`bddgen`), and
+  a dependency.
+
+The agreed examples become tests whose titles use the shop's words,
+tagged with their story (`@SL-8`). Look at Gherkin again when people
+who do not write code write or review the scenarios of every story.
+
 ## Where the suite does not follow it yet
 
 - `tests/auth.setup.ts` and `helpers/customers.ts` read settings from
