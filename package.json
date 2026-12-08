@@ -3,18 +3,19 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "playwright test",
+    "test": "bddgen && playwright test",
     "smoke": "playwright test --grep @smoke",
     "lint": "oxlint",
     "format": "prettier --write .",
     "check:code": "tsc --noEmit && oxlint && prettier --check .",
-    "check": "npm run check:code && playwright test --forbid-only"
+    "check": "npm run check:code && bddgen && playwright test --forbid-only"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
     "@types/node": "24.10.1",
     "oxlint": "1.96.0",
     "oxlint-tsgolint": "7.0.2009",
+    "playwright-bdd": "9.2.1",
     "prettier": "3.10.2",
     "typescript": "7.0.2"
   }

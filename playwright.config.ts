@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
+import { defineBddConfig } from "playwright-bdd";
 
 // Read the settings in .env, if there is one. A setting typed in the
 // terminal wins over the same one in the file.
@@ -38,6 +39,16 @@ export default defineConfig({
     },
     {
       name: "chromium",
+      use: { ...devices["Desktop Chrome"] },
+      dependencies: ["setup"],
+    },
+    {
+      // The feature files, turned into tests by bddgen (lesson 2.2.7)
+      name: "bdd",
+      testDir: defineBddConfig({
+        features: "features/*.feature",
+        steps: ["features/*.ts", "fixtures/bdd.ts"],
+      }),
       use: { ...devices["Desktop Chrome"] },
       dependencies: ["setup"],
     },
