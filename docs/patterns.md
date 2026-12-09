@@ -16,4 +16,4 @@ removes a problem updates its row.
 | One object every test shares | `git grep -n "storageState" -- tests`                             | 1 shared customer, read by 2 tests        | A singleton: know its cost | 2.3.5  |
 | Repeats that should stay     | Read the test: its values and its checks                          | "Desk Mat" in the titles and checks       | None: keep them            | 2.3.6  |
 | Settings read everywhere     | `git grep -n "process.env" -- tests helpers`                      | 3 lines in 2 files                        | One typed configuration    | 2.3.7  |
-| A red that says nothing      | `git grep -c "test.step" -- tests helpers`                        | No named step anywhere                    | Named steps, a matcher     | 2.3.8  |
+| A red that says nothing      | `git grep -c -F "test.step" -- tests helpers`                     | No named step anywhere                    | Named steps, a matcher     | 2.3.8  |
