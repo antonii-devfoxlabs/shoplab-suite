@@ -7,14 +7,14 @@ change in the shop is made in one layer only.
 Why the suite is built this way, and the architectures it rejected:
 `docs/decisions/0001-test-architecture.md` (lesson 2.2.11).
 
-| Layer               | Its job                                                  | Here                                    |
-| ------------------- | -------------------------------------------------------- | --------------------------------------- |
-| Tests               | What is checked, in the shop's words                     | `tests/`, and `fixtures/` that serve it |
-| Domain              | The shop's words: customers, addresses, orders, products | `domain/`                               |
-| Page and API client | How to reach the shop: its pages, its API                | `pages/`, `components/`, `api/`         |
-| Core                | What every test runs on: runner, browser, requests       | `@playwright/test`                      |
-| Configuration       | Where and how: the shop's address, time limits           | `playwright.config.ts`, `.env`          |
-| Reporting           | What a run tells people: reports, traces                 | `reporter` in `playwright.config.ts`    |
+| Layer               | Its job                                                            | Here                                    |
+| ------------------- | ------------------------------------------------------------------ | --------------------------------------- |
+| Tests               | What is checked, in the shop's words                               | `tests/`, and `fixtures/` that serve it |
+| Domain              | The shop's words: customers, addresses, orders, products, journeys | `domain/`                               |
+| Page and API client | How to reach the shop: its pages, its API                          | `pages/`, `components/`, `api/`         |
+| Core                | What every test runs on: runner, browser, requests                 | `@playwright/test`                      |
+| Configuration       | Where and how: the shop's address, time limits                     | `playwright.config.ts`, `.env`          |
+| Reporting           | What a run tells people: reports, traces                           | `reporter` in `playwright.config.ts`    |
 
 The fixtures belong to the tests: they hand each test the clients and
 the data it asks for, so they may use every layer under the tests.
@@ -146,6 +146,28 @@ Where each value a test uses comes from (lesson 2.3.2):
   choice in the shop's words (`withoutAddress()`).
 - One way for each kind of data, never two. Every test starts its own
   builder with `anOrder()`.
+
+## Domain actions
+
+A journey that many tests walk before the part they are about is one
+function in `domain/`, named as the shop says it (lesson 2.3.3):
+`placeAnOrder` in `domain/orders.ts`. It is a facade: one simple call in
+front of the cart helper, the order builder, the orders API client and
+the order's schema.
+
+- **Only a journey the test is not about.** A test about placing an
+  order places it itself, with `ordersApi.place`, and checks the answer.
+  The action serves the tests that start from an order.
+- **Built on what is there, no new layer.** An action calls the helpers,
+  the clients and the builders. `helpers/` keeps the single steps
+  (`addToCart`); `domain/` keeps the journeys made of them.
+- **The fastest sure road.** An action takes the API, in UI tests too:
+  only what the test checks uses the page (lesson 6.7).
+- **It stops when its own step fails**, and hands back what the test
+  needs next: the order, with its id. The Act and the checks stay in
+  the test.
+- **Three copies first.** A journey that one or two tests walk stays in
+  them (lesson 2.3.1).
 
 ## Where the suite does not follow it yet
 

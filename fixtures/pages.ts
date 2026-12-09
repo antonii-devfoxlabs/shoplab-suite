@@ -35,7 +35,7 @@ export const test = base.extend<PageFixtures>({
     await use(new CheckoutPage(page));
   },
 
-  // The page of an order, which opens after Place Order
+  // The page of an order, not yet open: Place Order or the test opens it
   orderPage: async ({ page }, use) => {
     await use(new OrderPage(page));
   },
