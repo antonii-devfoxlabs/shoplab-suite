@@ -6,13 +6,13 @@ import { aNewCustomer, chooseSignInWay } from "../../helpers/sign-in.ts";
 test.use({ storageState: "playwright/.auth/customer.json" });
 
 // These checks know the new invented customer: Ana Lopez, with no
-// orders. When the setup takes another way, they wait.
+// orders. When the setup takes another way, they are skipped.
 test.skip(
   chooseSignInWay() !== aNewCustomer,
   "needs the new invented customer; the setup took another way",
 );
 
-// The setup signs that customer up, so where it may not, these wait too
+// Where the setup may not sign that customer up, skip these too
 skipSignUpOnCiUnlessAllowed();
 
 test.describe("pages of a signed-in customer", () => {
