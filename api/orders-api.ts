@@ -18,7 +18,9 @@ const orderSchema = z.object({
   id: z.number(),
   status: z.string(),
   canCancel: z.boolean(),
+  deliveryMethod: z.string(),
   phone: z.string(),
+  addressLine: z.string().nullable(),
   lines: z.array(
     z.object({
       productName: z.string(),

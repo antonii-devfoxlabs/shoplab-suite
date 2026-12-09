@@ -1,6 +1,7 @@
 import { test, expect } from "../../fixtures/shop.ts";
 import { CartApi } from "../../api/cart-api.ts";
 import { CartTable } from "../../components/cart-table.ts";
+import { cableOrganizer, deskMat } from "../../domain/products.ts";
 import { addToCart } from "../../helpers/cart.ts";
 
 test.describe("the cart badge", { tag: "@SL-4" }, () => {
@@ -20,8 +21,8 @@ test.describe("the cart badge", { tag: "@SL-4" }, () => {
 test.describe("the cart lines", { tag: "@SL-4" }, () => {
   test("removing Desk Mat leaves Cable Organizer", async ({ page }) => {
     // Arrange: two lines in the page's cart, added through the API
-    const cableItemId = await addToCart(page.request, 10);
-    await addToCart(page.request, 11);
+    const cableItemId = await addToCart(page.request, cableOrganizer);
+    await addToCart(page.request, deskMat);
     await page.goto("/cart");
     const cartTable = new CartTable(page);
 

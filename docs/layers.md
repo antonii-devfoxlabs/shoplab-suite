@@ -7,14 +7,14 @@ change in the shop is made in one layer only.
 Why the suite is built this way, and the architectures it rejected:
 `docs/decisions/0001-test-architecture.md` (lesson 2.2.11).
 
-| Layer               | Its job                                            | Here                                    |
-| ------------------- | -------------------------------------------------- | --------------------------------------- |
-| Tests               | What is checked, in the shop's words               | `tests/`, and `fixtures/` that serve it |
-| Domain              | The shop's words: customers, addresses, orders     | `domain/`                               |
-| Page and API client | How to reach the shop: its pages, its API          | `pages/`, `components/`, `api/`         |
-| Core                | What every test runs on: runner, browser, requests | `@playwright/test`                      |
-| Configuration       | Where and how: the shop's address, time limits     | `playwright.config.ts`, `.env`          |
-| Reporting           | What a run tells people: reports, traces           | `reporter` in `playwright.config.ts`    |
+| Layer               | Its job                                                  | Here                                    |
+| ------------------- | -------------------------------------------------------- | --------------------------------------- |
+| Tests               | What is checked, in the shop's words                     | `tests/`, and `fixtures/` that serve it |
+| Domain              | The shop's words: customers, addresses, orders, products | `domain/`                               |
+| Page and API client | How to reach the shop: its pages, its API                | `pages/`, `components/`, `api/`         |
+| Core                | What every test runs on: runner, browser, requests       | `@playwright/test`                      |
+| Configuration       | Where and how: the shop's address, time limits           | `playwright.config.ts`, `.env`          |
+| Reporting           | What a run tells people: reports, traces                 | `reporter` in `playwright.config.ts`    |
 
 The fixtures belong to the tests: they hand each test the clients and
 the data it asks for, so they may use every layer under the tests.
@@ -130,6 +130,22 @@ cost more than it gives:
 The agreed examples become tests whose titles use the shop's words,
 tagged with their story (`@SL-8`). Look at Gherkin again when people
 who do not write code write or review the scenarios of every story.
+
+## How the test data is made
+
+Where each value a test uses comes from (lesson 2.3.2):
+
+- **Things already in the shop** are named once, in `domain/`:
+  `domain/products.ts` names each product a test uses (`deskMat`), so
+  no test writes the shop's number for it.
+- **Flat data**, where a test changes one or two fields, comes from a
+  factory: a function with valid defaults that takes the changes
+  (lesson 7.4).
+- **Data with choices that change several fields together** comes from
+  a builder: `anOrder()` in `domain/checkout.ts`, whose steps say the
+  choice in the shop's words (`withoutAddress()`).
+- One way for each kind of data, never two. Every test starts its own
+  builder with `anOrder()`.
 
 ## Where the suite does not follow it yet
 

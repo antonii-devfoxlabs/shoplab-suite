@@ -1,26 +1,11 @@
 import { test, expect } from "../../fixtures/customers.ts";
 import { readError } from "../../api/api-error.ts";
 import { CartApi } from "../../api/cart-api.ts";
-import {
-  OrdersApi,
-  readOrder,
-  readOrders,
-  type OrderRequest,
-} from "../../api/orders-api.ts";
-import { deliveryAddress } from "../../domain/checkout.ts";
+import { OrdersApi, readOrder, readOrders } from "../../api/orders-api.ts";
+import { anOrder, type DeliveryMethod } from "../../domain/checkout.ts";
+import { deskMat } from "../../domain/products.ts";
 import { addToCart } from "../../helpers/cart.ts";
 import { customerPassword, signUpCustomer } from "../../helpers/customers.ts";
-
-// Valid, invented checkout details, with a new idempotency key on every
-// call. A test passes only the fields it is about.
-function checkoutDetails(changes: Partial<OrderRequest> = {}): OrderRequest {
-  return {
-    deliveryMethod: "courier",
-    ...deliveryAddress,
-    idempotencyKey: `order-${crypto.randomUUID()}`,
-    ...changes,
-  };
-}
 
 test.describe("the orders API", { tag: "@SL-8" }, () => {
   test("a new customer has no orders yet", async ({ customer }) => {
@@ -54,10 +39,10 @@ test.describe("the orders API", { tag: "@SL-8" }, () => {
   test("a placed order can be read back", async ({ customer }) => {
     // Arrange
     const ordersApi = new OrdersApi(customer.request);
-    await addToCart(customer.request, 11);
+    await addToCart(customer.request, deskMat);
 
     // Act
-    const placed = await ordersApi.place(checkoutDetails());
+    const placed = await ordersApi.place(anOrder().build());
 
     // Assert
     expect(placed.status()).toBe(201);
@@ -74,8 +59,8 @@ test.describe("the orders API", { tag: "@SL-8" }, () => {
   test("cancelling a new order marks it cancelled", async ({ customer }) => {
     // Arrange
     const ordersApi = new OrdersApi(customer.request);
-    await addToCart(customer.request, 11);
-    const placed = await ordersApi.place(checkoutDetails());
+    await addToCart(customer.request, deskMat);
+    const placed = await ordersApi.place(anOrder().build());
     expect(placed.status()).toBe(201);
     const order = await readOrder(placed);
 
@@ -116,11 +101,11 @@ test.describe("the phone rule at checkout", { tag: "@SL-7" }, () => {
     }) => {
       // Arrange
       const ordersApi = new OrdersApi(customer.request);
-      await addToCart(customer.request, 11);
+      await addToCart(customer.request, deskMat);
 
       // Act
       const placed = await ordersApi.place(
-        checkoutDetails({ phone: phoneCase.phone }),
+        anOrder().withPhone(phoneCase.phone).build(),
       );
 
       // Assert
@@ -135,11 +120,11 @@ test.describe("the phone rule at checkout", { tag: "@SL-7" }, () => {
     }) => {
       // Arrange
       const ordersApi = new OrdersApi(customer.request);
-      const itemId = await addToCart(customer.request, 11);
+      const itemId = await addToCart(customer.request, deskMat);
 
       // Act
       const placed = await ordersApi.place(
-        checkoutDetails({ phone: phoneCase.phone }),
+        anOrder().withPhone(phoneCase.phone).build(),
       );
 
       // Assert
@@ -158,13 +143,66 @@ test.describe("the phone rule at checkout", { tag: "@SL-7" }, () => {
   }
 });
 
+// SL-6 and SL-7: courier and post need an address; a pickup point does
+// not
+const methodsThatNeedAnAddress: DeliveryMethod[] = ["courier", "post"];
+
+test.describe("the address at checkout", { tag: "@SL-7" }, () => {
+  test("a pickup order needs no address", async ({ customer }) => {
+    // Arrange
+    const ordersApi = new OrdersApi(customer.request);
+    await addToCart(customer.request, deskMat);
+
+    // Act
+    const placed = await ordersApi.place(
+      anOrder().deliveredBy("pickup").withoutAddress().build(),
+    );
+
+    // Assert
+    expect(placed.status()).toBe(201);
+    expect(await readOrder(placed)).toMatchObject({
+      deliveryMethod: "pickup",
+      addressLine: null,
+    });
+  });
+
+  for (const method of methodsThatNeedAnAddress) {
+    test(`refuses a ${method} order with no address`, async ({
+      customer,
+    }) => {
+      // Arrange
+      const ordersApi = new OrdersApi(customer.request);
+      const itemId = await addToCart(customer.request, deskMat);
+
+      // Act
+      const placed = await ordersApi.place(
+        anOrder().deliveredBy(method).withoutAddress().build(),
+      );
+
+      // Assert
+      expect(placed.status()).toBe(400);
+      const error = await readError(placed);
+      expect(error.code).toBe("validation_failed");
+      expect(error.fields).toEqual({
+        addressLine: "Address is required",
+        city: "City is required",
+        postcode: "Postcode is required",
+      });
+
+      // Clean up
+      const removed = await new CartApi(customer.request).remove(itemId);
+      expect(removed.status()).toBe(200);
+    });
+  }
+});
+
 test.describe("what the orders API refuses", { tag: "@SL-8" }, () => {
   test("another customer cannot cancel the order", async ({ request }) => {
     // Arrange: Ana places an order, then a second customer signs up
     const ordersApi = new OrdersApi(request);
     const email = await signUpCustomer(request);
-    await addToCart(request, 11);
-    const placed = await ordersApi.place(checkoutDetails());
+    await addToCart(request, deskMat);
+    const placed = await ordersApi.place(anOrder().build());
     expect(placed.status()).toBe(201);
     const order = await readOrder(placed);
     await signUpCustomer(request);
