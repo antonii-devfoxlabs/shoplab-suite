@@ -1,14 +1,14 @@
 import { expect, type APIRequestContext } from "@playwright/test";
 import { signUpCustomer } from "./customers.ts";
 
-// The ways to get the shared customer that the signed-in tests start
-// as. Each way is one small object of the same shape. One function
-// picks the way, once, from the settings; the code that uses it only
-// calls signIn, and never asks which way it got (lesson 2.3.4).
+// The ways to get the shared customer, who is signed in at the start
+// of every signed-in test. Each way is one small object of the same
+// shape. One function picks the way, once, from the settings; the code
+// that uses it only calls signIn and never asks which way (lesson 2.3.4).
 export type SignInWay = {
   // Which way it is, in a few words: the setup's title shows it
   name: string;
-  // Signs the shared customer in on the request
+  // Signs the shared customer in, using this request
   signIn(request: APIRequestContext): Promise<void>;
 };
 
