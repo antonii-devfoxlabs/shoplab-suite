@@ -15,7 +15,7 @@ These files are in the repository, so every copy has them:
 
 | Path                                       | What                                                                                           |
 | ------------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| `tests/auth.setup.ts`                      | One shared customer, signed up or in, and saved (Module 7)                                     |
+| `tests/auth.setup.ts`                      | One shared customer, got in the chosen way, and saved (Module 7, 2.3.4)                        |
 | `tests/api/catalogue.spec.ts`              | The products API: search, with no browser (Modules 6, 8)                                       |
 | `tests/api/cart.spec.ts`                   | The cart API: add, change, remove; out of stock (Modules 6, 8)                                 |
 | `tests/api/orders.spec.ts`                 | Orders API: place, read, cancel; the phone rule (Modules 6 to 8)                               |
@@ -39,6 +39,7 @@ These files are in the repository, so every copy has them:
 | `api/api-error.ts`                         | The error every API answer may hold, read by a schema (2.2.9)                                  |
 | `helpers/customers.ts`                     | Shared steps: sign up a customer, cancel their orders (Module 8)                               |
 | `helpers/cart.ts`                          | Shared steps: put a product in the cart (Module 8)                                             |
+| `helpers/sign-in.ts`                       | The ways to get the shared customer, and the one place that picks one (2.3.4)                  |
 | `fixtures/shop.ts`                         | Fixtures of the UI tests: the pages and customers files, merged (2.2.6)                        |
 | `fixtures/pages.ts`                        | Fixtures: the open catalogue, the pages, the header (Module 8, 2.2.1)                          |
 | `fixtures/customers.ts`                    | Fixtures: a new customer, signed in, on any request (lesson 2.2.6)                             |
@@ -120,6 +121,15 @@ The suite tests build 1.0 unless you say otherwise. To test
 another copy of the shop, or to sign in to an account that exists,
 copy `.env.example` to `.env` and fill it in. Lesson 7.7 explains
 both; never commit `.env`.
+
+The API tests of the cart also run against ShopLab's services
+(`shoplab-services`), which have no accounts yet. Set
+`SHOPLAB_ACCOUNTS` to `none` there, and the setup signs nobody in
+(lesson 2.3.4):
+
+```bash
+SHOPLAB_URL=http://localhost:3570 SHOPLAB_ACCOUNTS=none npx playwright test tests/api/cart.spec.ts
+```
 
 `npx tsc --noEmit` checks the test code without running it.
 `npm run lint` reads it for a step nobody awaits (lesson 5.1

@@ -1,0 +1,65 @@
+import { expect, type APIRequestContext } from "@playwright/test";
+import { signUpCustomer } from "./customers.ts";
+
+// The ways to get the shared customer that the signed-in tests start
+// as. Each way is one small object of the same shape. One function
+// picks the way, once, from the settings; the code that uses it only
+// calls signIn, and never asks which way it got (lesson 2.3.4).
+export type SignInWay = {
+  // Which way it is, in a few words: the setup's title shows it
+  name: string;
+  // Signs the shared customer in on the request
+  signIn(request: APIRequestContext): Promise<void>;
+};
+
+// A shop with no accounts, such as the services: the tests run as a
+// guest, so there is nobody to sign in
+export const asAGuest: SignInWay = {
+  name: "a guest",
+  async signIn() {
+    // Nothing to send: a guest has no account
+  },
+};
+
+// An account that already exists on the shop. Its password comes from
+// the settings, never from the code.
+export function anAccount(
+  email: string,
+  password: string | undefined,
+): SignInWay {
+  return {
+    name: "an account from the settings",
+    async signIn(request) {
+      if (!password) {
+        throw new Error(
+          "SHOPLAB_CUSTOMER_PASSWORD is empty; see .env.example",
+        );
+      }
+      const signIn = await request.post("/api/v1/auth/sign-in", {
+        data: { email, password },
+      });
+      expect(signIn.status()).toBe(200);
+    },
+  };
+}
+
+// A new invented customer, Ana Lopez, with no orders. On CI it is
+// skipped unless the repository allows sign-ups (helpers/customers.ts).
+export const aNewCustomer: SignInWay = {
+  name: "a new invented customer",
+  async signIn(request) {
+    await signUpCustomer(request);
+  },
+};
+
+// The one place that picks the way, from the settings
+export function chooseSignInWay(): SignInWay {
+  if (process.env.SHOPLAB_ACCOUNTS === "none") {
+    return asAGuest;
+  }
+  const email = process.env.SHOPLAB_CUSTOMER_EMAIL;
+  if (email) {
+    return anAccount(email, process.env.SHOPLAB_CUSTOMER_PASSWORD);
+  }
+  return aNewCustomer;
+}

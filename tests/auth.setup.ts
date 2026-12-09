@@ -1,26 +1,14 @@
-import { test as setup, expect } from "@playwright/test";
-import { signUpCustomer } from "../helpers/customers.ts";
+import { test as setup } from "@playwright/test";
+import { chooseSignInWay } from "../helpers/sign-in.ts";
 
 // The file this setup writes, and the signed-in tests read
 const customerFile = "playwright/.auth/customer.json";
 
-setup("sign in the shared customer", async ({ request }) => {
-  const email = process.env.SHOPLAB_CUSTOMER_EMAIL;
-  if (email) {
-    // An account that already exists: its password comes from the
-    // settings, never from the code
-    const password = process.env.SHOPLAB_CUSTOMER_PASSWORD;
-    if (!password) {
-      throw new Error("SHOPLAB_CUSTOMER_PASSWORD is empty; see .env.example");
-    }
-    const signIn = await request.post("/api/v1/auth/sign-in", {
-      data: { email, password },
-    });
-    expect(signIn.status()).toBe(200);
-  } else {
-    // No account in the settings: sign up a new invented customer
-    await signUpCustomer(request);
-  }
+// The way to get the shared customer, picked once, from the settings
+const way = chooseSignInWay();
+
+setup(`get the shared customer: ${way.name}`, async ({ request }) => {
+  await way.signIn(request);
 
   // Save the request's cookies, the session key among them, to the file
   await request.storageState({ path: customerFile });

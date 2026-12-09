@@ -1,8 +1,16 @@
 import { test, expect } from "@playwright/test";
 import { skipSignUpOnCiUnlessAllowed } from "../../helpers/customers.ts";
+import { aNewCustomer, chooseSignInWay } from "../../helpers/sign-in.ts";
 
 // Every test in this file starts signed in as the shared customer
 test.use({ storageState: "playwright/.auth/customer.json" });
+
+// These checks know the new invented customer: Ana Lopez, with no
+// orders. When the setup takes another way, they wait.
+test.skip(
+  chooseSignInWay() !== aNewCustomer,
+  "needs the new invented customer; the setup took another way",
+);
 
 // The setup signs that customer up, so where it may not, these wait too
 skipSignUpOnCiUnlessAllowed();
