@@ -1,5 +1,6 @@
 import { test as base, expect } from "../../fixtures/shop.ts";
 import { deliveryAddress } from "../../domain/checkout.ts";
+import { placeAnOrder } from "../../domain/orders.ts";
 import { deskMat } from "../../domain/products.ts";
 import { addToCart } from "../../helpers/cart.ts";
 
@@ -66,15 +67,12 @@ test.describe("the checkout form", { tag: "@SL-7" }, () => {
 
 test.describe("an order", { tag: "@SL-8" }, () => {
   test("can be cancelled while it is Processing", async ({
-    checkoutPage,
+    customer,
     orderPage,
-    cart,
   }) => {
-    // Arrange: an order, placed through the checkout
-    await checkoutPage.goto();
-    await checkoutPage.fill(deliveryAddress);
-    await checkoutPage.placeOrder();
-    await expect(orderPage.line(cart)).toBeVisible();
+    // Arrange: an order, placed through the API, and its page
+    const order = await placeAnOrder(customer.request, deskMat);
+    await orderPage.goto(order.id);
 
     // Act
     await orderPage.cancelOrder();

@@ -3,6 +3,7 @@ import { readError } from "../../api/api-error.ts";
 import { CartApi } from "../../api/cart-api.ts";
 import { OrdersApi, readOrder, readOrders } from "../../api/orders-api.ts";
 import { anOrder, type DeliveryMethod } from "../../domain/checkout.ts";
+import { placeAnOrder } from "../../domain/orders.ts";
 import { deskMat } from "../../domain/products.ts";
 import { addToCart } from "../../helpers/cart.ts";
 import { customerPassword, signUpCustomer } from "../../helpers/customers.ts";
@@ -59,10 +60,7 @@ test.describe("the orders API", { tag: "@SL-8" }, () => {
   test("cancelling a new order marks it cancelled", async ({ customer }) => {
     // Arrange
     const ordersApi = new OrdersApi(customer.request);
-    await addToCart(customer.request, deskMat);
-    const placed = await ordersApi.place(anOrder().build());
-    expect(placed.status()).toBe(201);
-    const order = await readOrder(placed);
+    const order = await placeAnOrder(customer.request, deskMat);
 
     // Act
     const response = await ordersApi.cancel(order.id);
@@ -201,10 +199,7 @@ test.describe("what the orders API refuses", { tag: "@SL-8" }, () => {
     // Arrange: Ana places an order, then a second customer signs up
     const ordersApi = new OrdersApi(request);
     const email = await signUpCustomer(request);
-    await addToCart(request, deskMat);
-    const placed = await ordersApi.place(anOrder().build());
-    expect(placed.status()).toBe(201);
-    const order = await readOrder(placed);
+    const order = await placeAnOrder(request, deskMat);
     await signUpCustomer(request);
 
     // Act
