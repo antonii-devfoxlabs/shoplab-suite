@@ -169,13 +169,32 @@ the order's schema.
 - **Three copies first.** A journey that one or two tests walk stays in
   them (lesson 2.3.1).
 
+## Ways to get the shared customer
+
+The setup gets the customer the signed-in tests start as in one of
+three ways, each a small object of the same shape in
+`helpers/sign-in.ts`: a strategy (lesson 2.3.4).
+
+- **Picked once.** `chooseSignInWay()` reads the settings and hands
+  back one way: a guest when `SHOPLAB_ACCOUNTS` is `none` (the
+  services), an account from the settings when
+  `SHOPLAB_CUSTOMER_EMAIL` is set, and a new invented customer
+  otherwise. Nothing else reads those settings.
+- **Called, never asked.** The setup calls `way.signIn(request)` and
+  does not branch on which way it got. Its title names the way.
+- **A test that needs one kind of customer says so.** The account
+  tests check Ana Lopez with no orders, so they skip unless the way is
+  `aNewCustomer`.
+- **A new way is one new object** and one line in `chooseSignInWay()`;
+  the setup does not change.
+
 ## Where the suite does not follow it yet
 
-- `tests/auth.setup.ts` and `helpers/customers.ts` read settings from
+- `helpers/sign-in.ts` and `helpers/customers.ts` read settings from
   the environment themselves (lesson 2.3.7).
 - The sign-up, sign-in and product search requests are still sent by
   the tests and helpers themselves: `tests/api/orders.spec.ts`,
-  `tests/api/catalogue.spec.ts`, `tests/auth.setup.ts` and
+  `tests/api/catalogue.spec.ts`, `helpers/sign-in.ts` and
   `helpers/customers.ts`. Give a part of the API its client when you
   next change a test that uses it.
 - Several UI tests (account, cart, catalogue, header, cart quantity)
