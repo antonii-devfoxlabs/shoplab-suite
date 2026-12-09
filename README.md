@@ -42,11 +42,12 @@ These files are in the repository, so every copy has them:
 | `fixtures/shop.ts`                         | Fixtures of the UI tests: the pages and customers files, merged (2.2.6)             |
 | `fixtures/pages.ts`                        | Fixtures: the open catalogue, the pages, the header (Module 8, 2.2.1)               |
 | `fixtures/customers.ts`                    | Fixtures: a new customer, signed in, on any request (lesson 2.2.6)                  |
-| `domain/checkout.ts`                       | The shop's words for a checkout: an invented address (lesson 2.2.1)                 |
+| `domain/checkout.ts`                       | The shop's words for a checkout: an address, an order builder (2.2.1, 2.3.2)        |
+| `domain/products.ts`                       | The products the tests use, each by name (lesson 2.3.2)                             |
 | `docs/checkout-map.md`                     | The checkout flow, its controls' locators (Modules 3, 4)                            |
 | `docs/locator-strategy.md`                 | Finding elements and acting on them (Module 4)                                      |
 | `docs/review-checklist.md`                 | What to check before a change goes in (Module 8)                                    |
-| `docs/layers.md`                           | Layers, kinds, page and API clients, Screenplay, fixtures, Gherkin (2.2.1–10)       |
+| `docs/layers.md`                           | Layers, kinds, clients, Screenplay, fixtures, Gherkin, test data (2.2.1–2.3.2)      |
 | `docs/decisions/0001-test-architecture.md` | Why this architecture, and the ones it rejected (lesson 2.2.11)                     |
 | `docs/patterns.md`                         | Problems in the test code, and the pattern for each (lesson 2.3.1)                  |
 | `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                             |

@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { readError } from "../../api/api-error.ts";
 import { CartApi, readCart } from "../../api/cart-api.ts";
+import { deskMat, seedBox } from "../../domain/products.ts";
 import { addToCart } from "../../helpers/cart.ts";
 
 test.describe("the cart API", { tag: "@SL-4" }, () => {
@@ -11,7 +12,7 @@ test.describe("the cart API", { tag: "@SL-4" }, () => {
       const cartApi = new CartApi(request);
 
       // Act
-      const response = await cartApi.add(11);
+      const response = await cartApi.add(deskMat.id);
 
       // Assert
       expect(response.status()).toBe(201);
@@ -33,7 +34,7 @@ test.describe("the cart API", { tag: "@SL-4" }, () => {
   }) => {
     // Arrange
     const cartApi = new CartApi(request);
-    const itemId = await addToCart(request, 11);
+    const itemId = await addToCart(request, deskMat);
 
     // Act
     const response = await cartApi.changeQuantity(itemId, 3);
@@ -51,7 +52,7 @@ test.describe("the cart API", { tag: "@SL-4" }, () => {
   test("removing the Desk Mat line empties the cart", async ({ request }) => {
     // Arrange
     const cartApi = new CartApi(request);
-    const itemId = await addToCart(request, 11);
+    const itemId = await addToCart(request, deskMat);
 
     // Act
     const response = await cartApi.remove(itemId);
@@ -69,7 +70,7 @@ test.describe("the cart API", { tag: "@SL-4" }, () => {
       const cartApi = new CartApi(request);
 
       // Act
-      const response = await cartApi.add(21);
+      const response = await cartApi.add(seedBox.id);
 
       // Assert
       expect(response.status()).toBe(409);

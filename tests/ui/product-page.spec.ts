@@ -1,5 +1,6 @@
 import { test, expect } from "../../fixtures/shop.ts";
 import { CartTable } from "../../components/cart-table.ts";
+import { deskMat } from "../../domain/products.ts";
 import { ProductPage } from "../../pages/product-page.ts";
 
 test.describe("the product page", () => {
@@ -8,7 +9,7 @@ test.describe("the product page", () => {
     { tag: "@SL-4" },
     async ({ productPage, header }) => {
       // Arrange
-      await productPage.goto(11);
+      await productPage.goto(deskMat.id);
 
       // Act
       await productPage.addToCart(3);
@@ -23,7 +24,7 @@ test.describe("the product page", () => {
     { tag: "@SL-4" },
     async ({ page, productPage }) => {
       // Arrange
-      await productPage.goto(11);
+      await productPage.goto(deskMat.id);
 
       // Act
       const addAnswered = page.waitForResponse(

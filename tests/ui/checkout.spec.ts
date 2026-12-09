@@ -1,5 +1,6 @@
 import { test as base, expect } from "../../fixtures/shop.ts";
 import { deliveryAddress } from "../../domain/checkout.ts";
+import { deskMat } from "../../domain/products.ts";
 import { addToCart } from "../../helpers/cart.ts";
 
 // The checkout's own part, on top of the shop's: a cart to check out
@@ -7,9 +8,9 @@ const test = base.extend<{ cart: string }>({
   cart: async ({ customer }, use) => {
     // Setup: one Desk Mat in the customer's cart. The value is the
     // product's name, as the pages show it.
-    await addToCart(customer.request, 11);
+    await addToCart(customer.request, deskMat);
 
-    await use("Desk Mat");
+    await use(deskMat.name);
   },
 });
 
