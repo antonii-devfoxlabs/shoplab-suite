@@ -1,5 +1,6 @@
 import { test, expect, type APIRequestContext } from "@playwright/test";
 import { OrdersApi, readOrders } from "../api/orders-api.ts";
+import { runsOnCi, settings } from "../config/settings.ts";
 
 // The password of every customer the suite signs up. A test that signs
 // in again reads it from here, so the copies always stay the same.
@@ -10,7 +11,7 @@ export const customerPassword = "practice-only";
 // other learners share (lesson 10.2).
 export function skipSignUpOnCiUnlessAllowed() {
   test.skip(
-    Boolean(process.env.CI) && process.env.SHOPLAB_ALLOW_SIGN_UP !== "yes",
+    runsOnCi && settings.SHOPLAB_ALLOW_SIGN_UP !== "yes",
     "signs up a customer; on CI only when SHOPLAB_ALLOW_SIGN_UP is yes",
   );
 }

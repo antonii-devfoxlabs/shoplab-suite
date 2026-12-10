@@ -1,0 +1,63 @@
+import { existsSync, readFileSync } from "node:fs";
+import { parseEnv } from "node:util";
+import { z } from "zod";
+
+// Every setting the suite reads, and what each one may hold. A name
+// that is not on this list, or a value that does not fit, stops the run
+// before any test starts (lesson 2.3.7).
+const settingsSchema = z.strictObject({
+  SHOPLAB_ENV: z.enum(["web", "services"]),
+  SHOPLAB_URL: z.url({
+    protocol: /^https?$/,
+    error: "Give the shop's whole address, with http:// or https://",
+  }),
+  SHOPLAB_ACCOUNTS: z.enum(["yes", "none"]),
+  SHOPLAB_CUSTOMER_EMAIL: z.email().optional(),
+  SHOPLAB_CUSTOMER_PASSWORD: z.string().optional(),
+  SHOPLAB_ALLOW_SIGN_UP: z.enum(["yes", "no"]).optional(),
+});
+
+export type Settings = z.infer<typeof settingsSchema>;
+
+// The settings in one layer: only the names that start with SHOPLAB_.
+// An empty value counts as not set, as in .env.example.
+function shoplabSettings(values: Record<string, string | undefined>) {
+  return Object.fromEntries(
+    Object.entries(values).filter(
+      ([name, value]) => name.startsWith("SHOPLAB_") && value,
+    ),
+  );
+}
+
+function readLayer(file: string) {
+  if (!existsSync(file)) {
+    return {};
+  }
+  return shoplabSettings(parseEnv(readFileSync(file, "utf8")));
+}
+
+// The layers, from the bottom up. A later layer wins: the terminal over
+// your .env, and your .env over the environment's file.
+const inTheTerminal = shoplabSettings(process.env);
+const inYourFile = readLayer(".env");
+const environment =
+  inTheTerminal.SHOPLAB_ENV ?? inYourFile.SHOPLAB_ENV ?? "web";
+const inTheEnvironment = readLayer(`config/${environment}.env`);
+
+const result = settingsSchema.safeParse({
+  SHOPLAB_ENV: environment,
+  ...inTheEnvironment,
+  ...inYourFile,
+  ...inTheTerminal,
+});
+if (!result.success) {
+  throw new Error(
+    `The settings are wrong:\n${z.prettifyError(result.error)}`,
+  );
+}
+
+// The only settings the suite uses, read and checked once
+export const settings: Settings = result.data;
+
+// GitHub sets CI on its own runners. It is not a ShopLab setting.
+export const runsOnCi = Boolean(process.env.CI);

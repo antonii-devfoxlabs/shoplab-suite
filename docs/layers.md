@@ -13,7 +13,7 @@ Why the suite is built this way, and the architectures it rejected:
 | Domain              | The shop's words: customers, addresses, orders, products, journeys | `domain/`                               |
 | Page and API client | How to reach the shop: its pages, its API                          | `pages/`, `components/`, `api/`         |
 | Core                | What every test runs on: runner, browser, requests                 | `@playwright/test`                      |
-| Configuration       | Where and how: the shop's address, time limits                     | `playwright.config.ts`, `.env`          |
+| Configuration       | Where and how: the shop's address, time limits                     | `config/`, `playwright.config.ts`       |
 | Reporting           | What a run tells people: reports, traces                           | `reporter` in `playwright.config.ts`    |
 
 The fixtures belong to the tests: they hand each test the clients and
@@ -232,10 +232,31 @@ test, even when ten tests repeat them.
   code.** That second edit is the test agreeing to the new rule, and
   the review sees it.
 
+## The settings
+
+Every setting the suite reads is read once, checked, and handed to the
+rest of the code as one typed object, `settings` from
+`config/settings.ts` (lesson 2.3.7).
+
+- **One list.** The schema in `config/settings.ts` names every
+  setting and what it may hold. A name it does not know, such as a
+  typo, or a value that does not fit stops the run before any test
+  starts, with the setting's name in the message.
+- **Layers, and the later one wins.** The environment's file,
+  `config/web.env` or `config/services.env` (in Git, no secrets), then
+  your `.env` (not in Git), then the terminal, for one run.
+  `SHOPLAB_ENV` picks the environment: `web` unless you say otherwise.
+- **A shop's settings live in its environment's file.** `.env` holds
+  what is yours: which environment you work on, and your account. A
+  shop's address left in `.env` wins over every environment you pick.
+- **Nothing else reads `process.env`.** `npm run lint` refuses it
+  anywhere but `config/settings.ts`. Code that needs a setting
+  imports `settings`.
+- **`npm run settings` prints what a run would use**, after every
+  layer, with the password hidden.
+
 ## Where the suite does not follow it yet
 
-- `helpers/sign-in.ts` and `helpers/customers.ts` read settings from
-  the environment themselves (lesson 2.3.7).
 - The sign-up, sign-in and product search requests are still sent by
   the tests and helpers themselves: `tests/api/orders.spec.ts`,
   `tests/api/catalogue.spec.ts`, `helpers/sign-in.ts` and

@@ -1,10 +1,12 @@
 {
+  "plugins": ["typescript", "unicorn", "oxc", "node"],
   "options": { "typeAware": true },
   "rules": {
     "typescript/no-floating-promises": "error",
     "typescript/no-misused-promises": "error",
     "typescript/no-unsafe-return": "error",
     "typescript/no-explicit-any": "error",
+    "node/no-process-env": "error",
     "typescript/ban-ts-comment": [
       "error",
       { "ts-ignore": true, "ts-expect-error": true }
@@ -70,6 +72,10 @@
           }
         ]
       }
+    },
+    {
+      "files": ["config/settings.ts"],
+      "rules": { "node/no-process-env": "off" }
     }
   ]
 }

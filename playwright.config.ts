@@ -1,11 +1,5 @@
-import { existsSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
-
-// Read the settings in .env, if there is one. A setting typed in the
-// terminal wins over the same one in the file.
-if (existsSync(".env")) {
-  process.loadEnvFile(".env");
-}
+import { settings } from "./config/settings.ts";
 
 export default defineConfig({
   testDir: "./tests",
@@ -21,8 +15,9 @@ export default defineConfig({
   // HTML report in playwright-report/ to open after it (lesson 10.4)
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
-    // The shop to test: SHOPLAB_URL if it is set, build 1.0 if not
-    baseURL: process.env.SHOPLAB_URL || "https://shoplab-beige.vercel.app",
+    // The shop to test, from the settings: build 1.0 unless you say
+    // otherwise (config/settings.ts)
+    baseURL: settings.SHOPLAB_URL,
     locale: "en-US",
     actionTimeout: 10_000,
     navigationTimeout: 15_000,

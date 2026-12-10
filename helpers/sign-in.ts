@@ -1,4 +1,5 @@
 import { expect, type APIRequestContext } from "@playwright/test";
+import { settings } from "../config/settings.ts";
 import { signUpCustomer } from "./customers.ts";
 
 // The ways to get the shared customer, who is signed in at the start
@@ -54,12 +55,12 @@ export const aNewCustomer: SignInWay = {
 
 // The one place that picks the way, from the settings
 export function chooseSignInWay(): SignInWay {
-  if (process.env.SHOPLAB_ACCOUNTS === "none") {
+  if (settings.SHOPLAB_ACCOUNTS === "none") {
     return asAGuest;
   }
-  const email = process.env.SHOPLAB_CUSTOMER_EMAIL;
+  const email = settings.SHOPLAB_CUSTOMER_EMAIL;
   if (email) {
-    return anAccount(email, process.env.SHOPLAB_CUSTOMER_PASSWORD);
+    return anAccount(email, settings.SHOPLAB_CUSTOMER_PASSWORD);
   }
   return aNewCustomer;
 }

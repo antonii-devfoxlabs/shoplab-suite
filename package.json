@@ -5,6 +5,7 @@
   "scripts": {
     "test": "playwright test",
     "smoke": "playwright test --grep @smoke",
+    "settings": "node config/show-settings.ts",
     "lint": "oxlint",
     "format": "prettier --write .",
     "check:code": "tsc --noEmit && oxlint && prettier --check .",
