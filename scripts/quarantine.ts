@@ -72,6 +72,13 @@ function daysUntil(date: string): number {
   return (Date.parse(date) - Date.parse(today)) / 86_400_000;
 }
 
+// "14 days left", "1 day left", "2 days past"
+function daysWord(days: number): string {
+  const count = Math.abs(days);
+  const unit = count === 1 ? "day" : "days";
+  return days < 0 ? `${count} ${unit} past` : `${count} ${unit} left`;
+}
+
 const problems: string[] = [];
 const tests = quarantinedTests();
 
@@ -113,7 +120,7 @@ for (const test of tests) {
   console.log(`${test.location} › ${test.title}`);
   console.log(
     `  owner ${test.notes.get("owner") ?? "none"}, until ${until || "none"}` +
-      (Number.isNaN(left) ? "" : ` (${left} days left)`) +
+      (Number.isNaN(left) ? "" : ` (${daysWord(left)})`) +
       `, issue ${test.notes.get("issue") ?? "none"}`,
   );
 }
