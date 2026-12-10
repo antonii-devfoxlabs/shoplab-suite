@@ -66,3 +66,27 @@ work is done.
 | A background job: the quote email | The email has gone             | The job's status, at the address in `location`              | `finishedQuoteEmail`: asks the job until it is not pending, for SV-10's 10 seconds                        |
 | Eventual consistency: the inbox   | The inbox shows the email      | None                                                        | `expect.poll` on the inbox until the email is there                                                       |
 | Eventual consistency: a cache     | The cached copy has the change | None                                                        | The tests read the API, where no cache sits in between ("Shared things")                                  |
+
+## Randomness
+
+Some inputs change on every run because they are random: a value a
+test makes up, or the order of a list that nobody promised (lesson
+2.5.4). A random value finds cases nobody chose. But a red it caused
+can be made again only if the run kept the seed: the number the random
+numbers came from.
+
+Every random value that can change a verdict comes from the `random`
+fixture (`fixtures/random.ts`). It attaches its seed to the test, so a
+red run prints it, and `SHOPLAB_SEED=<seed>` makes the same numbers
+again. The lint refuses `Math.random()`. A random value that only makes
+a name unique, such as `crypto.randomUUID()` in an email, may stay: no
+check reads it.
+
+An order is part of a result only where the shop promises it. Where it
+does not, the test sorts the list by a key of its own before comparing.
+
+| Random input                           | What changes between runs                           | Turn the dial                                           | How this suite locks it                                                                 |
+| -------------------------------------- | --------------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| A value a test makes up: the line      | The value, on every run                             | `--repeat-each=30`                                      | The `random` fixture: one seed per test, printed on a red, `SHOPLAB_SEED` to make again |
+| The order of a list: a shopping list's | The order the shop returns, where it promises none  | Return the list in another order (a database, a change) | Sort by a key of the test's own (`productId`), then compare                             |
+| The order of a list: search results    | Nothing: `/docs/api` promises `name-asc` by default | -                                                       | Checked as it comes: the order is part of the result                                    |

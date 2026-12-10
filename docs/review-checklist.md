@@ -44,6 +44,9 @@ no you find, so the author can fix them all at once.
       status, or the change where the reader sees it, for as long as the
       shop promises. Never a fixed time (`docs/determinism.md`,
       "Readiness signals").
+- [ ] Every random value it uses comes from the `random` fixture, and it
+      checks a list's order only where the shop promises one
+      (`docs/determinism.md`, "Randomness").
 
 ## 5. Does it fit the suite?
 

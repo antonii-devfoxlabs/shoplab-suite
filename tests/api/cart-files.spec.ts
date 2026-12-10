@@ -55,9 +55,14 @@ test.describe("files: a shopping list and a quote", () => {
 
       await expect(response).toHaveStatus(201);
       const cart = await readCart(response);
-      expect(cart.lines).toMatchObject([
-        { productName: "Desk Mat", quantity: 3 },
+      // SV-7 promises no order of the lines, so sort them by a key of the
+      // test's own choice before comparing (lesson 2.5.4)
+      const lines = cart.lines.toSorted(
+        (first, second) => first.productId - second.productId,
+      );
+      expect(lines).toMatchObject([
         { productName: "Cable Organizer", quantity: 4 },
+        { productName: "Desk Mat", quantity: 3 },
       ]);
     },
   );
