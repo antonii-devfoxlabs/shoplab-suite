@@ -1,7 +1,8 @@
-// The products the tests put in a cart, each named once. A test writes
-// the name, deskMat, and never the shop's number for it, 11: the number
-// lives here, so a reader sees which product a test uses, and a new
-// number is one edit.
+// The products the tests put in a cart, each named once. A test that
+// uses a product writes the name, deskMat, and never the shop's number
+// for it, 11: the number lives here, so a reader sees which product a
+// test uses, and a new number is one edit. A check is different: it
+// writes the values it expects, 11 too (docs/layers.md).
 
 // A product of build 1.0's catalogue: its number, and its name as the
 // pages and the API show it. Every test of a worker shares these
