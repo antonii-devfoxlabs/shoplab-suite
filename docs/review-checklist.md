@@ -55,6 +55,9 @@ no you find, so the author can fix them all at once.
       a helper that names its locale, what the page shows rather than
       where, and no time limit of its own (`docs/determinism.md`,
       "Drift").
+- [ ] It reaches each state it checks through the shop or a way in the
+      developers built for tests. A state it cannot reach gets a request
+      in `docs/testability.md`, not a detour (lesson 2.5.8).
 - [ ] It checks one behaviour, and makes what it needs before that
       through the API: it walks through no page it does not check. A
       journey checks only what one page hands on to the next

@@ -38,4 +38,11 @@ export class ProductsApi {
       params: { search: words },
     });
   }
+
+  // The same search, in one category only
+  async searchIn(category: string, words: string) {
+    return this.request.get("/api/v1/products", {
+      params: { search: words, category },
+    });
+  }
 }

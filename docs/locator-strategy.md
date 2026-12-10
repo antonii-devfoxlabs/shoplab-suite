@@ -99,3 +99,5 @@ What the suite expects of every `data-testid` in ShopLab:
 The contract asks for a test id only where the third rung needs one,
 not on every element. When the suite needs one that does not exist,
 it asks the developers instead of writing a CSS selector around it.
+The test-id contract is one part of a wider one: `docs/testability.md`
+lists every way in the suite asks the developers for.
