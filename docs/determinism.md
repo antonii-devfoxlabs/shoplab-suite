@@ -124,3 +124,25 @@ the next. The suite keeps one.
 | ------------ | ----------------------------------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------- |
 | A short test | One behaviour; everything before it is made through the API | Which behaviour broke; every other test still gives its verdict               | Every other test file                                |
 | A journey    | What one page hands on to the next                          | The step where the pages stopped joining up; the steps after it are unchecked | `tests/ui/journey.spec.ts`, its steps in `test.step` |
+
+## Brittle checks
+
+A brittle test is red after a change that breaks no promise of the
+shop, and it is red on every run after it (lesson 2.5.7). It is not
+flaky: a flaky test changes its verdict with nothing changed. A rerun
+or a retry gives a brittle test the same red, and no lock fixes it.
+What it checks does.
+
+A check is over-specified when it asks for more than the shop
+promises, in its requirements or its API documentation. The extra is
+incidental detail: a value that is true today, which nobody promised
+and the test did not choose. For each check, ask which promise it
+reads. Then ask two questions: does a harmless change leave it green,
+and does a broken promise turn it red?
+
+| The check pins                        | A harmless change that breaks it | Check instead                                                 | Where in this suite                                         |
+| ------------------------------------- | -------------------------------- | ------------------------------------------------------------- | ----------------------------------------------------------- |
+| How many products the catalogue holds | A new product                    | One product that must be there, and one that must not         | `tests/api/catalogue.spec.ts`, `tests/ui/catalogue.spec.ts` |
+| Which product comes first             | A new product that sorts first   | The promised order, whatever the names: `toSorted`            | `tests/api/catalogue.spec.ts`                               |
+| Every field of an answer              | A new field                      | Only the fields the test reads: a schema that passes the rest | `api/*-api.ts`                                              |
+| An order nobody promised              | The same lines in another order  | Sort by a key of the test's own (lesson 2.5.4)                | `tests/api/cart-files.spec.ts`                              |
