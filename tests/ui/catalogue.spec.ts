@@ -106,10 +106,12 @@ test.describe("the search", { tag: "@SL-3" }, () => {
     // Act
     await catalogue.search("Desk");
 
-    // Assert: a Desk product is there, and Baker's Twine, first in the
-    // whole catalogue, is gone. Not how many (lesson 2.5.7).
-    await expect(catalogue.product("Desk Mat")).toBeVisible();
+    // Assert: Baker's Twine, first in the whole catalogue, is gone, and a
+    // Desk product is there. Not how many (lesson 2.5.7). Desk Mat is on
+    // the first page before any search, so check it only once the list
+    // has changed: then it is the search's result.
     await expect(catalogue.product("Baker's Twine")).toHaveCount(0);
+    await expect(catalogue.product("Desk Mat")).toBeVisible();
   });
 
   test("searching for Teapot shows no products", async ({
@@ -149,7 +151,9 @@ test.describe("the search", { tag: "@SL-3" }, () => {
     // Act
     await catalogue.search("Notebook");
 
-    // Assert
+    // Assert: the list has changed, then the product is in it. Dotted
+    // Notebook is on the first page before any search too.
+    await expect(catalogue.product("Baker's Twine")).toHaveCount(0);
     await expect(catalogue.product("Dotted Notebook")).toBeVisible();
   });
 });
