@@ -40,6 +40,10 @@ no you find, so the author can fix them all at once.
       own cart (`docs/determinism.md`, "Shared things").
 - [ ] Any date or time it checks is one it chose, in a stubbed answer or
       on a clock it set; it never works out "today" from its own clock.
+- [ ] It waits for a sign that the work it needs is done: the work's own
+      status, or the change where the reader sees it, for as long as the
+      shop promises. Never a fixed time (`docs/determinism.md`,
+      "Readiness signals").
 
 ## 5. Does it fit the suite?
 

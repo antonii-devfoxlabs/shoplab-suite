@@ -1,4 +1,8 @@
-import { test, type APIRequestContext } from "@playwright/test";
+import {
+  test,
+  type APIRequestContext,
+  type APIResponse,
+} from "@playwright/test";
 import { z } from "zod";
 import { settings } from "../config/settings.ts";
 import { expect } from "./expect.ts";
@@ -6,8 +10,19 @@ import { expect } from "./expect.ts";
 // One email in Mailpit's list: the fields the suite reads. The snippet
 // is the start of the email's text.
 const inboxSchema = z.object({
-  messages: z.array(z.object({ Subject: z.string(), Snippet: z.string() })),
+  messages: z.array(
+    z.object({
+      Subject: z.string(),
+      Snippet: z.string(),
+      Attachments: z.number(),
+    }),
+  ),
 });
+
+// Reads the list of emails out of an answer of Mailpit's search
+export async function readInbox(response: APIResponse) {
+  return inboxSchema.parse(await response.json());
+}
 
 // The inbox of the mail server for tests: Mailpit, in the services. Its
 // address comes from the settings, and only a test environment has one.
@@ -38,7 +53,7 @@ export async function codeSentTo(
     await expect
       .poll(async () => {
         const answer = await mailbox.emailsTo(address);
-        const inbox = inboxSchema.parse(await answer.json());
+        const inbox = await readInbox(answer);
         text = inbox.messages[0]?.Snippet ?? "";
         return text;
       })
