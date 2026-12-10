@@ -13,59 +13,62 @@ Every test here passes on ShopLab build 1.0.
 
 These files are in the repository, so every copy has them:
 
-| Path                                       | What                                                                                        |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| `tests/auth.setup.ts`                      | One shared customer, got in the chosen way, and saved (Module 7, 2.3.4)                     |
-| `tests/api/catalogue.spec.ts`              | The products API: search, with no browser (Modules 6, 8)                                    |
-| `tests/api/cart.spec.ts`                   | The cart API: add, change, remove; out of stock (Modules 6, 8)                              |
-| `tests/api/orders.spec.ts`                 | Orders API: place, read, cancel; the phone rule (Modules 6 to 8)                            |
-| `tests/ui/catalogue.spec.ts`               | The catalogue; a shop that fails (Modules 2, 4, 5, 6, 8)                                    |
-| `tests/ui/product-page.spec.ts`            | The product page: badge, cart, new tab (Modules 5, 8)                                       |
-| `tests/ui/cart.spec.ts`                    | The cart: badge, lines, a failed load (Modules 1, 4, 6, 8)                                  |
-| `tests/ui/cart-quantity.spec.ts`           | Changing a cart line's quantity (Modules 4, 5, 8)                                           |
-| `tests/ui/header.spec.ts`                  | The header on the empty cart page (Module 8)                                                |
-| `tests/ui/sign-up.spec.ts`                 | Signing up a new customer with unique data (Modules 7, 8, 2.2.3)                            |
-| `tests/ui/account.spec.ts`                 | Pages of the shared customer, who only reads (Modules 7, 8, 2.3.5)                          |
-| `tests/ui/checkout.spec.ts`                | The checkout form, every required field; an order: cancel it, list it (7, 8, 2.2.3, 2.3.5)  |
-| `pages/catalogue-page.ts`                  | The catalogue page object: its parts and actions (Module 8)                                 |
-| `pages/product-page.ts`                    | The product page object: its parts and actions (Module 8)                                   |
-| `pages/checkout-page.ts`                   | The checkout page: its form and Place Order (lesson 2.2.1)                                  |
-| `pages/order-page.ts`                      | The page of an order: open it, its lines, status, Cancel Order (2.2.1, 2.3.3)               |
-| `pages/sign-up-page.ts`                    | The sign-up page: its form and Create Account (lesson 2.2.3)                                |
-| `components/site-header.ts`                | The header: its links and the cart badge (Module 8)                                         |
-| `components/cart-table.ts`                 | The cart table: each product's row and its actions (Module 8)                               |
-| `api/cart-api.ts`                          | The cart API: its paths, a schema of the cart (lesson 2.2.9)                                |
-| `api/orders-api.ts`                        | The orders API: its paths, a schema of an order (lesson 2.2.10)                             |
-| `api/api-error.ts`                         | The error every API answer may hold, read by a schema (2.2.9)                               |
-| `helpers/customers.ts`                     | Shared steps: sign up a customer, cancel their orders (Module 8)                            |
-| `helpers/cart.ts`                          | Shared steps: put a product in the cart (Module 8)                                          |
-| `helpers/sign-in.ts`                       | The ways to get the shared customer, and the one place that picks one (2.3.4)               |
-| `helpers/shared-customer.ts`               | The one door to the shared customer; it checks each test left it as found (2.3.5)           |
-| `fixtures/shop.ts`                         | Fixtures of the UI tests: the pages and customers files, merged (2.2.6)                     |
-| `fixtures/pages.ts`                        | Fixtures: the open catalogue, the pages, the header (Module 8, 2.2.1)                       |
-| `fixtures/customers.ts`                    | Fixtures: a new customer, signed in, on any request (lesson 2.2.6)                          |
-| `domain/checkout.ts`                       | The shop's words for a checkout: an address, an order builder (2.2.1, 2.3.2)                |
-| `domain/products.ts`                       | The products the tests use, each by name (lesson 2.3.2)                                     |
-| `domain/orders.ts`                         | Domain actions: placing an order in one call (lesson 2.3.3)                                 |
-| `docs/checkout-map.md`                     | The checkout flow, its controls' locators (Modules 3, 4)                                    |
-| `docs/locator-strategy.md`                 | Finding elements and acting on them (Module 4)                                              |
-| `docs/review-checklist.md`                 | What to check before a change goes in (Module 8)                                            |
-| `docs/layers.md`                           | Layers, kinds, clients, fixtures, test data, domain actions, what tests share (2.2.1–2.3.5) |
-| `docs/decisions/0001-test-architecture.md` | Why this architecture, and the ones it rejected (lesson 2.2.11)                             |
-| `docs/patterns.md`                         | Problems in the test code, and the pattern for each (lesson 2.3.1)                          |
-| `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                                     |
-| `docs/level-1-checklist.md`                | The whole suite against Level 1's promise (Module 10)                                       |
-| `pull_request_template.md`                 | What every pull request says before its review (Module 10)                                  |
-| `.github/workflows/tests.yml`              | Runs the suite on GitHub on every push, and every night (Module 10)                         |
-| `playwright.config.ts`                     | Shop address, deadlines, no retries, evidence, report (Modules 9, 10)                       |
-| `.env.example`                             | The names of the settings, with no values (Module 7)                                        |
-| `package.json`                             | The packages the suite needs, at fixed versions                                             |
-| `package-lock.json`                        | The exact version of every package, theirs included                                         |
-| `tsconfig.json`                            | How TypeScript checks the tests and the code they share                                     |
-| `.oxlintrc.json`                           | Lint rules: awaited steps; no sleep, `any` or pause; layers (5, 8, 9, 2.2.1, 2.2.9)         |
-| `.prettierrc.json`                         | How Prettier lays every file out: lines of 78 or less (Module 8)                            |
-| `.nvmrc`                                   | The Node.js version the suite is written for: 24                                            |
-| `.gitignore`                               | What Git leaves out: what the commands below make                                           |
+| Path                                       | What                                                                                         |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| `tests/auth.setup.ts`                      | One shared customer, got in the chosen way, and saved (Module 7, 2.3.4)                      |
+| `tests/api/catalogue.spec.ts`              | The products API: search, with no browser (Modules 6, 8)                                     |
+| `tests/api/cart.spec.ts`                   | The cart API: add, change, remove; out of stock (Modules 6, 8)                               |
+| `tests/api/orders.spec.ts`                 | Orders API: place, read, cancel; the phone rule (Modules 6 to 8)                             |
+| `tests/ui/catalogue.spec.ts`               | The catalogue; a shop that fails (Modules 2, 4, 5, 6, 8)                                     |
+| `tests/ui/product-page.spec.ts`            | The product page: badge, cart, new tab (Modules 5, 8)                                        |
+| `tests/ui/cart.spec.ts`                    | The cart: badge, lines, a failed load (Modules 1, 4, 6, 8)                                   |
+| `tests/ui/cart-quantity.spec.ts`           | Changing a cart line's quantity (Modules 4, 5, 8)                                            |
+| `tests/ui/header.spec.ts`                  | The header on the empty cart page (Module 8)                                                 |
+| `tests/ui/sign-up.spec.ts`                 | Signing up a new customer with unique data (Modules 7, 8, 2.2.3)                             |
+| `tests/ui/account.spec.ts`                 | Pages of the shared customer, who only reads (Modules 7, 8, 2.3.5)                           |
+| `tests/ui/checkout.spec.ts`                | The checkout form, every required field; an order: cancel it, list it (7, 8, 2.2.3, 2.3.5)   |
+| `pages/catalogue-page.ts`                  | The catalogue page object: its parts and actions (Module 8)                                  |
+| `pages/product-page.ts`                    | The product page object: its parts and actions (Module 8)                                    |
+| `pages/checkout-page.ts`                   | The checkout page: its form and Place Order (lesson 2.2.1)                                   |
+| `pages/order-page.ts`                      | The page of an order: open it, its lines, status, Cancel Order (2.2.1, 2.3.3)                |
+| `pages/sign-up-page.ts`                    | The sign-up page: its form and Create Account (lesson 2.2.3)                                 |
+| `components/site-header.ts`                | The header: its links and the cart badge (Module 8)                                          |
+| `components/cart-table.ts`                 | The cart table: each product's row and its actions (Module 8)                                |
+| `api/cart-api.ts`                          | The cart API: its paths, a schema of the cart (lesson 2.2.9)                                 |
+| `api/orders-api.ts`                        | The orders API: its paths, a schema of an order (lesson 2.2.10)                              |
+| `api/api-error.ts`                         | The error every API answer may hold, read by a schema (2.2.9)                                |
+| `config/settings.ts`                       | Every setting, read in layers and checked once; the rest import it (2.3.7)                   |
+| `config/web.env`, `config/services.env`    | The settings of each shop the suite tests: build 1.0, the services (2.3.7)                   |
+| `config/show-settings.ts`                  | `npm run settings`: prints what a run would use (2.3.7)                                      |
+| `helpers/customers.ts`                     | Shared steps: sign up a customer, cancel their orders (Module 8)                             |
+| `helpers/cart.ts`                          | Shared steps: put a product in the cart (Module 8)                                           |
+| `helpers/sign-in.ts`                       | The ways to get the shared customer, and the one place that picks one (2.3.4)                |
+| `helpers/shared-customer.ts`               | The one door to the shared customer; it checks each test left it as found (2.3.5)            |
+| `fixtures/shop.ts`                         | Fixtures of the UI tests: the pages and customers files, merged (2.2.6)                      |
+| `fixtures/pages.ts`                        | Fixtures: the open catalogue, the pages, the header (Module 8, 2.2.1)                        |
+| `fixtures/customers.ts`                    | Fixtures: a new customer, signed in, on any request (lesson 2.2.6)                           |
+| `domain/checkout.ts`                       | The shop's words for a checkout: an address, an order builder (2.2.1, 2.3.2)                 |
+| `domain/products.ts`                       | The products the tests use, each by name (lesson 2.3.2)                                      |
+| `domain/orders.ts`                         | Domain actions: placing an order in one call (lesson 2.3.3)                                  |
+| `docs/checkout-map.md`                     | The checkout flow, its controls' locators (Modules 3, 4)                                     |
+| `docs/locator-strategy.md`                 | Finding elements and acting on them (Module 4)                                               |
+| `docs/review-checklist.md`                 | What to check before a change goes in (Module 8)                                             |
+| `docs/layers.md`                           | Layers, kinds, clients, fixtures, test data, domain actions, sharing, settings (2.2.1–2.3.7) |
+| `docs/decisions/0001-test-architecture.md` | Why this architecture, and the ones it rejected (lesson 2.2.11)                              |
+| `docs/patterns.md`                         | Problems in the test code, and the pattern for each (lesson 2.3.1)                           |
+| `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                                      |
+| `docs/level-1-checklist.md`                | The whole suite against Level 1's promise (Module 10)                                        |
+| `pull_request_template.md`                 | What every pull request says before its review (Module 10)                                   |
+| `.github/workflows/tests.yml`              | Runs the suite on GitHub on every push, and every night (Module 10)                          |
+| `playwright.config.ts`                     | Shop address, deadlines, no retries, evidence, report (Modules 9, 10)                        |
+| `.env.example`                             | The names of the settings, with no values (Module 7)                                         |
+| `package.json`                             | The packages the suite needs, at fixed versions                                              |
+| `package-lock.json`                        | The exact version of every package, theirs included                                          |
+| `tsconfig.json`                            | How TypeScript checks the tests and the code they share                                      |
+| `.oxlintrc.json`                           | Lint rules: awaited steps; no sleep, `any`, pause, `process.env`; layers (5–9, 2.2, 2.3.7)   |
+| `.prettierrc.json`                         | How Prettier lays every file out: lines of 78 or less (Module 8)                             |
+| `.nvmrc`                                   | The Node.js version the suite is written for: 24                                             |
+| `.gitignore`                               | What Git leaves out: what the commands below make                                            |
 
 The commands below make the rest on your computer, and Git leaves
 it out:
@@ -118,25 +121,27 @@ asks for your password to do it.
 npx playwright test
 ```
 
-The suite tests build 1.0 unless you say otherwise. To test
-another copy of the shop, or to sign in to an account that exists,
-copy `.env.example` to `.env` and fill it in. Lesson 7.7 explains
-both; never commit `.env`.
+The suite tests build 1.0 unless you say otherwise. To sign in to an
+account that exists, copy `.env.example` to `.env` and fill it in.
+Lesson 7.7 explains it; never commit `.env`. Every setting is read
+and checked in `config/settings.ts`, and `npm run settings` prints
+what a run would use (lesson 2.3.7).
 
 The API tests of the cart also run against ShopLab's services
-(`shoplab-services`), which have no accounts yet. Set
-`SHOPLAB_ACCOUNTS` to `none` there, and the setup signs nobody in
-(lesson 2.3.4):
+(`shoplab-services`), which have no accounts yet. Their settings are
+in `config/services.env`; pick them with `SHOPLAB_ENV`, and the setup
+signs nobody in (lessons 2.3.4, 2.3.7):
 
 ```bash
-SHOPLAB_URL=http://localhost:3570 SHOPLAB_ACCOUNTS=none npx playwright test tests/api/cart.spec.ts
+SHOPLAB_ENV=services npx playwright test tests/api/cart.spec.ts
 ```
 
 `npx tsc --noEmit` checks the test code without running it.
 `npm run lint` reads it for a step nobody awaits (lesson 5.1
 explains why), for a fixed sleep (lesson 5.4), for a function
-that hands back a value of type `any` (lesson 8.6) and for a
-`page.pause()` left in a test (lesson 9.4).
+that hands back a value of type `any` (lesson 8.6), for a
+`page.pause()` left in a test (lesson 9.4), and for `process.env`
+read outside `config/settings.ts` (lesson 2.3.7).
 `npm run format` lays every file out the one way `.prettierrc.json`
 sets (lesson 8.6). `npm run check:code` runs the three checks that
 read the code: `tsc`, the linter, and Prettier's check of the layout.

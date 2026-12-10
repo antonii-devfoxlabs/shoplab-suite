@@ -9,6 +9,7 @@
   },
   "include": [
     "playwright.config.ts",
+    "config",
     "tests",
     "api",
     "pages",
