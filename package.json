@@ -6,6 +6,7 @@
     "test": "playwright test",
     "smoke": "playwright test --grep @smoke",
     "settings": "node config/show-settings.ts",
+    "seed-accounts": "node scripts/seed-accounts.ts",
     "lint": "oxlint",
     "format": "prettier --write .",
     "check:code": "tsc --noEmit && oxlint && prettier --check .",

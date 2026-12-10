@@ -12,8 +12,10 @@
   other learners have accounts too. Every customer the suite signs up
   stays there.
 - **CI.** On every push, CI runs the suite against that shop. It signs
-  nobody up unless the repository allows it, so 27 of the 52 tests are
-  skipped there: the setup, and every test that makes a customer.
+  nobody up unless the repository allows it. Without an account pool,
+  27 of the 52 tests are skipped there: the setup, every test that
+  makes a customer, and the 2 account tests that need the setup's
+  customer.
 - **The services.** `shoplab-services` runs on your computer, and the
   cart keeps its carts in a Postgres database in a container. A run can
   own that store.
@@ -23,13 +25,14 @@
 Each kind of data comes from one place. Two questions choose it: does
 a test change it, and what does it cost to make?
 
-| Data                      | Where it comes from                                         | Why                                             |
-| ------------------------- | ----------------------------------------------------------- | ----------------------------------------------- |
-| Products and categories   | Seeded: the shop's own catalogue                            | No test changes them, and no request makes one  |
-| The shared customer       | Seeded: by the setup, once per run, or an account in `.env` | Its tests only read (lesson 2.3.5)              |
-| A customer a test changes | Created on the fly: the `customer` fixture                  | Each test needs its own, and a sign-up is quick |
-| Carts and orders          | Created on the fly, by the test                             | The test changes them                           |
-| The signed-in browser     | A snapshot: the setup's `storageState` file                 | One sign-in for the run, not one per test       |
+| Data                      | Where it comes from                                           | Why                                             |
+| ------------------------- | ------------------------------------------------------------- | ----------------------------------------------- |
+| Products and categories   | Seeded: the shop's own catalogue                              | No test changes them, and no request makes one  |
+| The shared customer       | Seeded: by the setup, once per run, or an account in `.env`   | Its tests only read (lesson 2.3.5)              |
+| A customer a test changes | Created on the fly: the `customer` fixture                    | Each test needs its own, and a sign-up is quick |
+| The same, with a pool     | Seeded once: the worker's account, by `npm run seed-accounts` | No other test uses it at the same time (2.4.3)  |
+| Carts and orders          | Created on the fly, by the test                               | The test changes them                           |
+| The signed-in browser     | A snapshot: the setup's `storageState` file                   | One sign-in for the run, not one per test       |
 
 No test data is written straight into a store's tables. When the suite
 seeds data or takes a snapshot, it makes the data through the
@@ -51,8 +54,10 @@ allow.
 - A test that reads seeded data depends on the seed: a new desk
   product changes the count of the search for Desk. A change to the
   seed runs the tests that read it.
-- On CI, the tests that make a customer stay skipped until each worker
-  has accounts of its own (lesson 2.4.2).
+- On CI, the tests that make a customer stay skipped until the
+  repository names an account pool. With a pool, each worker signs in
+  to accounts of its own, and only the 2 tests that need a new account
+  stay skipped (lesson 2.4.3).
 
 ## Look again when
 

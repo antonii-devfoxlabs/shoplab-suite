@@ -159,7 +159,11 @@ which `pull_request_template.md` fills in (lesson 10.1).
 GitHub runs `npm run check` on every push to the main branch and to
 every pull request, as `.github/workflows/tests.yml` says (lesson
 10.2). There it skips the tests that sign up a customer, unless the
-repository's variable `SHOPLAB_ALLOW_SIGN_UP` is `yes`.
+repository's variable `SHOPLAB_ALLOW_SIGN_UP` is `yes`. With an
+account pool (the variable `SHOPLAB_ACCOUNT_POOL` and the secret
+`SHOPLAB_ACCOUNT_POOL_PASSWORD`), those tests sign in to accounts made
+once with `npm run seed-accounts -- 2` and run there too
+(lesson 2.4.3, `docs/layers.md`, "One account per worker").
 Every run writes an HTML report to `playwright-report/`, and
 `npx playwright show-report` opens it. On GitHub the run keeps that
 report as an artifact called `playwright-report`, which you download
@@ -184,6 +188,8 @@ like it.
 - `tests/api/`: tests that only send requests; no browser opens.
 - `tests/ui/`: tests that use the shop's pages in a browser.
 - `tests/auth.setup.ts`: the setup the other tests wait for.
+- `scripts/`: commands you run by hand, never in a run:
+  `npm run seed-accounts` (lesson 2.4.3).
 - `pages/`, `components/`, `api/`, `helpers/`, `fixtures/`: the code
   the tests share. No test file goes there, and their code never
   imports a test.

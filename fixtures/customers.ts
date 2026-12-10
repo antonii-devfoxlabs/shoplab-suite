@@ -1,11 +1,19 @@
 import { test as base, type APIRequestContext } from "@playwright/test";
-import { cancelOpenOrders, signUpCustomer } from "../helpers/customers.ts";
+import {
+  cancelOpenOrders,
+  placeWhatIsLeftInTheCart,
+  signInOwnCustomer,
+} from "../helpers/customers.ts";
 
-// A new customer, signed in: their email, and the request that is
-// signed in as them
-export type Customer = { email: string; request: APIRequestContext };
+// The test's own customer, signed in: their email and password, and
+// the request that is signed in as them
+export type Customer = {
+  email: string;
+  password: string;
+  request: APIRequestContext;
+};
 
-// One file of the shop's fixtures: a new customer for each test
+// One file of the shop's fixtures: a customer of each test's own
 type CustomerFixtures = {
   customerRequest: APIRequestContext;
   customer: Customer;
@@ -19,12 +27,15 @@ export const test = base.extend<CustomerFixtures>({
   },
 
   customer: async ({ customerRequest }, use) => {
-    // Setup: a new invented customer, with no orders
-    const email = await signUpCustomer(customerRequest);
+    // Setup: this worker's customer from the pool, or a new invented
+    // customer when there is no pool
+    const account = await signInOwnCustomer(customerRequest, "customer");
 
-    await use({ email, request: customerRequest });
+    await use({ ...account, request: customerRequest });
 
-    // Teardown: cancel every order the test left open
+    // Teardown: the worker's next test gets this account again, so
+    // leave it with an empty cart and no open orders
+    await placeWhatIsLeftInTheCart(customerRequest);
     await cancelOpenOrders(customerRequest);
   },
 });

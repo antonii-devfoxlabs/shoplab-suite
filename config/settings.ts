@@ -15,6 +15,11 @@ const settingsSchema = z.strictObject({
   SHOPLAB_CUSTOMER_EMAIL: z.email().optional(),
   SHOPLAB_CUSTOMER_PASSWORD: z.string().optional(),
   SHOPLAB_ALLOW_SIGN_UP: z.enum(["yes", "no"]).optional(),
+  SHOPLAB_ACCOUNT_POOL: z
+    .string()
+    .regex(/^[a-z0-9-]+$/, "Use small letters, digits and -, as ana-k7")
+    .optional(),
+  SHOPLAB_ACCOUNT_POOL_PASSWORD: z.string().optional(),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;
