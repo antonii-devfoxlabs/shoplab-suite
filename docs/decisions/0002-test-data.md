@@ -117,11 +117,35 @@ allow.
   `test.info().outputPath()`, or into the report with
   `test.info().attach()`. Workers never share a path.
 
+### Sensitive data (lesson 2.4.9)
+
+- **No real person's data, anywhere in the suite.** Every person is
+  invented. Emails use `example.com`, a domain set aside for examples,
+  so no email reaches a real inbox. Phone numbers come from a range the
+  UK's regulator sets aside for fiction (`+44 20 7946 0xxx`).
+- **Copy the shape, never the person.** When real data shows a kind of
+  value the tests lack (a name with an apostrophe, letters outside A
+  to Z), the suite gets an invented value of that shape
+  (`domain/people.ts`). The shape is learned by counting, never by
+  copying rows.
+- **No copy of production as test data.** A copy of real customers
+  holds their names, addresses and phones, and a test environment
+  spreads them: into logs, traces, reports and CI artifacts. Where a
+  team needs a copy, it is masked inside production first, and a check
+  for leftover real values runs after every masking job.
+- **A report is data too.** The trace of a failed test keeps the
+  body of every request, a password among them. The report is uploaded
+  as a CI artifact, which anyone who can read the repository can
+  download. So the pool's password is used for nothing else.
+
 ## Alternatives rejected
 
 - **One seeded account for every test that changes a customer.** It
   would let CI run those tests, but they would share one list of
   orders, and a test would find the orders of another (lesson 2.3.5).
+- **A copy of production's customers, to test with real names.** It
+  would bring real people's data into every place a test writes to.
+  The shapes are enough, and they come from a count.
 - **A snapshot of the shop's database on the web.** The suite cannot
   reach that database, and restoring it would wipe what other learners
   made.

@@ -44,6 +44,12 @@ export class OrderBuilder {
     return this;
   }
 
+  // The name the order is for, in place of Ana Lopez
+  withFullName(fullName: string) {
+    this.details.fullName = fullName;
+    return this;
+  }
+
   withPhone(phone: string) {
     this.details.phone = phone;
     return this;
