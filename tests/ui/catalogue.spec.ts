@@ -1,5 +1,6 @@
 import { test, expect } from "../../fixtures/shop.ts";
 import { ProductsApi, readProductList } from "../../api/products-api.ts";
+import { productsIn } from "../../helpers/catalogue.ts";
 import { CataloguePage } from "../../pages/catalogue-page.ts";
 
 test.describe("the category list", { tag: "@SL-3" }, () => {
@@ -41,6 +42,22 @@ test.describe("the category list", { tag: "@SL-3" }, () => {
 
     // Assert
     await expect(page).toHaveURL("/catalogue?category=kitchen");
+  });
+
+  test("choosing Stationery lists its products in the shop's order", async ({
+    catalogue,
+    request,
+  }) => {
+    // Arrange: the Stationery products, as the products API lists them
+    const stationery = await productsIn(request, "stationery");
+
+    // Act
+    await catalogue.chooseCategory("Stationery");
+
+    // Assert: the page lists the same products, in the same order
+    await expect(catalogue.products).toContainText(
+      stationery.map((product) => product.name),
+    );
   });
 });
 
@@ -124,6 +141,18 @@ test.describe("the search", { tag: "@SL-3" }, () => {
     // Assert: the second search's result, and no trace of the first
     await expect(catalogue.product("Desk Mat")).toBeVisible();
     await expect(page.getByText("No products match")).toHaveCount(0);
+  });
+
+  test("searching for Notebook shows Dotted Notebook", async ({
+    catalogue,
+  }) => {
+    // Act
+    await catalogue.search("Notebook");
+
+    // Assert: a search answers within two seconds
+    await expect(catalogue.product("Dotted Notebook")).toBeVisible({
+      timeout: 2_000,
+    });
   });
 });
 
