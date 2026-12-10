@@ -35,7 +35,7 @@ export async function finishedQuoteEmail(
   request: APIRequestContext,
   address: string,
 ): Promise<QuoteEmailJob> {
-  return test.step("wait until the quote email's job has finished", async () => {
+  return test.step("wait for the quote email's job to finish", async () => {
     await expect
       .poll(
         async () =>
