@@ -16,8 +16,8 @@ test.describe("the home page", () => {
     // Act
     await page.goto("/");
 
-    // Assert: on the page, on any screen. Where they stand depends on
-    // the window's width, and the shop promises no layout (lesson 2.5.5)
+    // Assert: on the page, in any window. Where they stand depends on
+    // the window's width, and the shop promises them no place (2.5.5)
     await expect(page.getByText("Free delivery")).toBeVisible();
     await expect(page.getByText("Pay on delivery")).toBeVisible();
     await expect(page.getByText("WELCOME10")).toBeVisible();

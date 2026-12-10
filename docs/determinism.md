@@ -100,9 +100,9 @@ time, with no change to the test or the shop.
 
 | Drifting input | What changes between machines                    | Turn the dial                                         | How this suite locks it                                                                  |
 | -------------- | ------------------------------------------------ | ----------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Locale         | How Node.js writes money and dates in a test     | `LANG=de_DE.UTF-8` on the command                     | `euros()` in `helpers/money.ts` names its locale; `locale` in `playwright.config.ts`     |
+| Locale         | How Node.js writes money and dates in a test     | `LC_ALL=de_DE.UTF-8` on the command                   | `euros()` in `helpers/money.ts` names its locale; `locale` in `playwright.config.ts`     |
 | Viewport       | The window's width and height, and so the layout | `test.use({ viewport: { width: 375, height: 667 } })` | One window in the config (`Desktop Chrome`); a check on what the page shows at any width |
-| Machine speed  | How long each step takes                         | `docker update --cpus 0.02` on a service              | No time limit in a functional test; timeouts with room, in the config                    |
+| Machine speed  | How long each step takes                         | `docker update --cpus 0.01` on a service              | No time limit in a functional test; timeouts with room, in the config                    |
 
 A test that needs a layout or a speed checks it on purpose, in a test
 that names its window or its budget: not by chance, in a test about
