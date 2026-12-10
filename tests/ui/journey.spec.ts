@@ -5,13 +5,13 @@ import { deskMat } from "../../domain/products.ts";
 
 // A journey: one customer's whole path, through the pages, in one test.
 // Every behaviour on the way has a short test of its own. This one checks
-// only what one page hands on to the next, so a red here means the pages
+// only what one page passes on to the next, so a red here means the pages
 // no longer join up (lesson 2.5.6).
 test.describe("journeys", () => {
   test("a customer buys a Desk Mat and finds the order", async ({
     page,
     // Asked for, never read: the page signs in as this test's own
-    // customer. The _ tells the lint that it is not read on purpose
+    // customer. The _ tells oxlint it is unused on purpose.
     customer: _signedIn,
     catalogue,
     productPage,
