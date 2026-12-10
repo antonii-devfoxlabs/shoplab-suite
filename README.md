@@ -17,7 +17,7 @@ These files are in the repository, so every copy has them:
 | ------------------------------------------ | -------------------------------------------------------------------------------------------------- |
 | `tests/seed.setup.ts`                      | The account pool for the run's workers, made through the API before any test (2.4.9)               |
 | `tests/auth.setup.ts`                      | One shared customer, got in the chosen way, and saved (Module 7, 2.3.4)                            |
-| `tests/api/catalogue.spec.ts`              | The products API: search and its order, checked by what SL-3 promises (Modules 6, 8, 2.3.9, 2.5.7) |
+| `tests/api/catalogue.spec.ts`              | The products API: search, its order, a category with products the test made (6, 8, 2.5.7, 2.5.8)   |
 | `tests/api/cart.spec.ts`                   | The cart API: add, change, remove; out of stock (Modules 6, 8)                                     |
 | `tests/api/orders.spec.ts`                 | Orders API: place, read, cancel; the phone rule (Modules 6 to 8)                                   |
 | `tests/api/sign-in-code.spec.ts`           | Signing in with a code sent by email; the services only (lesson 2.4.7)                             |
@@ -50,6 +50,7 @@ These files are in the repository, so every copy has them:
 | `api/sign-in-codes-api.ts`                 | The services' sign-in codes API: send a code, sign in with it (2.4.7)                              |
 | `api/mailbox-api.ts`                       | The inbox of a mail server for tests, and the code in an email (2.4.7)                             |
 | `api/quote-email-job.ts`                   | A quote email's job, and a wait until it has finished (lesson 2.5.3)                               |
+| `api/test-door-api.ts`                     | The services' test door: make a product of the test's own (lesson 2.5.8)                           |
 | `api/api-error.ts`                         | The error every API answer may hold, read by a schema (2.2.9)                                      |
 | `api/expect.ts`                            | `expect` with `toHaveStatus`: a status check that quotes the shop's reason (2.3.8)                 |
 | `config/settings.ts`                       | Every setting, read in layers and checked once; the rest import it (2.3.7)                         |
@@ -79,6 +80,7 @@ These files are in the repository, so every copy has them:
 | `docs/decisions/0002-test-data.md`         | Where each kind of test data comes from, and why (lesson 2.4.1)                                    |
 | `docs/patterns.md`                         | Problems in the test code, and the pattern for each (lesson 2.3.1)                                 |
 | `docs/determinism.md`                      | What can change a test's result, and how the suite locks each source (lesson 2.5.1)                |
+| `docs/testability.md`                      | Ways in: what the suite asks of the shop's developers, and has (lesson 2.5.8)                      |
 | `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                                            |
 | `docs/level-1-checklist.md`                | The whole suite against Level 1's promise (Module 10)                                              |
 | `pull_request_template.md`                 | What every pull request says before its review (Module 10)                                         |
