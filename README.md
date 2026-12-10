@@ -36,6 +36,7 @@ These files are in the repository, so every copy has them:
 | `tests/ui/account.spec.ts`                 | Pages of the shared customer, who only reads (Modules 7, 8, 2.3.5)                                 |
 | `tests/ui/checkout.spec.ts`                | The checkout form, every required field; an order: cancel it, list it (7, 8, 2.2.3, 2.3.5)         |
 | `tests/ui/journey.spec.ts`                 | One journey: a customer buys a Desk Mat and finds the order; checks only the hand-offs (2.5.6)     |
+| `tests/ui/healing.spec.ts`                 | The suite's own healers: each finds Add to Cart again after a change, or refuses (2.5.9)           |
 | `pages/catalogue-page.ts`                  | The catalogue page object: its parts and actions (Module 8)                                        |
 | `pages/product-page.ts`                    | The product page object: its parts and actions (Module 8)                                          |
 | `pages/checkout-page.ts`                   | The checkout page: its form and Place Order (lesson 2.2.1)                                         |
@@ -63,6 +64,7 @@ These files are in the repository, so every copy has them:
 | `helpers/pdf-text.ts`                      | The text of a PDF file, for a test that checks a document (2.4.8)                                  |
 | `helpers/random.ts`                        | Random numbers from a seed: the same seed gives the same numbers (lesson 2.5.4)                    |
 | `helpers/money.ts`                         | Money as the shop writes it, the same on every machine: `euros(5000)` is €50.00 (lesson 2.5.5)     |
+| `helpers/healing.ts`                       | Self-healing by rule: a fallback, and matching by five facts (lesson 2.5.9)                        |
 | `fixtures/shop.ts`                         | Fixtures of the UI tests: the pages and customers files, merged (2.2.6)                            |
 | `fixtures/pages.ts`                        | Fixtures: the open catalogue, the pages, the header (Module 8, 2.2.1)                              |
 | `fixtures/customers.ts`                    | Fixtures: a new customer, signed in, on any request (lesson 2.2.6)                                 |
@@ -73,7 +75,7 @@ These files are in the repository, so every copy has them:
 | `domain/people.ts`                         | Invented names, each of a shape real customers write (lesson 2.4.9)                                |
 | `test-data/`                               | Files kept byte for byte, as another program saved them (2.4.8)                                    |
 | `docs/checkout-map.md`                     | The checkout flow, its controls' locators (Modules 3, 4)                                           |
-| `docs/locator-strategy.md`                 | Finding elements and acting on them (Module 4)                                                     |
+| `docs/locator-strategy.md`                 | Finding elements and acting on them; healing by rule (Module 4, lesson 2.5.9)                      |
 | `docs/review-checklist.md`                 | What to check before a change goes in (Module 8)                                                   |
 | `docs/layers.md`                           | Layers, kinds, clients, fixtures, test data, domain actions, sharing, settings, reds (2.2.1–2.3.9) |
 | `docs/decisions/0001-test-architecture.md` | Why this architecture, and the ones it rejected (lesson 2.2.11)                                    |

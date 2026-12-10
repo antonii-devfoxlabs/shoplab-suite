@@ -101,3 +101,31 @@ not on every element. When the suite needs one that does not exist,
 it asks the developers instead of writing a CSS selector around it.
 The test-id contract is one part of a wider one: `docs/testability.md`
 lists every way in the suite asks the developers for.
+
+## When a locator breaks: healing by rule
+
+A new build can cut the fact a locator reads: new words, a renamed
+test id, a div around a button. Healing finds the element again by
+another fact. The suite has two healers, in `helpers/healing.ts`
+(lesson 2.5.9). Both follow rules, so the same page always gives the
+same answer.
+
+1. **A fallback** (`firstThatFinds`): several locators for one
+   element, in the order of preference above. The first that finds
+   exactly one element wins. It waits until the page shows any of
+   them first, because `count()` does not wait.
+2. **Matching by facts** (`fingerprintOf`, then `bestMatch`): on a
+   green run, remember five facts of the element: its tag, its
+   `type`, its words, its test id and its place (the tags of its
+   parents). When the locator finds nothing, score every element on
+   the page by the facts it kept. The best one wins only if it kept
+   more than half, three of five, and no other element kept as many.
+   It is then found by its own test id.
+
+A tool that sits between the tests and the browser and heals every
+search, with no change to the tests, is a healing proxy. This suite
+has none.
+
+No test of the shop heals yet. A test that heals in silence can pass
+on the wrong element. Until the suite has a rule for what a healed
+test must report, a broken locator is fixed in its page client.
