@@ -94,12 +94,15 @@ test.describe("an order", { tag: "@SL-8" }, () => {
   });
 
   test("shows the day it was placed", async ({ customer, page }) => {
-    // Arrange: an order placed now, through the API
+    // Arrange: an order placed now, through the API. Its day is the
+    // shop's own time of the order, in the suite's time zone
+    // (playwright.config.ts): the moment and the zone the page uses.
     const order = await placeAnOrder(customer.request, deskMat);
-    const today = new Date().toLocaleDateString("en-GB", {
+    const day = new Date(order.placedAt).toLocaleDateString("en-GB", {
       day: "numeric",
       month: "short",
       year: "numeric",
+      timeZone: "Europe/Kyiv",
     });
 
     // Act
@@ -107,7 +110,7 @@ test.describe("an order", { tag: "@SL-8" }, () => {
 
     // Assert
     await expect(page.getByTestId(`orders-order-${order.id}`)).toContainText(
-      today,
+      day,
     );
   });
 
