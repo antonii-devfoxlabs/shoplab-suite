@@ -15,6 +15,7 @@ These files are in the repository, so every copy has them:
 
 | Path                                       | What                                                                                               |
 | ------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| `tests/seed.setup.ts`                      | The account pool for the run's workers, made through the API before any test (2.4.9)               |
 | `tests/auth.setup.ts`                      | One shared customer, got in the chosen way, and saved (Module 7, 2.3.4)                            |
 | `tests/api/catalogue.spec.ts`              | The products API: search, with no browser (Modules 6, 8, 2.3.9)                                    |
 | `tests/api/cart.spec.ts`                   | The cart API: add, change, remove; out of stock (Modules 6, 8)                                     |
@@ -171,7 +172,8 @@ repository's variable `SHOPLAB_ALLOW_SIGN_UP` is `yes`. With an
 account pool (the variable `SHOPLAB_ACCOUNT_POOL` and the secret
 `SHOPLAB_ACCOUNT_POOL_PASSWORD`), those tests sign in to accounts made
 once with `npm run seed-accounts -- 2` and run there too
-(lesson 2.4.3, `docs/layers.md`, "One account per worker").
+(lesson 2.4.3, `docs/layers.md`, "One account per worker"). On your
+computer a run makes its own pool first (lesson 2.4.9).
 Every run writes an HTML report to `playwright-report/`, and
 `npx playwright show-report` opens it. On GitHub the run keeps that
 report as an artifact called `playwright-report`, which you download
@@ -195,9 +197,10 @@ like it.
 
 - `tests/api/`: tests that only send requests; no browser opens.
 - `tests/ui/`: tests that use the shop's pages in a browser.
-- `tests/auth.setup.ts`: the setup the other tests wait for.
+- `tests/seed.setup.ts`, then `tests/auth.setup.ts`: the setup the
+  other tests wait for.
 - `scripts/`: commands you run by hand, never in a run:
-  `npm run seed-accounts` (lesson 2.4.3).
+  `npm run seed-accounts`, for a pool that CI uses (lesson 2.4.3).
 - `pages/`, `components/`, `api/`, `helpers/`, `fixtures/`: the code
   the tests share. No test file goes there, and their code never
   imports a test.

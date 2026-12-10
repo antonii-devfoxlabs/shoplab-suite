@@ -1,7 +1,7 @@
 import { settings } from "../config/settings.ts";
 
-// The account pool: customer accounts that npm run seed-accounts signs
-// up once, through the API. Each worker of a run signs in to accounts
+// The account pool: customer accounts signed up once, through the API,
+// by the run's seed step (tests/seed.setup.ts) or npm run seed-accounts. Each worker of a run signs in to accounts
 // of its own, so two tests that run at the same time never share one,
 // and a run on CI signs nobody up (lesson 2.4.3).
 
@@ -37,4 +37,16 @@ export function workerAccount(workerNumber: number, role: Role) {
 // The shared customer's account: one for the whole run, only read
 export function sharedAccount() {
   return poolAccount("shared");
+}
+
+// Every account of a pool for this many workers: the shared account
+// first, then one account of each role for each worker
+export function poolAccounts(workers: number): PoolAccount[] {
+  const accounts = [sharedAccount()];
+  for (let workerNumber = 0; workerNumber < workers; workerNumber++) {
+    for (const role of roles) {
+      accounts.push(workerAccount(workerNumber, role));
+    }
+  }
+  return accounts;
 }

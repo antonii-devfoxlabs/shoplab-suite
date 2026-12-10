@@ -220,10 +220,13 @@ only while nobody changes it.
 The account pool (`helpers/account-pool.ts`, lesson 2.4.3) gives each
 worker accounts of its own, so a run needs no sign-up.
 
-- **Seeded once, through the API.** `npm run seed-accounts -- <workers>`
-  signs up the shared account and, for each worker, one account per
-  role (`customer`, `second-customer`). It signs up only the accounts
-  that are missing.
+- **Seeded through the API, by the run.** Before any test, the `seed`
+  project (`tests/seed.setup.ts`) signs up the shared account and, for
+  each worker of this run, one account per role (`customer`,
+  `second-customer`). It signs up only the accounts that are missing,
+  so a run with more workers than the last one still finds an account
+  for each (lesson 2.4.9). On CI it signs nobody up: there the pool is
+  made once, by hand, with `npm run seed-accounts -- <workers>`.
 - **Named by the pool, the worker and the role**:
   `<pool>.worker-<n>.<role>@example.com`. The pool's name keeps your
   accounts apart from every other pool on the same shop.
