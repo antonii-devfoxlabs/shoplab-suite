@@ -1,0 +1,62 @@
+# 2. Where the test data comes from
+
+- Status: accepted, 10 December 2026 (lesson 2.4.1)
+
+## Context
+
+- **The shop's data.** Build 1.0 has 37 products in five categories.
+  The shop made them itself, and no request changes them. Customers,
+  carts and orders are made through the API, each in well under a
+  second on a local shop.
+- **The shop is shared.** The suite tests ShopLab on the web, where
+  other learners have accounts too. Every customer the suite signs up
+  stays there.
+- **CI.** On every push, CI runs the suite against that shop. It signs
+  nobody up unless the repository allows it, so 27 of the 52 tests are
+  skipped there: the setup, and every test that makes a customer.
+- **The services.** `shoplab-services` runs on your computer, and the
+  cart keeps its carts in a Postgres database in a container. A run can
+  own that store.
+
+## Decision
+
+Each kind of data comes from one place. Two questions choose it: does
+a test change it, and what does it cost to make?
+
+| Data                      | Where it comes from                                         | Why                                             |
+| ------------------------- | ----------------------------------------------------------- | ----------------------------------------------- |
+| Products and categories   | Seeded: the shop's own catalogue                            | No test changes them, and no request makes one  |
+| The shared customer       | Seeded: by the setup, once per run, or an account in `.env` | Its tests only read (lesson 2.3.5)              |
+| A customer a test changes | Created on the fly: the `customer` fixture                  | Each test needs its own, and a sign-up is quick |
+| Carts and orders          | Created on the fly, by the test                             | The test changes them                           |
+| The signed-in browser     | A snapshot: the setup's `storageState` file                 | One sign-in for the run, not one per test       |
+
+No test data is written straight into a store's tables. When the suite
+seeds data or takes a snapshot, it makes the data through the
+product's API first, so the data holds only what the product's rules
+allow.
+
+## Alternatives rejected
+
+- **One seeded account for every test that changes a customer.** It
+  would let CI run those tests, but they would share one list of
+  orders, and a test would find the orders of another (lesson 2.3.5).
+- **A snapshot of the shop's database on the web.** The suite cannot
+  reach that database, and restoring it would wipe what other learners
+  made.
+- **Products made for each test.** No request makes a product.
+
+## Consequences
+
+- A test that reads seeded data depends on the seed: a new desk
+  product changes the count of the search for Desk. A change to the
+  seed runs the tests that read it.
+- On CI, the tests that make a customer stay skipped until each worker
+  has accounts of its own (lesson 2.4.2).
+
+## Look again when
+
+- the services get accounts and orders: then a run owns its store, and
+  a snapshot can give a slow starting state in one step;
+- a test needs a starting state that takes many requests to make,
+  such as a customer with many orders.

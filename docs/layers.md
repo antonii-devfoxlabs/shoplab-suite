@@ -136,7 +136,9 @@ who do not write code write or review the scenarios of every story.
 
 ## How the test data is made
 
-Where each value a test uses comes from (lesson 2.3.2):
+Where each value a test uses comes from (lesson 2.3.2). Which kind of
+data is seeded, created on the fly or restored from a snapshot, and
+why: `docs/decisions/0002-test-data.md` (lesson 2.4.1).
 
 - **Things already in the shop** are named once, in `domain/`:
   `domain/products.ts` names each product a test uses (`deskMat`), so
