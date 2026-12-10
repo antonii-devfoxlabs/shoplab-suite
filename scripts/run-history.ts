@@ -55,16 +55,15 @@ export function readHistory(): RecordedRun[] {
 }
 
 // Each test of a run and its verdict, by the test's name: its file and
-// titles. A test that failed and then passed on a retry counts as failed:
-// its first try was red.
+// titles, with / between folders on every system. A test that failed
+// and then passed on a retry counts as failed: its first try was red.
 export function verdictsOf(run: RecordedRun): Map<string, Verdict> {
   const verdicts = new Map<string, Verdict>();
   function walk(suite: JSONReportSuite, titles: string[]) {
     for (const spec of suite.specs) {
       for (const test of spec.tests) {
-        const name = [`tests/${spec.file}`, ...titles, spec.title].join(
-          " › ",
-        );
+        const file = `tests/${spec.file.replaceAll("\\", "/")}`;
+        const name = [file, ...titles, spec.title].join(" › ");
         verdicts.set(name, verdictOf(test.status));
       }
     }
