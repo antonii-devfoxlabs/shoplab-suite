@@ -17,7 +17,7 @@ These files are in the repository, so every copy has them:
 | ------------------------------------------ | -------------------------------------------------------------------------------------------------- |
 | `tests/seed.setup.ts`                      | The account pool for the run's workers, made through the API before any test (2.4.9)               |
 | `tests/auth.setup.ts`                      | One shared customer, got in the chosen way, and saved (Module 7, 2.3.4)                            |
-| `tests/api/catalogue.spec.ts`              | The products API: search, with no browser (Modules 6, 8, 2.3.9)                                    |
+| `tests/api/catalogue.spec.ts`              | The products API: search and its order, checked by what SL-3 promises (Modules 6, 8, 2.3.9, 2.5.7) |
 | `tests/api/cart.spec.ts`                   | The cart API: add, change, remove; out of stock (Modules 6, 8)                                     |
 | `tests/api/orders.spec.ts`                 | Orders API: place, read, cancel; the phone rule (Modules 6 to 8)                                   |
 | `tests/api/sign-in-code.spec.ts`           | Signing in with a code sent by email; the services only (lesson 2.4.7)                             |
@@ -26,7 +26,7 @@ These files are in the repository, so every copy has them:
 | `tests/api/cart-settings.spec.ts`          | A cart's own free-delivery line and quote flag; the services only (2.5.2)                          |
 | `tests/api/quote-email.spec.ts`            | The quote by email, sent by a background job; the services only (2.5.3)                            |
 | `tests/api/free-delivery-line.spec.ts`     | Free delivery from a line picked at random, from a seed; the services only (2.5.4)                 |
-| `tests/ui/catalogue.spec.ts`               | The catalogue; a shop that fails (Modules 2, 4, 5, 6, 8)                                           |
+| `tests/ui/catalogue.spec.ts`               | The catalogue; a shop that fails (Modules 2, 4, 5, 6, 8, 2.5.7)                                    |
 | `tests/ui/product-page.spec.ts`            | The product page: badge, cart, new tab (Modules 5, 8)                                              |
 | `tests/ui/cart.spec.ts`                    | The cart: badge, lines, a failed load (Modules 1, 4, 6, 8)                                         |
 | `tests/ui/cart-quantity.spec.ts`           | Changing a cart line's quantity (Modules 4, 5, 8)                                                  |

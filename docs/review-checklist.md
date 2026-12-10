@@ -25,6 +25,10 @@ no you find, so the author can fix them all at once.
 - [ ] The title names an action and its result.
 - [ ] An assertion checks that result, as a shopper would see it, with
       `await expect(…)` on a locator, which retries.
+- [ ] Each check reads a promise of the requirements or the API
+      documentation, and nothing that is only true today: not how many
+      products the catalogue holds, not which one comes first
+      (`docs/determinism.md`, "Brittle checks").
 
 ## 4. Will it pass tomorrow?
 

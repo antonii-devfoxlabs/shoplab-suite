@@ -12,12 +12,16 @@ test.describe("the category list", { tag: "@SL-3" }, () => {
     await expect(catalogue.heading).toHaveText("Travel");
   });
 
-  test("choosing Travel shows 7 products", async ({ catalogue }) => {
+  test("choosing Travel shows only Travel products", async ({
+    catalogue,
+  }) => {
     // Act
     await catalogue.chooseCategory("Travel");
 
-    // Assert
-    await expect(catalogue.products).toHaveCount(7);
+    // Assert: a Travel product is there, then a Desk product is not.
+    // Not how many: a new Travel product is not a defect (lesson 2.5.7).
+    await expect(catalogue.product("Travel Pillow")).toBeVisible();
+    await expect(catalogue.product("Desk Mat")).toHaveCount(0);
   });
 
   test("choosing Kitchen puts it in the address", async ({
