@@ -255,6 +255,31 @@ rest of the code as one typed object, `settings` from
 - **`npm run settings` prints what a run would use**, after every
   layer, with the password hidden.
 
+## What a red tells a stranger
+
+A red is read by someone who did not write the code: a teammate, the
+services team, you in six months. The report must answer three
+questions without the code (lesson 2.3.8):
+
+- **Where: a named step.** Every helper and domain action that sends a
+  request runs inside `test.step`, named in the shop's words:
+  `place an order for Desk Mat`, `add 1 × Desk Mat to the cart`. The
+  failure's title ends with the step. A test's own lines need none:
+  its title and its Arrange, Act and Assert already say where.
+- **What, and why: `toHaveStatus`.** Every status check is
+  `await expect(answer).toHaveStatus(201)`, from `api/expect.ts`. When
+  it fails, it names the path, both statuses and the shop's own reason
+  (`Your cart is empty (empty_cart)`), with each field it refused.
+- **With what: an attachment.** A domain action attaches the data it
+  sent (`order details`), so the request can be read, and sent again
+  by hand, from the report.
+- **A check never fails on its own.** `toHaveStatus` reads the body
+  only to quote it; an answer that is not JSON, such as a 404 page,
+  still reports its status.
+- **Nothing secret goes into a step's name or an attachment.** The
+  report is kept on CI as an artifact (lesson 10.4): the sign-up's
+  password stays out of it.
+
 ## Where the suite does not follow it yet
 
 - The sign-up, sign-in and product search requests are still sent by

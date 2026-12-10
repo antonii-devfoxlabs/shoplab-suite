@@ -1,4 +1,5 @@
-import { expect, type APIRequestContext } from "@playwright/test";
+import { test, type APIRequestContext } from "@playwright/test";
+import { expect } from "../api/expect.ts";
 import { OrdersApi, readOrder, type Order } from "../api/orders-api.ts";
 import { addToCart } from "../helpers/cart.ts";
 import { anOrder } from "./checkout.ts";
@@ -15,8 +16,15 @@ export async function placeAnOrder(
   request: APIRequestContext,
   product: Product,
 ): Promise<Order> {
-  await addToCart(request, product);
-  const placed = await new OrdersApi(request).place(anOrder().build());
-  expect(placed.status()).toBe(201);
-  return readOrder(placed);
+  return test.step(`place an order for ${product.name}`, async (step) => {
+    await addToCart(request, product);
+    const details = anOrder().build();
+    await step.attach("order details", {
+      body: JSON.stringify(details, null, 2),
+      contentType: "application/json",
+    });
+    const placed = await new OrdersApi(request).place(details);
+    await expect(placed).toHaveStatus(201);
+    return readOrder(placed);
+  });
 }

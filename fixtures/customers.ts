@@ -29,4 +29,4 @@ export const test = base.extend<CustomerFixtures>({
   },
 });
 
-export { expect } from "@playwright/test";
+export { expect } from "../api/expect.ts";

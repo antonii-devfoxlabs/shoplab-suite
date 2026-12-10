@@ -37,7 +37,7 @@ test.describe("the product page", () => {
       await page.goto("/cart");
 
       // Assert
-      expect(addResponse.status()).toBe(201);
+      await expect(addResponse).toHaveStatus(201);
       const cartTable = new CartTable(page);
       await expect(cartTable.row("Desk Mat")).toHaveCount(1);
     },

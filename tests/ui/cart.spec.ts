@@ -35,7 +35,7 @@ test.describe("the cart lines", { tag: "@SL-4" }, () => {
 
     // Clean up
     const removed = await new CartApi(page.request).remove(cableItemId);
-    expect(removed.status()).toBe(200);
+    await expect(removed).toHaveStatus(200);
   });
 });
 

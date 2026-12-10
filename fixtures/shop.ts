@@ -12,4 +12,4 @@ export const test = mergeTests(pages, customers).extend({
   },
 });
 
-export { expect } from "@playwright/test";
+export { expect } from "../api/expect.ts";
