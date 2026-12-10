@@ -21,15 +21,3 @@ export async function addToCart(
     return lines[0].itemId;
   });
 }
-
-// Removes every line from the cart of the request, through the API, so
-// a test starts from an empty cart
-export async function emptyCart(request: APIRequestContext) {
-  await test.step("empty the cart", async () => {
-    const cartApi = new CartApi(request);
-    const cart = await readCart(await cartApi.read());
-    for (const line of cart.lines) {
-      await expect(await cartApi.remove(line.itemId)).toHaveStatus(200);
-    }
-  });
-}

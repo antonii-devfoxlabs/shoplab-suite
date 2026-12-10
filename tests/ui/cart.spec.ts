@@ -1,6 +1,11 @@
 import { test, expect } from "../../fixtures/shop.ts";
+import { CartApi, readCart } from "../../api/cart-api.ts";
 import { CartTable } from "../../components/cart-table.ts";
-import { cableOrganizer, deskMat } from "../../domain/products.ts";
+import {
+  birdFeeder,
+  cableOrganizer,
+  deskMat,
+} from "../../domain/products.ts";
 import { addToCart } from "../../helpers/cart.ts";
 
 test.describe("the cart badge", { tag: "@SL-4" }, () => {
@@ -31,6 +36,31 @@ test.describe("the cart lines", { tag: "@SL-4" }, () => {
     // Assert
     await expect(cartTable.row("Cable Organizer")).toHaveCount(1);
     await expect(cartTable.row("Desk Mat")).toHaveCount(0);
+  });
+
+  test("shows the product put in it, and nothing else", async ({ page }) => {
+    // Arrange: one Bird Feeder in the page's own cart. A new page starts
+    // with an empty cart that no other test can reach.
+    await addToCart(page.request, birdFeeder);
+
+    // Act
+    await page.goto("/cart");
+
+    // Assert
+    const cartTable = new CartTable(page);
+    await expect(cartTable.row("Bird Feeder")).toHaveCount(1);
+    await expect(cartTable.root.getByRole("row")).toHaveCount(2);
+  });
+
+  test("keeps two Desk Mats on one line", async ({ page }) => {
+    // Act
+    await addToCart(page.request, deskMat, 2);
+
+    // Assert
+    const cart = await readCart(await new CartApi(page.request).read());
+    expect(cart.lines).toMatchObject([
+      { productName: "Desk Mat", quantity: 2 },
+    ]);
   });
 });
 
