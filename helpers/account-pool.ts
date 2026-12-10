@@ -3,7 +3,7 @@ import { settings } from "../config/settings.ts";
 // The account pool: customer accounts that npm run seed-accounts signs
 // up once, through the API. Each worker of a run signs in to accounts
 // of its own, so two tests that run at the same time never share one,
-// and a run signs nobody up (lesson 2.4.3).
+// and a run on CI signs nobody up (lesson 2.4.3).
 
 // What an account is for in a test. A worker has one of each.
 export type Role = "customer" | "second-customer";
