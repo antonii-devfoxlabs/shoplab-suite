@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import path from "node:path";
 import { test } from "@playwright/test";
 import { expect } from "../../api/expect.ts";
 import { CartApi, readCart, type ListFile } from "../../api/cart-api.ts";
@@ -38,9 +37,7 @@ function savedFile(name: string): ListFile {
   return {
     name,
     mimeType: "text/csv",
-    buffer: readFileSync(
-      path.join(import.meta.dirname, "../../test-data", name),
-    ),
+    buffer: readFileSync(`${import.meta.dirname}/../../test-data/${name}`),
   };
 }
 
