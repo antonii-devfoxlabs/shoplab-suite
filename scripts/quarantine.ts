@@ -108,10 +108,13 @@ if (tests.length > mostTests) {
 }
 
 for (const test of tests) {
-  const until = test.notes.get("until") ?? "?";
+  const until = test.notes.get("until") ?? "";
+  const left = daysUntil(until);
+  console.log(`${test.location} › ${test.title}`);
   console.log(
-    `${test.location}  ${test.notes.get("owner") ?? "?"}  until ${until}` +
-      `  ${test.notes.get("issue") ?? ""}`,
+    `  owner ${test.notes.get("owner") ?? "none"}, until ${until || "none"}` +
+      (Number.isNaN(left) ? "" : ` (${left} days left)`) +
+      `, issue ${test.notes.get("issue") ?? "none"}`,
   );
 }
 console.log(
