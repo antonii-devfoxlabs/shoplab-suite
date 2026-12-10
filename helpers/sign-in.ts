@@ -1,4 +1,5 @@
-import { expect, type APIRequestContext } from "@playwright/test";
+import { type APIRequestContext } from "@playwright/test";
+import { expect } from "../api/expect.ts";
 import { settings } from "../config/settings.ts";
 import { signUpCustomer } from "./customers.ts";
 
@@ -39,7 +40,7 @@ export function anAccount(
       const signIn = await request.post("/api/v1/auth/sign-in", {
         data: { email, password },
       });
-      expect(signIn.status()).toBe(200);
+      await expect(signIn).toHaveStatus(200);
     },
   };
 }

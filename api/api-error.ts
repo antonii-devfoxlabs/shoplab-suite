@@ -3,7 +3,7 @@ import { z } from "zod";
 
 // The body of every error the shop's API sends: a code for programs, a
 // message for people, and the fields a form got wrong, if any
-const apiErrorSchema = z.object({
+export const apiErrorSchema = z.object({
   code: z.string(),
   message: z.string(),
   fields: z.record(z.string(), z.string()).optional(),

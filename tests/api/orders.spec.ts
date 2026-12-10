@@ -16,7 +16,7 @@ test.describe("the orders API", { tag: "@SL-8" }, () => {
     const response = await ordersApi.list();
 
     // Assert
-    expect(response.status()).toBe(200);
+    await expect(response).toHaveStatus(200);
     expect(await readOrders(response)).toEqual([]);
   });
 
@@ -32,9 +32,9 @@ test.describe("the orders API", { tag: "@SL-8" }, () => {
     });
 
     // Assert
-    expect(signIn.status()).toBe(200);
+    await expect(signIn).toHaveStatus(200);
     const response = await new OrdersApi(customer.request).list();
-    expect(response.status()).toBe(200);
+    await expect(response).toHaveStatus(200);
   });
 
   test("a placed order can be read back", async ({ customer }) => {
@@ -46,10 +46,10 @@ test.describe("the orders API", { tag: "@SL-8" }, () => {
     const placed = await ordersApi.place(anOrder().build());
 
     // Assert
-    expect(placed.status()).toBe(201);
+    await expect(placed).toHaveStatus(201);
     const order = await readOrder(placed);
     const read = await ordersApi.read(order.id);
-    expect(read.status()).toBe(200);
+    await expect(read).toHaveStatus(200);
     expect(await readOrder(read)).toMatchObject({
       id: order.id,
       status: "processing",
@@ -66,13 +66,13 @@ test.describe("the orders API", { tag: "@SL-8" }, () => {
     const response = await ordersApi.cancel(order.id);
 
     // Assert
-    expect(response.status()).toBe(200);
+    await expect(response).toHaveStatus(200);
     expect(await readOrder(response)).toMatchObject({
       status: "cancelled",
       canCancel: false,
     });
     const read = await ordersApi.read(order.id);
-    expect(read.status()).toBe(200);
+    await expect(read).toHaveStatus(200);
     expect((await readOrder(read)).status).toBe("cancelled");
   });
 });
@@ -107,7 +107,7 @@ test.describe("the phone rule at checkout", { tag: "@SL-7" }, () => {
       );
 
       // Assert
-      expect(placed.status()).toBe(201);
+      await expect(placed).toHaveStatus(201);
       expect((await readOrder(placed)).phone).toBe(phoneCase.phone);
     });
   }
@@ -126,17 +126,17 @@ test.describe("the phone rule at checkout", { tag: "@SL-7" }, () => {
       );
 
       // Assert
-      expect(placed.status()).toBe(400);
+      await expect(placed).toHaveStatus(400);
       const error = await readError(placed);
       expect(error.code).toBe("validation_failed");
       expect(error.fields).toEqual({ phone: expect.any(String) });
       const orders = await ordersApi.list();
-      expect(orders.status()).toBe(200);
+      await expect(orders).toHaveStatus(200);
       expect(await readOrders(orders)).toEqual([]);
 
       // Clean up
       const removed = await new CartApi(customer.request).remove(itemId);
-      expect(removed.status()).toBe(200);
+      await expect(removed).toHaveStatus(200);
     });
   }
 });
@@ -157,7 +157,7 @@ test.describe("the address at checkout", { tag: "@SL-7" }, () => {
     );
 
     // Assert
-    expect(placed.status()).toBe(201);
+    await expect(placed).toHaveStatus(201);
     expect(await readOrder(placed)).toMatchObject({
       deliveryMethod: "pickup",
       addressLine: null,
@@ -178,7 +178,7 @@ test.describe("the address at checkout", { tag: "@SL-7" }, () => {
       );
 
       // Assert
-      expect(placed.status()).toBe(400);
+      await expect(placed).toHaveStatus(400);
       const error = await readError(placed);
       expect(error.code).toBe("validation_failed");
       expect(error.fields).toEqual({
@@ -189,7 +189,7 @@ test.describe("the address at checkout", { tag: "@SL-7" }, () => {
 
       // Clean up
       const removed = await new CartApi(customer.request).remove(itemId);
-      expect(removed.status()).toBe(200);
+      await expect(removed).toHaveStatus(200);
     });
   }
 });
@@ -206,18 +206,18 @@ test.describe("what the orders API refuses", { tag: "@SL-8" }, () => {
     const response = await ordersApi.cancel(order.id);
 
     // Assert
-    expect(response.status()).toBe(404);
+    await expect(response).toHaveStatus(404);
     expect((await readError(response)).code).toBe("not_found");
     const signIn = await request.post("/api/v1/auth/sign-in", {
       data: { email, password: customerPassword },
     });
-    expect(signIn.status()).toBe(200);
+    await expect(signIn).toHaveStatus(200);
     const read = await ordersApi.read(order.id);
-    expect(read.status()).toBe(200);
+    await expect(read).toHaveStatus(200);
     expect((await readOrder(read)).status).toBe("processing");
 
     // Clean up
     const cancelled = await ordersApi.cancel(order.id);
-    expect(cancelled.status()).toBe(200);
+    await expect(cancelled).toHaveStatus(200);
   });
 });

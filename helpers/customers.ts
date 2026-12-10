@@ -1,4 +1,5 @@
-import { test, expect, type APIRequestContext } from "@playwright/test";
+import { test, type APIRequestContext } from "@playwright/test";
+import { expect } from "../api/expect.ts";
 import { OrdersApi, readOrders } from "../api/orders-api.ts";
 import { runsOnCi, settings } from "../config/settings.ts";
 
@@ -31,24 +32,28 @@ export function newCustomer() {
 // Signs up a new invented customer through the API. The shop signs them
 // in at once, on the request that sent the sign-up.
 export async function signUpCustomer(request: APIRequestContext) {
-  const customer = newCustomer();
-  const response = await request.post("/api/v1/auth/sign-up", {
-    data: customer,
+  return test.step("sign up a new invented customer", async () => {
+    const customer = newCustomer();
+    const response = await request.post("/api/v1/auth/sign-up", {
+      data: customer,
+    });
+    await expect(response).toHaveStatus(201);
+    return customer.email;
   });
-  expect(response.status()).toBe(201);
-  return customer.email;
 }
 
 // Cancels every order of the signed-in customer that can still be
 // cancelled
 export async function cancelOpenOrders(request: APIRequestContext) {
-  const ordersApi = new OrdersApi(request);
-  const response = await ordersApi.list();
-  expect(response.status()).toBe(200);
-  for (const order of await readOrders(response)) {
-    if (order.canCancel) {
-      const cancelled = await ordersApi.cancel(order.id);
-      expect(cancelled.status()).toBe(200);
+  await test.step("cancel the customer's open orders", async () => {
+    const ordersApi = new OrdersApi(request);
+    const response = await ordersApi.list();
+    await expect(response).toHaveStatus(200);
+    for (const order of await readOrders(response)) {
+      if (order.canCancel) {
+        const cancelled = await ordersApi.cancel(order.id);
+        await expect(cancelled).toHaveStatus(200);
+      }
     }
-  }
+  });
 }

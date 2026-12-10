@@ -1,5 +1,6 @@
-import { expect, type APIRequestContext } from "@playwright/test";
+import { test, type APIRequestContext } from "@playwright/test";
 import { CartApi, readCart } from "../api/cart-api.ts";
+import { expect } from "../api/expect.ts";
 import { type Product } from "../domain/products.ts";
 
 // Puts a product in the cart of the request, through the API, and hands
@@ -10,11 +11,13 @@ export async function addToCart(
   product: Product,
   quantity = 1,
 ): Promise<number> {
-  const response = await new CartApi(request).add(product.id, quantity);
-  expect(response.status()).toBe(201);
-  const cart = await readCart(response);
-  const lines = cart.lines.filter(
-    (cartLine) => cartLine.productId === product.id,
-  );
-  return lines[0].itemId;
+  return test.step(`add ${quantity} × ${product.name} to the cart`, async () => {
+    const response = await new CartApi(request).add(product.id, quantity);
+    await expect(response).toHaveStatus(201);
+    const cart = await readCart(response);
+    const lines = cart.lines.filter(
+      (cartLine) => cartLine.productId === product.id,
+    );
+    return lines[0].itemId;
+  });
 }
