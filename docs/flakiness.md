@@ -109,4 +109,28 @@ How to confirm one:
   condition the pipeline has and your machine has not.
 
 A signature names the kind of cause. The line that causes it comes
-next: a trace, a log, or one change at a time.
+next.
+
+## Diagnosing: from a cause to its line
+
+First make the red come when you want it, with the condition the
+signature names. Then each tool answers one question:
+
+| Question                                   | Tool                 | How                                          |
+| ------------------------------------------ | -------------------- | -------------------------------------------- |
+| What did the red test do and see?          | Its trace            | `npx playwright show-trace <trace.zip>`      |
+| What did the other side do at that moment? | A log line each side | `console.log` with the time; never committed |
+| Which test, run before it, turns it red?   | Order bisection      | `npm run find-polluter -- <file>:<line>`     |
+
+- **A trace shows one test.** It keeps the requests and pages of the
+  red test only. Who changed what it read is in another test's
+  steps: log both sides, with the time and the test's title, and run
+  until it is red again.
+- **Only after one other test.** Green on its own, red after a
+  certain test, and red every time with `--workers=1` when that test
+  runs first. Tests of one worker share its memory (a module's
+  variables, a cache) and anything they leave on the shop.
+- **Order bisection** runs the red test after half of the tests that
+  run before it, keeps the half that turns it red, and halves again.
+  Always with one worker: with more, the two tests may run in two
+  workers, and the half that holds the culprit looks innocent.
