@@ -1,5 +1,6 @@
 import { test } from "@playwright/test";
 import { expect } from "../../api/expect.ts";
+import { ProductsApi, readProductList } from "../../api/products-api.ts";
 
 test.describe("the products API", { tag: "@SL-3" }, () => {
   test(
@@ -7,13 +8,13 @@ test.describe("the products API", { tag: "@SL-3" }, () => {
     { tag: "@smoke" },
     async ({ request }) => {
       // Act
-      const response = await request.get("/api/v1/products?search=Desk");
+      const response = await new ProductsApi(request).search("Desk");
 
       // Assert
       await expect(response).toHaveStatus(200);
-      const body = await response.json();
-      expect(body.total).toBe(3);
-      expect(body.products[0].name).toBe("Desk Clock");
+      const list = await readProductList(response);
+      expect(list.total).toBe(3);
+      expect(list.products[0].name).toBe("Desk Clock");
     },
   );
 });
