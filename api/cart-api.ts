@@ -14,12 +14,20 @@ const cartLineSchema = z.object({
 const cartSchema = z.object({
   lines: z.array(cartLineSchema),
   itemCount: z.number(),
+  price: z.object({ deliveryCents: z.number() }),
 });
 
 // The types the tests are checked with, made from the schemas, so the
 // two can never say different things
 export type CartLine = z.infer<typeof cartLineSchema>;
 export type Cart = z.infer<typeof cartSchema>;
+
+// The shop's settings a cart may hold its own value of (the services
+// only, SV-9). A setting left out keeps the shop's value.
+export type CartSettings = {
+  freeDeliveryFromCents?: number;
+  quoteDownload?: boolean;
+};
 
 // A file the test sends: its name, its type, and its bytes
 export type ListFile = { name: string; mimeType: string; buffer: Buffer };
@@ -65,6 +73,13 @@ export class CartApi {
     return this.request.post("/api/v1/cart/list", {
       multipart: { list },
     });
+  }
+
+  // Gives this cart its own value of a shop setting, which wins for this
+  // cart alone. The shop's own copy, which every other cart reads, stays
+  // as it is (the services only, SV-9).
+  async setOwnSettings(own: CartSettings) {
+    return this.request.put("/api/v1/cart/settings", { data: own });
   }
 
   // The cart as a PDF file: the answer's body is the file's bytes (the

@@ -35,6 +35,9 @@ no you find, so the author can fix them all at once.
 - [ ] It makes its own data and starts from a clean account: it needs
       no other test to run first, and cleans what it needs before it
       starts, never only after it ends (`docs/decisions/0002-test-data.md`).
+- [ ] It changes nothing shared: no shop setting, no feature flag. A
+      setting it relies on, it sets on something it owns, such as its
+      own cart (`docs/determinism.md`, "Shared things").
 - [ ] Any date or time it checks is one it chose, in a stubbed answer or
       on a clock it set; it never works out "today" from its own clock.
 
