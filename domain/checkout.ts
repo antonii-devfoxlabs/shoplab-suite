@@ -3,9 +3,20 @@ import { type OrderRequest } from "../api/orders-api.ts";
 // The shop's words for a checkout, kept in one place. The UI tests and
 // the API tests both read them, so a change to the address is one edit.
 
+// What a customer types into the checkout form. Every test of a worker
+// shares the address below, so no test may change it: readonly
+// (lesson 2.3.5).
+export type Address = {
+  readonly fullName: string;
+  readonly phone: string;
+  readonly addressLine: string;
+  readonly city: string;
+  readonly postcode: string;
+};
+
 // A delivery address of an invented customer: valid, and used only in
 // tests
-export const deliveryAddress = {
+export const deliveryAddress: Address = {
   fullName: "Ana Lopez",
   phone: "+44 20 7946 0000",
   addressLine: "1 Test Street",
