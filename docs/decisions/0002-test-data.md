@@ -56,6 +56,26 @@ allow.
   services, which you own, a sweep removes the carts nobody has saved
   for an hour (the services' README, "Old carts").
 
+### Time (lesson 2.4.5)
+
+- **Three clocks.** The test's (Node.js on the machine that runs it),
+  the browser's, and the shop's. Each has its own time zone, and only
+  the first two are the suite's to set.
+- **One time zone for the browser.** `playwright.config.ts` sets
+  `timezoneId` to Europe/Kyiv, so the pages show the same times on
+  every machine. It is not UTC on purpose: a page that forgot to turn
+  the shop's UTC time into the customer's would still look right in
+  UTC.
+- **No time the test did not choose.** A test checks a date or a time
+  only when it chose it: in an answer it stubbed, or on a clock it
+  set. It never works out "today" from its own clock to compare with
+  the shop.
+- **The shop's clock is not the suite's.** Freezing the browser's
+  clock does not move the shop's. A rule that runs on the shop's clock
+  (an order is Shipped after 10 minutes, SL-8) is tested where the
+  clock is an input: in the shop's own code, or in the services, where
+  a test sets the clock (`vi.setSystemTime`).
+
 ## Alternatives rejected
 
 - **One seeded account for every test that changes a customer.** It

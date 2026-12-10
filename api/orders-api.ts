@@ -17,6 +17,9 @@ export type OrderRequest = {
 const orderSchema = z.object({
   id: z.number(),
   status: z.string(),
+  // A moment in UTC, as 2026-12-10T05:08:22.098Z (/docs/database): the
+  // day it falls on depends on the time zone of whoever reads it
+  placedAt: z.iso.datetime(),
   canCancel: z.boolean(),
   deliveryMethod: z.string(),
   phone: z.string(),
