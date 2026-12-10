@@ -22,13 +22,10 @@ export type Report = (proposal: Proposal) => void;
 // The default: the test fails softly. It goes on with the healed element,
 // so its later checks still run, but its verdict is red, and the red says
 // what to change.
-export const failSoftly: Report = (proposal) => {
+export const failSoftly: Report = ({ written, healed, element }) => {
   expect
-    .soft(
-      proposal.written,
-      `Healed, not fixed. It found: ${proposal.element}`,
-    )
-    .toBe(proposal.healed);
+    .soft(healed, `Healed, not fixed. It found: ${element}`)
+    .toBe(written);
 };
 
 async function propose(
