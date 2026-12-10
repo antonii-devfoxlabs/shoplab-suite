@@ -16,7 +16,7 @@ These files are in the repository, so every copy has them:
 | Path                                       | What                                                                                               |
 | ------------------------------------------ | -------------------------------------------------------------------------------------------------- |
 | `tests/auth.setup.ts`                      | One shared customer, got in the chosen way, and saved (Module 7, 2.3.4)                            |
-| `tests/api/catalogue.spec.ts`              | The products API: search, with no browser (Modules 6, 8)                                           |
+| `tests/api/catalogue.spec.ts`              | The products API: search, with no browser (Modules 6, 8, 2.3.9)                                    |
 | `tests/api/cart.spec.ts`                   | The cart API: add, change, remove; out of stock (Modules 6, 8)                                     |
 | `tests/api/orders.spec.ts`                 | Orders API: place, read, cancel; the phone rule (Modules 6 to 8)                                   |
 | `tests/ui/catalogue.spec.ts`               | The catalogue; a shop that fails (Modules 2, 4, 5, 6, 8)                                           |
@@ -37,6 +37,7 @@ These files are in the repository, so every copy has them:
 | `api/accounts-api.ts`                      | The accounts API: sign up, sign in, sign out (lesson 2.3.9)                                        |
 | `api/cart-api.ts`                          | The cart API: its paths, a schema of the cart (lesson 2.2.9)                                       |
 | `api/orders-api.ts`                        | The orders API: its paths, a schema of an order (lesson 2.2.10)                                    |
+| `api/products-api.ts`                      | The products API: search, a schema of a list of products (2.3.9)                                   |
 | `api/api-error.ts`                         | The error every API answer may hold, read by a schema (2.2.9)                                      |
 | `api/expect.ts`                            | `expect` with `toHaveStatus`: a status check that quotes the shop's reason (2.3.8)                 |
 | `config/settings.ts`                       | Every setting, read in layers and checked once; the rest import it (2.3.7)                         |
