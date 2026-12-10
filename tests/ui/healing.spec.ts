@@ -4,13 +4,16 @@ import {
   bestMatch,
   fingerprintOf,
   firstThatFinds,
+  type Proposal,
 } from "../../helpers/healing.ts";
 
-// Tests of the suite's own healers (lesson 2.5.9), not of the shop. Each
-// test plays a new build: it changes the page in the browser, as a
-// developer's change would, then asks a healer to find the button again.
+// Tests of the suite's own healers (lessons 2.5.9 and 2.5.10), not of the
+// shop. Each test plays a new build: it changes the page in the browser,
+// as a developer's change would, then asks a healer to find the button
+// again. A heal would fail the test softly, so these tests collect its
+// proposal instead, and check it.
 test.describe("healing Add to Cart", () => {
-  test("a fallback finds it by its test id when its words change", async ({
+  test("a fallback finds it by its test id and proposes the change", async ({
     page,
     productPage,
     header,
@@ -22,14 +25,46 @@ test.describe("healing Add to Cart", () => {
     });
 
     // Act: the role and name first, as the strategy says, then the test id
-    const addToCart = await firstThatFinds([
-      page.getByRole("button", { name: "Add to Cart" }),
-      page.getByTestId("product-add-to-cart"),
-    ]);
+    const proposals: Proposal[] = [];
+    const addToCart = await firstThatFinds(
+      [
+        page.getByRole("button", { name: "Add to Cart" }),
+        page.getByTestId("product-add-to-cart"),
+      ],
+      (proposal) => proposals.push(proposal),
+    );
     await addToCart.click();
 
-    // Assert
+    // Assert: the right button, and a proposal a person can read
     await expect(header.cartCount).toHaveText("1");
+    expect(proposals).toEqual([
+      {
+        written: "getByRole('button', { name: 'Add to Cart' })",
+        healed: "getByTestId('product-add-to-cart')",
+        element: '- button "Add to Basket"',
+      },
+    ]);
+  });
+
+  test("a fallback proposes nothing when its first locator finds it", async ({
+    page,
+    productPage,
+  }) => {
+    // Arrange: today's build, nothing cut
+    await productPage.goto(cableOrganizer.id);
+
+    // Act
+    const proposals: Proposal[] = [];
+    await firstThatFinds(
+      [
+        page.getByRole("button", { name: "Add to Cart" }),
+        page.getByTestId("product-add-to-cart"),
+      ],
+      (proposal) => proposals.push(proposal),
+    );
+
+    // Assert
+    expect(proposals).toEqual([]);
   });
 
   test("matching finds it from three of its five facts", async ({
@@ -47,11 +82,21 @@ test.describe("healing Add to Cart", () => {
     });
 
     // Act
-    const addToCart = await bestMatch(page, remembered);
+    const proposals: Proposal[] = [];
+    const addToCart = await bestMatch(page, remembered, (proposal) =>
+      proposals.push(proposal),
+    );
     await addToCart.click();
 
     // Assert
     await expect(header.cartCount).toHaveText("1");
+    expect(proposals).toEqual([
+      {
+        written: "getByTestId('product-add-to-cart')",
+        healed: "getByTestId('product-buy')",
+        element: '- button "Add to Basket"',
+      },
+    ]);
   });
 
   test("matching refuses when two of the five facts are left", async ({

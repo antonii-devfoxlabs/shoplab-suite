@@ -55,6 +55,10 @@ no you find, so the author can fix them all at once.
       a helper that names its locale, what the page shows rather than
       where, and no time limit of its own (`docs/determinism.md`,
       "Drift").
+- [ ] It finds an element again only through the suite's healers, which
+      report every heal as a proposed change: no `try`/`catch` around a
+      locator, no heal that ends green (`docs/locator-strategy.md`, "A
+      heal is a proposed change").
 - [ ] It reaches each state it checks through the shop or a way in the
       developers built for tests. A state it cannot reach gets a request
       in `docs/testability.md`, not a detour (lesson 2.5.8).
