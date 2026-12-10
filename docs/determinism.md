@@ -90,3 +90,20 @@ does not, the test sorts the list by a key of its own before comparing.
 | A value a test makes up: the line      | The value, on every run                             | `--repeat-each=30`                                      | The `random` fixture: one seed per test, printed on a red, `SHOPLAB_SEED` to make again |
 | The order of a list: a shopping list's | The order the shop returns, where it promises none  | Return the list in another order (a database, a change) | Sort by a key of the test's own (`productId`), then compare                             |
 | The order of a list: search results    | Nothing: `/docs/api` promises `name-asc` by default | -                                                       | Checked as it comes: the order is part of the result                                    |
+
+## Drift
+
+Some inputs are the same on every run of one machine and differ from
+one machine to the next: they drift (lesson 2.5.5). A test that is
+green on the laptop that wrote it can be red on the next one, every
+time, with no change to the test or the shop.
+
+| Drifting input | What changes between machines                    | Turn the dial                                         | How this suite locks it                                                                  |
+| -------------- | ------------------------------------------------ | ----------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Locale         | How Node.js writes money and dates in a test     | `LANG=de_DE.UTF-8` on the command                     | `euros()` in `helpers/money.ts` names its locale; `locale` in `playwright.config.ts`     |
+| Viewport       | The window's width and height, and so the layout | `test.use({ viewport: { width: 375, height: 667 } })` | One window in the config (`Desktop Chrome`); a check on what the page shows at any width |
+| Machine speed  | How long each step takes                         | `docker update --cpus 0.02` on a service              | No time limit in a functional test; timeouts with room, in the config                    |
+
+A test that needs a layout or a speed checks it on purpose, in a test
+that names its window or its budget: not by chance, in a test about
+something else.

@@ -31,6 +31,7 @@ These files are in the repository, so every copy has them:
 | `tests/ui/cart.spec.ts`                    | The cart: badge, lines, a failed load (Modules 1, 4, 6, 8)                                         |
 | `tests/ui/cart-quantity.spec.ts`           | Changing a cart line's quantity (Modules 4, 5, 8)                                                  |
 | `tests/ui/header.spec.ts`                  | The header on the empty cart page (Module 8)                                                       |
+| `tests/ui/home.spec.ts`                    | The home page: the free-delivery line, written the same on any machine; its offers (2.5.5)         |
 | `tests/ui/sign-up.spec.ts`                 | Signing up a new customer with unique data (Modules 7, 8, 2.2.3)                                   |
 | `tests/ui/account.spec.ts`                 | Pages of the shared customer, who only reads (Modules 7, 8, 2.3.5)                                 |
 | `tests/ui/checkout.spec.ts`                | The checkout form, every required field; an order: cancel it, list it (7, 8, 2.2.3, 2.3.5)         |
@@ -59,6 +60,7 @@ These files are in the repository, so every copy has them:
 | `helpers/shared-customer.ts`               | The one door to the shared customer; it checks each test left it as found (2.3.5)                  |
 | `helpers/pdf-text.ts`                      | The text of a PDF file, for a test that checks a document (2.4.8)                                  |
 | `helpers/random.ts`                        | Random numbers from a seed: the same seed gives the same numbers (lesson 2.5.4)                    |
+| `helpers/money.ts`                         | Money as the shop writes it, the same on every machine: `euros(5000)` is €50.00 (lesson 2.5.5)     |
 | `fixtures/shop.ts`                         | Fixtures of the UI tests: the pages and customers files, merged (2.2.6)                            |
 | `fixtures/pages.ts`                        | Fixtures: the open catalogue, the pages, the header (Module 8, 2.2.1)                              |
 | `fixtures/customers.ts`                    | Fixtures: a new customer, signed in, on any request (lesson 2.2.6)                                 |

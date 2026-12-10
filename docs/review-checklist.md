@@ -47,6 +47,10 @@ no you find, so the author can fix them all at once.
 - [ ] Every random value it uses comes from the `random` fixture, and it
       checks a list's order only where the shop promises one
       (`docs/determinism.md`, "Randomness").
+- [ ] Nothing it checks depends on the machine: money and dates through
+      a helper that names its locale, what the page shows rather than
+      where, and no time limit of its own (`docs/determinism.md`,
+      "Drift").
 
 ## 5. Does it fit the suite?
 
