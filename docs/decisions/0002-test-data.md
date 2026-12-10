@@ -49,11 +49,12 @@ allow.
 - **After, only for what costs others while it exists.** Nothing the
   suite makes on ShopLab does: an open order or a cart line blocks no
   one. So no test cleans up at its end.
-- **What no test cleans is garbage.** On ShopLab on the web, nothing
-  can delete an account or an order, so the suite makes as little as it
-  can: the pool, and 2 sign-ups per local run. On the services, which
-  you own, a sweep removes carts no one has saved for an hour (the
-  services' README, "Old carts").
+- **What no test cleans is garbage.** On ShopLab on the web, no request
+  deletes an account or an order. The shop's own clear-out removes the
+  accounts nobody has used for a while (lesson 7.4), so the suite makes
+  as little as it can: the pool, and 2 sign-ups per local run. On the
+  services, which you own, a sweep removes the carts nobody has saved
+  for an hour (the services' README, "Old carts").
 
 ## Alternatives rejected
 
