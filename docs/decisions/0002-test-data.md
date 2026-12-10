@@ -95,6 +95,28 @@ allow.
   changes only where the gate sends (a mail server for tests) or which
   keys it uses (a CAPTCHA's test keys).
 
+### Files (lesson 2.4.8)
+
+- **A file is test data.** A test chooses every file it sends. A file
+  whose text is the point is made in the test from the test's own
+  lines (`shoppingList` in `tests/api/cart-files.spec.ts`). A file
+  whose bytes are the point, as another program saved them, is kept
+  in `test-data/`, and `.gitattributes` tells Git never to change it.
+  A large file, such as one over a limit, is made in memory
+  (`Buffer.alloc`) and never committed. No test reads a file from a
+  person's own folders.
+- **A download is checked by what it says.** That a file came, of the
+  right type and name, shows only that something was sent. The test
+  reads the file (`pdfText` in `helpers/pdf-text.ts` for a PDF) and
+  checks the values it chose: the lines and the total.
+- **A generated document is never compared byte for byte here.** It
+  carries the moment it was made, so no two downloads are the same
+  file. Where the whole file matters, the test that compares it sets
+  the moment itself: the services' quote unit test does.
+- **A file a test saves goes to its own folder**,
+  `test.info().outputPath()`, or into the report with
+  `test.info().attach()`. Workers never share a path.
+
 ## Alternatives rejected
 
 - **One seeded account for every test that changes a customer.** It

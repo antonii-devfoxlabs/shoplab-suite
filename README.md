@@ -20,6 +20,7 @@ These files are in the repository, so every copy has them:
 | `tests/api/cart.spec.ts`                   | The cart API: add, change, remove; out of stock (Modules 6, 8)                                     |
 | `tests/api/orders.spec.ts`                 | Orders API: place, read, cancel; the phone rule (Modules 6 to 8)                                   |
 | `tests/api/sign-in-code.spec.ts`           | Signing in with a code sent by email; the services only (lesson 2.4.7)                             |
+| `tests/api/cart-files.spec.ts`             | A shopping list uploaded, a quote downloaded and read (the services, 2.4.8)                        |
 | `tests/ui/catalogue.spec.ts`               | The catalogue; a shop that fails (Modules 2, 4, 5, 6, 8)                                           |
 | `tests/ui/product-page.spec.ts`            | The product page: badge, cart, new tab (Modules 5, 8)                                              |
 | `tests/ui/cart.spec.ts`                    | The cart: badge, lines, a failed load (Modules 1, 4, 6, 8)                                         |
@@ -50,12 +51,14 @@ These files are in the repository, so every copy has them:
 | `helpers/cart.ts`                          | Shared steps, named in the report: put a product in the cart (Module 8, 2.3.8)                     |
 | `helpers/sign-in.ts`                       | The ways to get the shared customer, and the one place that picks one (2.3.4)                      |
 | `helpers/shared-customer.ts`               | The one door to the shared customer; it checks each test left it as found (2.3.5)                  |
+| `helpers/pdf-text.ts`                      | The text of a PDF file, for a test that checks a document (2.4.8)                                  |
 | `fixtures/shop.ts`                         | Fixtures of the UI tests: the pages and customers files, merged (2.2.6)                            |
 | `fixtures/pages.ts`                        | Fixtures: the open catalogue, the pages, the header (Module 8, 2.2.1)                              |
 | `fixtures/customers.ts`                    | Fixtures: a new customer, signed in, on any request (lesson 2.2.6)                                 |
 | `domain/checkout.ts`                       | The shop's words for a checkout: an address, an order builder (2.2.1, 2.3.2)                       |
 | `domain/products.ts`                       | The products the tests use, each by name (lesson 2.3.2)                                            |
 | `domain/orders.ts`                         | Domain actions: placing an order in one call, a named step (2.3.3, 2.3.8)                          |
+| `test-data/`                               | Files kept byte for byte, as another program saved them (2.4.8)                                    |
 | `docs/checkout-map.md`                     | The checkout flow, its controls' locators (Modules 3, 4)                                           |
 | `docs/locator-strategy.md`                 | Finding elements and acting on them (Module 4)                                                     |
 | `docs/review-checklist.md`                 | What to check before a change goes in (Module 8)                                                   |

@@ -1,0 +1,3 @@
+# The files in test-data are test data byte for byte, line ends
+# included: Git stores them as they are and never converts them
+test-data/** -text
