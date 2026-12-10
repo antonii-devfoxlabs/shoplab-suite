@@ -84,13 +84,13 @@ These files are in the repository, so every copy has them:
 | `docs/determinism.md`                      | What can change a test's result, and how the suite locks each source (lesson 2.5.1)                |
 | `docs/testability.md`                      | Ways in: what the suite asks of the shop's developers, and has (lesson 2.5.8)                      |
 | `docs/stability-audit.md`                  | The whole suite against a stable-test checklist: every dial, every file, each finding (2.5.10)     |
-| `docs/flakiness.md`                        | Flaky tests: the flake rate, how to measure it, what flakiness costs (2.6.1)                       |
+| `docs/flakiness.md`                        | Flaky tests: the flake rate, what they cost, how to detect them (2.6.1, 2.6.2)                     |
 | `scripts/record-runs.ts`                   | `npm run record-runs -- 10`: ten runs of the suite, kept in `run-history/` (2.6.1)                 |
 | `scripts/flake-rate.ts`                    | `npm run flake-rate`: the run history, each red test and its count (2.6.1)                         |
 | `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                                            |
 | `docs/level-1-checklist.md`                | The whole suite against Level 1's promise (Module 10)                                              |
 | `pull_request_template.md`                 | What every pull request says before its review (Module 10)                                         |
-| `.github/workflows/tests.yml`              | Runs the suite on GitHub on every push, and every night (Module 10)                                |
+| `.github/workflows/tests.yml`              | The suite on GitHub: every push, every night; a burn-in of each pull request (M10, 2.6.2)          |
 | `playwright.config.ts`                     | Shop address, deadlines, no retries, evidence, report (Modules 9, 10)                              |
 | `.env.example`                             | The names of the settings, with no values (Module 7)                                               |
 | `package.json`                             | The packages the suite needs, at fixed versions                                                    |
@@ -202,6 +202,11 @@ any order.
 On GitHub the smoke set runs first, and the whole suite only after it
 passes. The workflow also runs every night at 02:30 UTC, and by hand
 from the **Run workflow** button on the **Actions** tab (lesson 10.6).
+There a red test gets one retry on the same commit, and a test that
+passes only on it is reported `flaky` and still fails the run
+(`--fail-on-flaky-tests`). On a pull request the `burn-in` job runs
+every test the pull request adds or changes ten times
+(`docs/flakiness.md`, "Detecting", lesson 2.6.2).
 Once a module, and before you call the suite done, read the whole
 suite against `docs/level-1-checklist.md` (lesson 10.7).
 

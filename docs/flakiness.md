@@ -48,3 +48,31 @@ Each red run that had no real defect in it costs the team:
 Write it down a week at a time: red runs with no defect × (minutes to
 look + minutes to wait for a second run). The trust has no number; the
 minutes make the case for fixing the flakes first.
+
+## Detecting: more runs of the same code, aimed
+
+A history of whole runs finds a flaky test slowly: most of each run
+goes to tests that are always green. Three ways get more runs of one
+version of the code, aimed where a flake is likely:
+
+- **Repeat runs**: many runs of the few tests you suspect, not a few
+  runs of all of them. `npx playwright test <file> --repeat-each=30`.
+  To see a test that is red one run in N with a chance of 95%, repeat
+  it about 3 × N times.
+- **Burn-in**: before a pull request is merged, every test it adds or
+  changes runs ten times. On GitHub the `burn-in` job does it. On your
+  computer, name the branch you will merge into:
+  `npx playwright test --repeat-each=10 --only-changed=upstream/main`.
+  Without that ref, `--only-changed` takes only the changes you have
+  not committed: on a clean branch it runs nothing and passes.
+- **The passed-on-retry flag**: on GitHub every run gives a red test
+  one retry, on the same commit. A test that is red, then green, is
+  reported `flaky`, and `--fail-on-flaky-tests` keeps the run red. Read
+  the flaky tests in the report; never let the retry's green close the
+  red.
+
+Repeats run side by side in one run, so a test that shares something
+with other tests also meets its own copies: a repeat run finds a flaky
+test, and `npm run record-runs` measures its rate. A green burn-in is
+not a zero rate: ten greens leave room for one red in three, on that
+machine, at that hour.
