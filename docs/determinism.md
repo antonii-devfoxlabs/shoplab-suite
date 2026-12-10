@@ -24,3 +24,23 @@ answer comes within the check's timeout, 5 seconds here; past it the
 test is red. When a dial flips a test that was locked, that range has
 been passed: find out why the shop got slower, and do not raise the
 timeout to hide it.
+
+## Shared things
+
+Some of what a test reads has one copy for everyone who uses the same
+shop: every test of this run, every other run against it, other teams'
+suites, and people testing by hand. No fixture of this suite cleans
+it, and anyone may change it while a run goes on (lesson 2.5.2).
+
+Ask two questions of anything a test reads: who else reads it, and who
+else can change it. If anyone else can change it, the test either sets
+its own value on something it owns, or reads the value as it is now.
+No test changes a shared copy, not even to put it back after.
+
+| Shared thing                           | One copy for                   | Who else can change it                     | How this suite locks it                                                                                                    |
+| -------------------------------------- | ------------------------------ | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| A shop setting: the free-delivery line | Every cart in the shop         | Another suite, a person, the shop's team   | Each test sets the line on its own cart (`setOwnSettings`); no test changes the shop's copy                                |
+| A feature flag: the quote              | Every cart in the shop         | The same                                   | The same: each side of the flag is tested on a cart that sets it                                                           |
+| A cache                                | Everyone who reads through it  | Nobody directly: it keeps an older copy    | The tests read the API, which the shop sends with `max-age=0`; no test reads back through a cache what it has just changed |
+| The shop itself: build, services       | Every run pointed at it        | A deploy, a restart, the team that owns it | Your own copy of the services on your computer; CI tests build 1.0 and skips what needs the services                       |
+| The account pool                       | Every run that names that pool | Another run with the same pool name        | One pool per person or machine (`SHOPLAB_ACCOUNT_POOL`); CI has its own                                                    |

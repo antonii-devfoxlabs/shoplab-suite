@@ -98,8 +98,12 @@ test.describe("files: a shopping list and a quote", () => {
     "the quote lists each line and the total",
     { tag: "@SV-8" },
     async ({ request }) => {
-      // Arrange
+      // Arrange: the quote switched on for this cart, whatever the shop's
+      // flag says, and two lines in the cart
       const cartApi = new CartApi(request);
+      await expect(
+        await cartApi.setOwnSettings({ quoteDownload: true }),
+      ).toHaveStatus(200);
       const list = shoppingList([
         [deskMat, 3],
         [cableOrganizer, 4],
