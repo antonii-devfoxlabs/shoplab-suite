@@ -133,4 +133,26 @@ signature names. Then each tool answers one question:
 - **Order bisection** runs the red test after half of the tests that
   run before it, keeps the half that turns it red, and halves again.
   Always with one worker: with more, the two tests may run in two
-  workers, and the half that holds the culprit looks innocent.
+  workers, and the half that holds the polluter looks innocent.
+
+## Diagnosing: speed
+
+Two signatures are about speed. Turn one dial at a time, as for any
+signature, and record a history with it and one without it.
+
+| Signature                 | Dial                      | How                                                             |
+| ------------------------- | ------------------------- | --------------------------------------------------------------- |
+| Only under load           | Many tests at once        | `--repeat-each=<N> --workers=<several times your cores>`        |
+| Only on a slow network    | Every request of the page | `Network.emulateNetworkConditions` with a `latency`, in a probe |
+| Only when one answer lags | One request of the page   | `page.route` that waits before `route.continue()`, in a probe   |
+
+- **Stress first, then throttle.** Load changes many things at once
+  (the browser, the runner, the shop). If load does not move the red,
+  slow the network; if a slow network moves it, aim the delay at one
+  request to find which one.
+- **A throttle slows everything.** A latency on every request also
+  slows the page load, so tests with ordinary timeouts go red too.
+  A delay on one answer turns red only the tests that wait for it
+  with too little time.
+- **Probes are never committed.** Put the `beforeEach` in the file
+  for the diagnosis, then `git restore` it.
