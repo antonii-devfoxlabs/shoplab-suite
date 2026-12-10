@@ -217,3 +217,58 @@ A retry is fair only where it cannot turn a red verdict green:
 - **Re-run a job only when no test gave a verdict.** A red test is
   read, and a flaky one is counted with `npm run record-runs`. Never
   re-run a job until its tests are green.
+
+## Quarantine: out of the verdict, not out of sight
+
+A flaky test that cannot be repaired today keeps every pull request's
+run red: with `--fail-on-flaky-tests` one red is enough, and
+no retry is there to hide it. **Quarantine** takes it out of the run's
+verdict and keeps it running where its owner can read it:
+
+- **It still runs.** The `quarantine` job runs every quarantined test
+  ten times on every pipeline run. A red there never turns the run red
+  (`continue-on-error`), and the job's report keeps it.
+- **It has an owner**: one person, by name, who repairs it. Not a team.
+- **It has an issue**: what is known so far, its history, its
+  signature if one was found.
+- **It has a date**: the day it leaves the quarantine, at most 14 days
+  ahead. Repaired by then, or deleted.
+
+A test is in quarantine when it has the tag `@quarantine` and three
+annotations, written beside its title:
+
+```ts
+test(
+  "a page of five products holds five products",
+  {
+    tag: "@quarantine",
+    annotation: [
+      { type: "owner", description: "Lena" },
+      { type: "issue", description: "<the issue's address>" },
+      { type: "until", description: "2026-12-24" },
+    ],
+  },
+  async ({ request, random }) => {
+```
+
+`npm run quarantine` checks every one, and `npm run check` and the
+pipeline run it. It is red when a test has no owner, no issue or no
+date, when its date has passed or is more than 14 days away, when a
+smoke test is quarantined, or when more than three tests are.
+
+| Step                   | Who                         | What                                                             |
+| ---------------------- | --------------------------- | ---------------------------------------------------------------- |
+| A test turns out flaky | Whoever reads the red first | Repair it today if you can (Repairing, above)                    |
+| It cannot wait a day   | The same person             | Quarantine it: owner, issue, date, in one pull request           |
+| Every pipeline run     | The `quarantine` job        | Ten runs of it, in the job's report                              |
+| Before the date        | The owner                   | Repair it, prove it with its dial on, remove the tag             |
+| The date has passed    | `npm run quarantine`        | Red on every run, the nightly one too, until it leaves           |
+| No repair is possible  | The owner                   | Delete it, and open an issue for the check that is now not there |
+
+- **Never quarantine a red that is the shop's.** A test that is red in
+  every run since a change of the shop found a defect: report it
+  (`docs/bug-report.md`). Quarantine is for a verdict that varies.
+- **A new date is a new pull request**, with a reason in the issue, and
+  only once. A test that needs a third date is deleted.
+- **`test.skip` is not a quarantine.** A skipped test never runs, so
+  nothing measures it, and nothing says when it should come back.

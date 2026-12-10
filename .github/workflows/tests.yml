@@ -44,14 +44,22 @@ jobs:
       - name: Check the code
         run: npm run check:code
 
+      - name: Check the quarantine
+        # Every quarantined test names its owner, its issue and the date
+        # it leaves by. A date that has passed turns this step red, so
+        # the nightly run holds the deadline even on a quiet week (2.6.8)
+        run: npm run quarantine
+
       - name: Run the tests
         # One retry, and --fail-on-flaky-tests: a test that passes only on
         # its retry still fails the run. The retry is a free second run of
         # the same commit, and the report names the test "flaky" instead
-        # of "failed", so the run detects flakes and hides none (2.6.2)
+        # of "failed", so the run detects flakes and hides none (2.6.2).
+        # The quarantined tests run in their own job, below (2.6.8)
         run: >-
           npx playwright test --forbid-only
           --retries=1 --fail-on-flaky-tests
+          --grep-invert @quarantine
         env:
           # Empty unless the repository sets it to yes: then the tests
           # that sign up a customer run here too
@@ -106,9 +114,11 @@ jobs:
       - name: Run each changed test ten times
         # The test files the pull request changed, and those that import a
         # file it changed. With none, nothing runs and the step passes
+        # A quarantined test runs in the quarantine job instead
         run: >-
           npx playwright test --repeat-each=10
           --only-changed=origin/${{ github.base_ref || 'main' }}
+          --grep-invert @quarantine
         env:
           SHOPLAB_ALLOW_SIGN_UP: ${{ vars.SHOPLAB_ALLOW_SIGN_UP }}
           SHOPLAB_ACCOUNT_POOL: ${{ vars.SHOPLAB_ACCOUNT_POOL }}
@@ -119,5 +129,45 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: burn-in-report
+          path: playwright-report/
+          retention-days: 30
+
+  quarantine:
+    # The quarantined tests, ten times each, on every run: their owners
+    # get a fresh history to read. A red here never turns the run red;
+    # the job shows it, and the report keeps it (2.6.8)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    steps:
+      - name: Get the suite's code
+        uses: actions/checkout@v7
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install the packages
+        run: npm ci
+
+      - name: Install the browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Run the quarantined tests ten times
+        # With none in quarantine, nothing runs and the step passes
+        run: >-
+          npx playwright test --grep @quarantine --repeat-each=10
+          --pass-with-no-tests
+        env:
+          SHOPLAB_ALLOW_SIGN_UP: ${{ vars.SHOPLAB_ALLOW_SIGN_UP }}
+          SHOPLAB_ACCOUNT_POOL: ${{ vars.SHOPLAB_ACCOUNT_POOL }}
+          SHOPLAB_ACCOUNT_POOL_PASSWORD: ${{ secrets.SHOPLAB_ACCOUNT_POOL_PASSWORD }}
+
+      - name: Keep the report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: quarantine-report
           path: playwright-report/
           retention-days: 30
