@@ -1,4 +1,5 @@
 import { type APIRequestContext } from "@playwright/test";
+import { AccountsApi } from "../api/accounts-api.ts";
 import { expect } from "../api/expect.ts";
 import { settings } from "../config/settings.ts";
 import { signUpCustomer } from "./customers.ts";
@@ -37,9 +38,7 @@ export function anAccount(
           "SHOPLAB_CUSTOMER_PASSWORD is empty; see .env.example",
         );
       }
-      const signIn = await request.post("/api/v1/auth/sign-in", {
-        data: { email, password },
-      });
+      const signIn = await new AccountsApi(request).signIn(email, password);
       await expect(signIn).toHaveStatus(200);
     },
   };
