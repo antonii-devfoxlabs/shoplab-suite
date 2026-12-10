@@ -9,6 +9,8 @@ const listedProductSchema = z.object({
   name: z.string(),
 });
 
+export type ListedProduct = z.infer<typeof listedProductSchema>;
+
 // A page of products, and how many match on all pages together
 const productListSchema = z.object({
   products: z.array(listedProductSchema),
