@@ -20,6 +20,11 @@
       {
         "property": "pause",
         "message": "A pause waits for a person. Remove it before you commit."
+      },
+      {
+        "object": "Math",
+        "property": "random",
+        "message": "Take random numbers from the random fixture, so a seed can make them again."
       }
     ],
     "no-restricted-globals": [
