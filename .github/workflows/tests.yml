@@ -41,8 +41,15 @@ jobs:
           SHOPLAB_ACCOUNT_POOL: ${{ vars.SHOPLAB_ACCOUNT_POOL }}
           SHOPLAB_ACCOUNT_POOL_PASSWORD: ${{ secrets.SHOPLAB_ACCOUNT_POOL_PASSWORD }}
 
-      - name: Check the code and run the tests
-        run: npm run check
+      - name: Check the code
+        run: npm run check:code
+
+      - name: Run the tests
+        # One retry, and --fail-on-flaky-tests: a test that passes only on
+        # its retry still fails the run. The retry is a free second run of
+        # the same commit, and the report names the test "flaky" instead
+        # of "failed", so the run detects flakes and hides none (2.6.2)
+        run: npx playwright test --forbid-only --retries=1 --fail-on-flaky-tests
         env:
           # Empty unless the repository sets it to yes: then the tests
           # that sign up a customer run here too
@@ -59,5 +66,51 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: playwright-report
+          path: playwright-report/
+          retention-days: 30
+
+  burn-in:
+    # Before a pull request is merged, every test it adds or changes runs
+    # ten times, side by side. One red in the ten keeps a flaky test out
+    # of main (2.6.2). The Run workflow button burns in a branch against
+    # main the same way
+    if: ${{ github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Get the suite's code, with the branch it merges into
+        uses: actions/checkout@v7
+        with:
+          # The whole history: a checkout of one commit has no
+          # origin/main to compare with, and --only-changed stops
+          fetch-depth: 0
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install the packages
+        run: npm ci
+
+      - name: Install the browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Run each changed test ten times
+        # The test files the pull request changed, and those that import a
+        # file it changed. With none, nothing runs and the step passes
+        run: >-
+          npx playwright test --repeat-each=10
+          --only-changed=origin/${{ github.base_ref || 'main' }}
+        env:
+          SHOPLAB_ALLOW_SIGN_UP: ${{ vars.SHOPLAB_ALLOW_SIGN_UP }}
+          SHOPLAB_ACCOUNT_POOL: ${{ vars.SHOPLAB_ACCOUNT_POOL }}
+          SHOPLAB_ACCOUNT_POOL_PASSWORD: ${{ secrets.SHOPLAB_ACCOUNT_POOL_PASSWORD }}
+
+      - name: Keep the report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: burn-in-report
           path: playwright-report/
           retention-days: 30
