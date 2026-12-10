@@ -4,7 +4,7 @@ import { settings } from "../config/settings.ts";
 import { expect } from "./expect.ts";
 
 // One email in Mailpit's list: the fields the suite reads. The snippet
-// is the start of the email's text, up to 250 characters.
+// is the start of the email's text.
 const inboxSchema = z.object({
   messages: z.array(z.object({ Subject: z.string(), Snippet: z.string() })),
 });
