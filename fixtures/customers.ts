@@ -31,12 +31,14 @@ export const test = base.extend<CustomerFixtures>({
     // customer when there is no pool
     const account = await signInOwnCustomer(customerRequest, "customer");
 
-    await use({ ...account, request: customerRequest });
-
-    // Teardown: the worker's next test gets this account again, so
-    // leave it with an empty cart and no open orders
+    // Clean before, not after: an earlier test, or a run that stopped
+    // half-way, may have left a cart line or an open order here. A
+    // teardown never runs when its worker is killed, so each test makes
+    // its own start (lesson 2.4.4)
     await placeWhatIsLeftInTheCart(customerRequest);
     await cancelOpenOrders(customerRequest);
+
+    await use({ ...account, request: customerRequest });
   },
 });
 

@@ -32,8 +32,9 @@ no you find, so the author can fix them all at once.
       a test id, found inside its part. No place in a list, such as
       `first()`, and no generated class name.
 - [ ] It waits for a condition, never for a fixed time.
-- [ ] It makes its own data, needs no other test to run first, and cleans
-      up what it leaves in the shop.
+- [ ] It makes its own data and its own start: it needs no other test to
+      run first, and cleans what it needs before it starts, never only
+      after it ends (`docs/decisions/0002-test-data.md`).
 
 ## 5. Does it fit the suite?
 

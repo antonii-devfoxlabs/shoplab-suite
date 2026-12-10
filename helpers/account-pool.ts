@@ -29,7 +29,7 @@ function poolAccount(name: string): PoolAccount {
 }
 
 // The account of one role that belongs to one worker. workerNumber is
-// the worker's parallelIndex: from 0 up to the number of workers less 1.
+// the worker's parallelIndex: from 0 up to the number of workers minus 1.
 export function workerAccount(workerNumber: number, role: Role) {
   return poolAccount(`worker-${workerNumber}.${role}`);
 }
