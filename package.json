@@ -9,6 +9,7 @@
     "seed-accounts": "node scripts/seed-accounts.ts",
     "record-runs": "node scripts/record-runs.ts",
     "flake-rate": "node scripts/flake-rate.ts",
+    "find-polluter": "node scripts/find-polluter.ts",
     "lint": "oxlint",
     "format": "prettier --write .",
     "check:code": "tsc --noEmit && oxlint && prettier --check .",

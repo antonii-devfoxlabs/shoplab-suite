@@ -87,6 +87,7 @@ These files are in the repository, so every copy has them:
 | `docs/flakiness.md`                        | Flaky tests: the flake rate, what they cost, how to detect them (2.6.1, 2.6.2)                     |
 | `scripts/record-runs.ts`                   | `npm run record-runs -- 10`: ten runs of the suite, kept in `run-history/` (2.6.1)                 |
 | `scripts/flake-rate.ts`                    | `npm run flake-rate`: the run history, each red test and its count (2.6.1)                         |
+| `scripts/find-polluter.ts`                 | `npm run find-polluter -- <file>:<line>`: what turns it red (2.6.4)                                |
 | `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                                            |
 | `docs/level-1-checklist.md`                | The whole suite against Level 1's promise (Module 10)                                              |
 | `pull_request_template.md`                 | What every pull request says before its review (Module 10)                                         |
@@ -225,7 +226,8 @@ like it.
 - `scripts/`: commands you run by hand, never in a run:
   `npm run seed-accounts`, for a pool that CI uses (lesson 2.4.3);
   `npm run record-runs` and `npm run flake-rate`, to measure flaky
-  tests (lesson 2.6.1).
+  tests (lesson 2.6.1); `npm run find-polluter`, to find the test
+  that turns another red (lesson 2.6.4).
 - `pages/`, `components/`, `api/`, `helpers/`, `fixtures/`: the code
   the tests share. No test file goes there, and their code never
   imports a test.
