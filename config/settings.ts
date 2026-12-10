@@ -20,6 +20,14 @@ const settingsSchema = z.strictObject({
     .regex(/^[a-z0-9-]+$/, "Use small letters, digits and -, as ana-k7")
     .optional(),
   SHOPLAB_ACCOUNT_POOL_PASSWORD: z.string().optional(),
+  // The inbox of a mail server for tests, where the shop's emails land.
+  // Only a test environment has one (lesson 2.4.7).
+  SHOPLAB_MAILBOX_URL: z
+    .url({
+      protocol: /^https?$/,
+      error: "Give the inbox's whole address, with http:// or https://",
+    })
+    .optional(),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;

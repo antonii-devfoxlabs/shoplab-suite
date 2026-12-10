@@ -76,6 +76,25 @@ allow.
   clock is an input: in the shop's own code, or in the services, where
   a test sets the clock (`vi.setSystemTime`).
 
+### Gates (lesson 2.4.7)
+
+- **Around the gate, not through it.** A gate is a step that checks a
+  person, not a program: an emailed or texted code, an authenticator's
+  code, a CAPTCHA, a sign-in at another company. Each gate is tested
+  once, through the door its makers give testers. Every other test
+  starts past it.
+- **Email lands in a mail server for tests.** In the services that is
+  Mailpit (`SHOPLAB_MAILBOX_URL`). A test reads only the email it
+  caused: it sends to an address of its own and waits for that email
+  (`codeSentTo` in `api/mailbox-api.ts`).
+- **A test checks what the email lets a person do.** The code is used
+  to sign in. An email that arrived, with the right subject, proves
+  nothing about the code inside it.
+- **No back doors.** The shop has no code that always works and no
+  switch that turns a gate off in production. A test environment
+  changes only where the gate sends (a mail server for tests) or which
+  keys it uses (a CAPTCHA's test keys).
+
 ## Alternatives rejected
 
 - **One seeded account for every test that changes a customer.** It
