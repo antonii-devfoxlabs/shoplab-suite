@@ -184,3 +184,36 @@ worker, a skip at certain hours.
 - **Only the shop's documents set a time budget.** A test checks
   what the shop promises. A promise about speed belongs in a speed
   check, against the requirement that makes it.
+
+## Retrying: to detect, never to pass
+
+A retry runs a red test again with its dial turned down. Playwright
+throws away the worker of a failed test and runs the retry in a new
+one, where no earlier test ran; the `random` fixture takes a new seed;
+the test's neighbours have finished. So the retry passes, and the
+cause stays where it was.
+
+| Signature                 | What the retry changes           | Hidden by one retry, here |
+| ------------------------- | -------------------------------- | ------------------------- |
+| Only after one other test | A new worker, where it never ran | Every time                |
+| Only in parallel          | Its neighbours have finished     | In 3 runs of 3            |
+| None: a random pick       | A new seed                       | 7 reds of 10              |
+| Only at midnight          | A few seconds: still that date   | Never                     |
+
+A retry is fair only where it cannot turn a red verdict green:
+
+| Retry                               | Fair when                                              |
+| ----------------------------------- | ------------------------------------------------------ |
+| `--retries=1 --fail-on-flaky-tests` | Always: the run stays red, and the report says `flaky` |
+| Re-run a job of the pipeline        | It failed before any test ran: checkout, install       |
+| Send a request again (`maxRetries`) | The connection dropped before the shop answered        |
+
+- **No `retries` in `playwright.config.ts`.** A retry that turns a run
+  green hides the cause, and it hides a real defect that comes and
+  goes: with one search in three failing, `retries: 2` leaves a run
+  red about once in 27 runs. A customer meets it in every third search.
+- **A real red costs a wait per try.** A check that times out after
+  5 seconds, retried twice, is red after three timeouts, not one.
+- **Re-run a job only when no test gave a verdict.** A red test is
+  read, and a flaky one is counted with `npm run record-runs`. Never
+  re-run a job until its tests are green.
