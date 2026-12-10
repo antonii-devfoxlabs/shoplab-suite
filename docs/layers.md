@@ -195,8 +195,8 @@ singleton: one object that many tests share (lesson 2.3.5). It is safe
 only while nobody changes it.
 
 - **Shared only when no test changes it.** The products in
-  `domain/products.ts` are `readonly`, so `tsc` refuses a test that
-  changes one. The ways in `helpers/sign-in.ts` hold no data at all.
+  `domain/products.ts` and the address in `domain/checkout.ts` are
+  `readonly`, so `tsc` refuses a test that changes one. The ways in `helpers/sign-in.ts` hold no data at all.
 - **The shared customer has one door.** A test file that starts as
   the shared customer calls `startAsTheSharedCustomer()` from
   `helpers/shared-customer.ts`, never `test.use({ storageState })`
