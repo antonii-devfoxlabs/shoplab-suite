@@ -79,6 +79,9 @@ jobs:
     if: >-
       github.event_name == 'pull_request' ||
       github.event_name == 'workflow_dispatch'
+    # Only after the test job is green: ten copies of a branch that is
+    # already red are minutes spent for nothing
+    needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

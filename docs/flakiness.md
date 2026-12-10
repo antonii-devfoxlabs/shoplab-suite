@@ -60,8 +60,9 @@ version of the code, aimed where a flake is likely:
   To see a test that is red one run in N with a chance of 95%, repeat
   it about 3 × N times.
 - **Burn-in**: before a pull request is merged, every test it adds or
-  changes runs ten times. On GitHub the `burn-in` job does it. On your
-  computer, name the branch you will merge into:
+  changes runs ten times. On GitHub the `burn-in` job does it, after
+  the test job is green. On your computer, name the branch you will
+  merge into:
   `npx playwright test --repeat-each=10 --only-changed=upstream/main`.
   Without that ref, `--only-changed` takes only the changes you have
   not committed: on a clean branch it runs nothing and passes.
