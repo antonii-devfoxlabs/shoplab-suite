@@ -77,3 +77,36 @@ with other tests also meets its own copies: a repeat run finds a flaky
 test, and `npm run record-runs` measures its rate. A green burn-in is
 not a zero rate: ten greens leave room for one red in three, on that
 machine, at that hour.
+
+## Diagnosing: from a signature to a cause
+
+A red says that a test failed, not why. Where and when it goes red
+says much more. That pattern is the test's **signature**: a condition
+that every red run had and some green run did not. A condition that
+every run had, red or green, says nothing.
+
+| Signature                          | The hidden input it points at                     | Confirm it with                        |
+| ---------------------------------- | ------------------------------------------------- | -------------------------------------- |
+| Only in parallel                   | Concurrency: something tests share                | `--workers=1`                          |
+| Only in the pipeline               | Environment: zone, locale, speed, a fresh machine | The pipeline's setting on your machine |
+| Only on the first run              | Something an earlier run leaves behind            | Delete it, run twice                   |
+| Only at midnight                   | Time: two clocks on two dates                     | `TZ=` a zone already on the next date  |
+| None: anywhere, about one run in N | Data chosen at random                             | `SHOPLAB_SEED=<a red run's seed>`      |
+
+How to confirm one:
+
+- Record two histories of the same code, one condition apart:
+  `npm run record-runs -- 10 <file>`, then the same with the one
+  condition changed (`--workers=1`, or `TZ=…` in front). Read both
+  with `npm run flake-rate`.
+- The signature holds when the reds follow the condition: there with
+  it, gone without it. If the reds stay either way, look elsewhere.
+- Ten green runs without the condition count only for a test that
+  was red often with it. For a rarer red, run about 3 × N times
+  (Detecting, above).
+- The pipeline is always a first run on a fresh machine, in UTC, at
+  its own hour. To bring "only in the pipeline" home, set the one
+  condition the pipeline has and your machine has not.
+
+A signature names the kind of cause. The line that causes it comes
+next: a trace, a log, or one change at a time.
