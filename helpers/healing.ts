@@ -81,13 +81,13 @@ export async function bestMatch(
   const best = Math.max(...scored.map((element) => element.kept.length));
   if (best <= 2) {
     throw new Error(
-      `No element kept more than 2 of the 5 facts; the best kept ${best}`,
+      `No element kept 3 of the 5 facts; the best kept ${best}`,
     );
   }
   const winners = scored.filter((element) => element.kept.length === best);
   if (winners.length > 1) {
     throw new Error(
-      `${winners.length} elements kept ${best} of the 5 facts: too close to choose`,
+      `${winners.length} elements tie, each with ${best} of the 5 facts`,
     );
   }
   const [winner] = winners;
