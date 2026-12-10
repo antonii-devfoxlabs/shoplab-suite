@@ -1,4 +1,5 @@
 import { test, expect } from "../../fixtures/customers.ts";
+import { AccountsApi } from "../../api/accounts-api.ts";
 import { readError } from "../../api/api-error.ts";
 import { CartApi } from "../../api/cart-api.ts";
 import { OrdersApi, readOrder, readOrders } from "../../api/orders-api.ts";
@@ -24,12 +25,11 @@ test.describe("the orders API", { tag: "@SL-8" }, () => {
     customer,
   }) => {
     // Arrange
-    await customer.request.post("/api/v1/auth/sign-out");
+    const accountsApi = new AccountsApi(customer.request);
+    await accountsApi.signOut();
 
     // Act
-    const signIn = await customer.request.post("/api/v1/auth/sign-in", {
-      data: { email: customer.email, password: customerPassword },
-    });
+    const signIn = await accountsApi.signIn(customer.email, customerPassword);
 
     // Assert
     await expect(signIn).toHaveStatus(200);
@@ -208,9 +208,10 @@ test.describe("what the orders API refuses", { tag: "@SL-8" }, () => {
     // Assert
     await expect(response).toHaveStatus(404);
     expect((await readError(response)).code).toBe("not_found");
-    const signIn = await request.post("/api/v1/auth/sign-in", {
-      data: { email, password: customerPassword },
-    });
+    const signIn = await new AccountsApi(request).signIn(
+      email,
+      customerPassword,
+    );
     await expect(signIn).toHaveStatus(200);
     const read = await ordersApi.read(order.id);
     await expect(read).toHaveStatus(200);
