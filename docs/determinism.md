@@ -136,7 +136,7 @@ What it checks does.
 A check is over-specified when it asks for more than the shop
 promises, in its requirements or its API documentation. The extra is
 incidental detail: a value that is true today, which nobody promised
-and the test did not choose. For each check, ask which promise it
+and the test did not set up itself. For each check, ask which promise it
 reads. Then ask two questions: does a harmless change leave it green,
 and does a broken promise turn it red?
 
@@ -146,3 +146,8 @@ and does a broken promise turn it red?
 | Which product comes first             | A new product that sorts first   | The promised order, whatever the names: `toSorted`            | `tests/api/catalogue.spec.ts`                               |
 | Every field of an answer              | A new field                      | Only the fields the test reads: a schema that passes the rest | `api/*-api.ts`                                              |
 | An order nobody promised              | The same lines in another order  | Sort by a key of the test's own (lesson 2.5.4)                | `tests/api/cart-files.spec.ts`                              |
+
+The same extra can move in two ways. When a dial moves it from run to
+run, the check is flaky (the cart lines of lesson 2.5.4). When the
+shop's own harmless change moves it, the check is brittle. Either way,
+the cure is the same: check the promise.

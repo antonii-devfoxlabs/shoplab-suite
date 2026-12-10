@@ -75,15 +75,16 @@ test.describe("the product cards", { tag: "@SL-3" }, () => {
 });
 
 test.describe("the search", { tag: "@SL-3" }, () => {
-  test("searching for Desk shows the three desk products", async ({
+  test("searching for Desk shows only products with Desk in the name", async ({
     catalogue,
   }) => {
     // Act
     await catalogue.search("Desk");
 
-    // Assert
-    await expect(catalogue.products).toHaveCount(3);
-    await expect(catalogue.product("Desk Clock")).toBeVisible();
+    // Assert: a Desk product is there, and Baker's Twine, first in the
+    // whole catalogue, is gone. Not how many (lesson 2.5.7).
+    await expect(catalogue.product("Desk Mat")).toBeVisible();
+    await expect(catalogue.product("Baker's Twine")).toHaveCount(0);
   });
 
   test("searching for Teapot shows no products", async ({
@@ -112,8 +113,9 @@ test.describe("the search", { tag: "@SL-3" }, () => {
     await catalogue.searchBox.pressSequentially("Desk");
     await catalogue.searchButton.click();
 
-    // Assert
-    await expect(catalogue.products).toHaveCount(3);
+    // Assert: the second search's result, and no trace of the first
+    await expect(catalogue.product("Desk Mat")).toBeVisible();
+    await expect(page.getByText("No products match")).toHaveCount(0);
   });
 });
 
