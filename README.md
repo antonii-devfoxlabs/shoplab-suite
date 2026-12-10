@@ -34,6 +34,7 @@ These files are in the repository, so every copy has them:
 | `pages/sign-up-page.ts`                    | The sign-up page: its form and Create Account (lesson 2.2.3)                                       |
 | `components/site-header.ts`                | The header: its links and the cart badge (Module 8)                                                |
 | `components/cart-table.ts`                 | The cart table: each product's row and its actions (Module 8)                                      |
+| `api/accounts-api.ts`                      | The accounts API: sign up, sign in, sign out (lesson 2.3.9)                                        |
 | `api/cart-api.ts`                          | The cart API: its paths, a schema of the cart (lesson 2.2.9)                                       |
 | `api/orders-api.ts`                        | The orders API: its paths, a schema of an order (lesson 2.2.10)                                    |
 | `api/api-error.ts`                         | The error every API answer may hold, read by a schema (2.2.9)                                      |
@@ -54,7 +55,7 @@ These files are in the repository, so every copy has them:
 | `docs/checkout-map.md`                     | The checkout flow, its controls' locators (Modules 3, 4)                                           |
 | `docs/locator-strategy.md`                 | Finding elements and acting on them (Module 4)                                                     |
 | `docs/review-checklist.md`                 | What to check before a change goes in (Module 8)                                                   |
-| `docs/layers.md`                           | Layers, kinds, clients, fixtures, test data, domain actions, sharing, settings, reds (2.2.1–2.3.8) |
+| `docs/layers.md`                           | Layers, kinds, clients, fixtures, test data, domain actions, sharing, settings, reds (2.2.1–2.3.9) |
 | `docs/decisions/0001-test-architecture.md` | Why this architecture, and the ones it rejected (lesson 2.2.11)                                    |
 | `docs/patterns.md`                         | Problems in the test code, and the pattern for each (lesson 2.3.1)                                 |
 | `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                                            |

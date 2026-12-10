@@ -280,13 +280,34 @@ questions without the code (lesson 2.3.8):
   report is kept on CI as an artifact (lesson 10.4): the sign-up's
   password stays out of it.
 
+## Changing shared code: small steps under a green run
+
+A change to the code the tests share changes how they work, never what
+they check (lesson 2.3.9). It is made in small steps, and the suite is
+green after each one:
+
+- **Start green.** Run `npm run check` first. A red that was there
+  before you started mixes with the reds your change makes.
+- **One move per step, one commit per step.** Add the new code beside
+  the old. Move the callers to it, one file at a time. Remove the old
+  code when `git grep` finds no caller left.
+- **Three checks after every step.** `npm run check:code`; the tests
+  that run the changed code, with the settings that make them run it;
+  and `npx playwright test --list`, whose last line still counts the
+  same tests.
+- **See every moved check go red once.** Break what it checks, read
+  the red, and put it back.
+- **A red step is undone, not debugged.** `git restore .` takes the
+  files back to the last green commit. Then take a smaller step.
+- **A refactoring step changes no expected value.** A check that must
+  change is a change of what the suite tests: its own commit, after the
+  refactoring.
+
 ## Where the suite does not follow it yet
 
-- The sign-up, sign-in and product search requests are still sent by
-  the tests and helpers themselves: `tests/api/orders.spec.ts`,
-  `tests/api/catalogue.spec.ts`, `helpers/sign-in.ts` and
-  `helpers/customers.ts`. Give a part of the API its client when you
-  next change a test that uses it.
+- The product search request is still sent by the test itself:
+  `tests/api/catalogue.spec.ts`. Give a part of the API its client when
+  you next change a test that uses it.
 - Several UI tests (account, cart, catalogue, header, cart quantity)
   still find a few of the page's parts and texts themselves. Move a
   part into its page's client when you next change the test.
