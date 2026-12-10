@@ -267,8 +267,43 @@ smoke test is quarantined, or when more than three tests are.
 
 - **Never quarantine a red that is the shop's.** A test that is red in
   every run since a change of the shop found a defect: report it
-  (`docs/bug-report.md`). Quarantine is for a verdict that varies.
+  (`docs/bug-report.md`). So did a test whose red varies because the
+  shop races ("A flaky product", below). Quarantine is for a test
+  whose own input varies.
 - **A new date is a new pull request**, with a reason in the issue, and
   only once. A test that needs a third date is deleted.
 - **`test.skip` is not a quarantine.** A skipped test never runs, so
   nothing measures it, and nothing says when it should come back.
+
+## A flaky product: a race in the shop
+
+Not every flaky red is the test's fault. A **race** is the shop's:
+two things happen at once, the shop does not decide their order, and
+the result depends on which one comes first. A test that does what
+two customers, or two tabs, may do at once sees the race in some
+runs and not in others. Its history looks like any flaky test's.
+
+Ask three questions before you repair anything:
+
+| Question                                        | When the answer is yes                             |
+| ----------------------------------------------- | -------------------------------------------------- |
+| Is every input the test makes fixed?            | Own data, own cart, a seed, no clock: not the test |
+| Could a customer do the same, at the same time? | Two tabs, a second click, a slow network           |
+| Did the shop break a promise it made?           | It answered 201 for both, and kept one             |
+
+Three yeses: the flaky red is the shop's, a real bug.
+
+- **Report it** as `docs/bug-report.md` says, with "How often" from a
+  history: the race shows in some runs only, and the report says so.
+- **Keep the test as it is.** It is the only check that sees the race.
+  Making it send the requests one after the other turns it green on a
+  shop that still loses a product.
+- **Never quarantine it.** The race reaches customers whatever the
+  test does; a quarantine only stops the suite from saying so.
+- **The repair is the shop's**, and proven like any repair: ten runs
+  of the same test before it and after it. In `shoplab-services` the
+  cart's requests now take turns (`services/cart/src/cart-turns.ts`).
+
+Example: `tests/api/cart-at-once.spec.ts`, against the services. Red
+in 7 of 10 runs of the API tests before the cart's repair, 0 of 10
+after it, on 10 December 2026.

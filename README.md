@@ -84,7 +84,7 @@ These files are in the repository, so every copy has them:
 | `docs/determinism.md`                      | What can change a test's result, and how the suite locks each source (lesson 2.5.1)                |
 | `docs/testability.md`                      | Ways in: what the suite asks of the shop's developers, and has (lesson 2.5.8)                      |
 | `docs/stability-audit.md`                  | The whole suite against a stable-test checklist: every dial, every file, each finding (2.5.10)     |
-| `docs/flakiness.md`                        | Flaky tests: measure, detect, diagnose, repair, retry, quarantine (2.6.1–2.6.8)                    |
+| `docs/flakiness.md`                        | Flaky tests: measure, detect, diagnose, repair, retry, quarantine, races in the shop (2.6.1–2.6.9) |
 | `scripts/record-runs.ts`                   | `npm run record-runs -- 10`: ten runs of the suite, kept in `run-history/` (2.6.1)                 |
 | `scripts/flake-rate.ts`                    | `npm run flake-rate`: the run history, each red test and its count (2.6.1)                         |
 | `scripts/find-polluter.ts`                 | `npm run find-polluter -- <file>:<line>`: what turns it red (2.6.4)                                |
