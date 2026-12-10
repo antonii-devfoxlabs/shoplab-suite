@@ -4,8 +4,9 @@
 // number is one edit.
 
 // A product of build 1.0's catalogue: its number, and its name as the
-// pages and the API show it
-export type Product = { id: number; name: string };
+// pages and the API show it. Every test of a worker shares these
+// objects, so no test may change them: readonly (lesson 2.3.5).
+export type Product = { readonly id: number; readonly name: string };
 
 // In stock: the product most tests put in a cart
 export const deskMat: Product = { id: 11, name: "Desk Mat" };

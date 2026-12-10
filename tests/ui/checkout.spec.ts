@@ -81,4 +81,15 @@ test.describe("an order", { tag: "@SL-8" }, () => {
     await expect(orderPage.status).toHaveText("Cancelled");
     await expect(orderPage.cancelOrderButton).toHaveCount(0);
   });
+
+  test("is on the list of orders", async ({ customer, page }) => {
+    // Arrange: an order of the test's own customer, placed through the API
+    const order = await placeAnOrder(customer.request, deskMat);
+
+    // Act
+    await page.goto("/orders");
+
+    // Assert
+    await expect(page.getByTestId(`orders-order-${order.id}`)).toBeVisible();
+  });
 });

@@ -1,9 +1,12 @@
 import { test, expect } from "@playwright/test";
 import { skipSignUpOnCiUnlessAllowed } from "../../helpers/customers.ts";
+import { startAsTheSharedCustomer } from "../../helpers/shared-customer.ts";
 import { aNewCustomer, chooseSignInWay } from "../../helpers/sign-in.ts";
 
-// Every test in this file starts signed in as the shared customer
-test.use({ storageState: "playwright/.auth/customer.json" });
+// Every test in this file starts signed in as the shared customer, and
+// only reads. A test that changes a customer goes where each test gets
+// its own: the customer fixture.
+startAsTheSharedCustomer();
 
 // These checks know the new invented customer: Ana Lopez, with no
 // orders. When the setup takes another way, they are skipped.
