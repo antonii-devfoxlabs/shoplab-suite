@@ -21,6 +21,6 @@ test.describe("sorting a category", { tag: "@SL-3" }, () => {
     const sorted = (await readProductList(answer)).products;
     const byNumber = (first: { id: number }, second: { id: number }) =>
       first.id - second.id;
-    expect(sorted.sort(byNumber)).toEqual(stationery.sort(byNumber));
+    expect(sorted.toSorted(byNumber)).toEqual(stationery.toSorted(byNumber));
   });
 });
