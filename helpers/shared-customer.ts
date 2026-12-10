@@ -22,8 +22,8 @@ async function countOrders(request: APIRequestContext) {
 export function startAsTheSharedCustomer() {
   test.use({ storageState: sharedCustomerFile });
 
-  // A worker runs one test at a time, so this count is always the
-  // count of the test it is running
+  // A worker runs one test at a time, so this holds the count taken
+  // when its test started. Tests in other workers can still add orders
   let ordersBefore = 0;
 
   test.beforeEach(async ({ page }) => {
