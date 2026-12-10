@@ -296,8 +296,8 @@ green after each one:
   code when `git grep` finds no caller left.
 - **Three checks after every step.** `npm run check:code`; the tests
   that run the changed code, with the settings that make them run it;
-  and `npx playwright test --list`, whose last line still counts the
-  same tests.
+  and the counts: `npx playwright test --list`, and the same with
+  `--grep @smoke`, whose last lines still count the same tests.
 - **See every moved check go red once.** Break what it checks, read
   the red, and put it back.
 - **A red step is undone, not debugged.** `git restore .` takes the
