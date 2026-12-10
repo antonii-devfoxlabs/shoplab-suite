@@ -208,6 +208,30 @@ only while nobody changes it.
 - **When readers start to read something new** (the cart, the name),
   the door checks that too.
 
+## What a test writes out
+
+Some repeats are right where they are (lesson 2.3.6). Don't Repeat
+Yourself (DRY) holds for how a test does its work; the parts a test is
+about stay Descriptive And Meaningful Phrases (DAMP), written in the
+test, even when ten tests repeat them.
+
+- **The values a check expects are written in the test**, as the
+  story or the shop's page states them: `productName: "Desk Mat"`,
+  `"€89.97"`. Each one is the test's own statement of the rule, made
+  apart from the code that keeps it.
+- **An expected value never comes from what it checks.** Not read
+  from the shop or a page, not taken from the shop's code, not worked
+  out with arithmetic or a format string. A check that takes its
+  value from the thing it checks agrees with it, right or wrong.
+- **What a test only uses has a name, written once**: `deskMat` in
+  the Arrange, `anOrder()`, `placeAnOrder()`, the page clients.
+- **A table of cases holds written values too.** `requiredFields` in
+  `tests/ui/checkout.spec.ts` lists each message as the shop shows it.
+  A loop that only walks the table adds no logic.
+- **When a rule of the shop changes, its tests change with the
+  code.** That second edit is the test agreeing to the new rule, and
+  the review sees it.
+
 ## Where the suite does not follow it yet
 
 - `helpers/sign-in.ts` and `helpers/customers.ts` read settings from
