@@ -25,14 +25,14 @@
 Each kind of data comes from one place. Two questions choose it: does
 a test change it, and what does it cost to make?
 
-| Data                      | Where it comes from                                           | Why                                             |
-| ------------------------- | ------------------------------------------------------------- | ----------------------------------------------- |
-| Products and categories   | Seeded: the shop's own catalogue                              | No test changes them, and no request makes one  |
-| The shared customer       | Seeded: by the setup, once per run, or an account in `.env`   | Its tests only read (lesson 2.3.5)              |
-| A customer a test changes | Created on the fly: the `customer` fixture                    | Each test needs its own, and a sign-up is quick |
-| The same, with a pool     | Seeded once: the worker's account, by `npm run seed-accounts` | No other test uses it at the same time (2.4.3)  |
-| Carts and orders          | Created on the fly, by the test                               | The test changes them                           |
-| The signed-in browser     | A snapshot: the setup's `storageState` file                   | One sign-in for the run, not one per test       |
+| Data                      | Where it comes from                                         | Why                                             |
+| ------------------------- | ----------------------------------------------------------- | ----------------------------------------------- |
+| Products and categories   | Seeded: the shop's own catalogue                            | No test changes them, and no request makes one  |
+| The shared customer       | Seeded: by the setup, once per run, or an account in `.env` | Its tests only read (lesson 2.3.5)              |
+| A customer a test changes | Created on the fly: the `customer` fixture                  | Each test needs its own, and a sign-up is quick |
+| The same, with a pool     | Seeded: the worker's account, by the run's seed step        | No other test uses it at the same time (2.4.3)  |
+| Carts and orders          | Created on the fly, by the test                             | The test changes them                           |
+| The signed-in browser     | A snapshot: the setup's `storageState` file                 | One sign-in for the run, not one per test       |
 
 No test data is written straight into a store's tables. When the suite
 seeds data or takes a snapshot, it makes the data through the

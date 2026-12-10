@@ -32,9 +32,16 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   projects: [
+    // First the account pool for this run's workers, then the shared
+    // customer, which signs in to the pool's shared account
+    {
+      name: "seed",
+      testMatch: "seed.setup.ts",
+    },
     {
       name: "setup",
       testMatch: "auth.setup.ts",
+      dependencies: ["seed"],
     },
     {
       name: "chromium",
