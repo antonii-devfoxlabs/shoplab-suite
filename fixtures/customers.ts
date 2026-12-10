@@ -33,8 +33,8 @@ export const test = base.extend<CustomerFixtures>({
 
     // Clean before, not after: an earlier test, or a run that stopped
     // half-way, may have left a cart line or an open order here. A
-    // teardown never runs when its worker is killed, so each test makes
-    // its own start (lesson 2.4.4)
+    // teardown never runs when its worker is killed, so each test
+    // starts from a clean account (lesson 2.4.4)
     await placeWhatIsLeftInTheCart(customerRequest);
     await cancelOpenOrders(customerRequest);
 

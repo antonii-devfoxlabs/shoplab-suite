@@ -237,7 +237,7 @@ worker accounts of its own, so a run needs no sign-up.
 - **The fixture cleans before the test, not after it**: it places what
   is left in the cart and cancels every open order, then hands the
   account over. A teardown never runs when its worker is killed, so
-  each test makes its own start (lesson 2.4.4).
+  each test starts from a clean account (lesson 2.4.4).
 - **A test that needs a new account signs one up**, pool or not, and
   stays skipped on CI: the sign-up test, and "a new customer has no
   orders yet".
