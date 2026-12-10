@@ -38,6 +38,8 @@ jobs:
         run: npm run smoke
         env:
           SHOPLAB_ALLOW_SIGN_UP: ${{ vars.SHOPLAB_ALLOW_SIGN_UP }}
+          SHOPLAB_ACCOUNT_POOL: ${{ vars.SHOPLAB_ACCOUNT_POOL }}
+          SHOPLAB_ACCOUNT_POOL_PASSWORD: ${{ secrets.SHOPLAB_ACCOUNT_POOL_PASSWORD }}
 
       - name: Check the code and run the tests
         run: npm run check
@@ -45,6 +47,11 @@ jobs:
           # Empty unless the repository sets it to yes: then the tests
           # that sign up a customer run here too
           SHOPLAB_ALLOW_SIGN_UP: ${{ vars.SHOPLAB_ALLOW_SIGN_UP }}
+          # The account pool, when the repository names one: then the
+          # tests that need a customer of their own sign in to the
+          # pool's accounts, and run here without a sign-up
+          SHOPLAB_ACCOUNT_POOL: ${{ vars.SHOPLAB_ACCOUNT_POOL }}
+          SHOPLAB_ACCOUNT_POOL_PASSWORD: ${{ secrets.SHOPLAB_ACCOUNT_POOL_PASSWORD }}
 
       - name: Keep the report
         # Also after a red step: a red run is when you need it most

@@ -16,6 +16,7 @@
     "components",
     "helpers",
     "fixtures",
-    "domain"
+    "domain",
+    "scripts"
   ]
 }

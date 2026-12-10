@@ -177,19 +177,20 @@ the order's schema.
 ## Ways to get the shared customer
 
 The setup gets the customer the signed-in tests start as in one of
-three ways, each a small object of the same shape in
+four ways, each a small object of the same shape in
 `helpers/sign-in.ts`: a strategy (lesson 2.3.4).
 
 - **Picked once.** `chooseSignInWay()` reads the settings and hands
   back one way: a guest when `SHOPLAB_ACCOUNTS` is `none` (the
   services), an account from the settings when
-  `SHOPLAB_CUSTOMER_EMAIL` is set, and a new invented customer
+  `SHOPLAB_CUSTOMER_EMAIL` is set, the pool's shared account when
+  `SHOPLAB_ACCOUNT_POOL` is set, and a new invented customer
   otherwise. Nothing else reads those settings.
 - **Called, never asked.** The setup calls `way.signIn(request)` and
   does not branch on which way it got. Its title names the way.
 - **A test that needs one kind of customer says so.** The account
   tests check Ana Lopez with no orders, so they skip unless the way is
-  `aNewCustomer`.
+  `aNewCustomer` or `thePoolsSharedAccount`.
 - **A new way is one new object** and one line in `chooseSignInWay()`;
   the setup does not change.
 
@@ -208,10 +209,37 @@ only while nobody changes it.
   itself. The door counts the customer's orders before and after each
   test, and fails a test that changed them.
 - **A test that changes a customer gets its own**: the `customer`
-  fixture, a new customer for each test. Placing, cancelling and
-  filling a cart are all changes.
+  fixture. Placing, cancelling and filling a cart are all changes.
+  Without a pool it signs up a new customer for each test. With one,
+  it signs in to the worker's own account (below).
 - **When readers start to read something new** (the cart, the name),
   the door checks that too.
+
+## One account per worker
+
+The account pool (`helpers/account-pool.ts`, lesson 2.4.3) gives each
+worker accounts of its own, so a run needs no sign-up.
+
+- **Seeded once, through the API.** `npm run seed-accounts -- <workers>`
+  signs up the shared account and, for each worker, one account per
+  role (`customer`, `second-customer`). It signs up only the accounts
+  that are missing.
+- **Named by the pool, the worker and the role**:
+  `<pool>.worker-<n>.<role>@example.com`. The pool's name keeps your
+  accounts apart from every other pool on the same shop.
+- **The worker's number is `parallelIndex`**: from 0 up to the number
+  of workers less 1, kept by a worker that replaces one after a failed
+  test. `workerIndex` counts every worker the run starts, the setup's
+  among them, so it runs past the pool.
+- **A test checks only what it made.** An account a worker reuses
+  holds the orders of earlier tests, so a test counts before and after,
+  or reads its own order by id, and never expects an empty list.
+- **The fixture leaves the account ready for the next test**: an
+  empty cart and no open orders. It places what a test left in the
+  cart and cancels every open order.
+- **A test that needs a new account signs one up**, pool or not, and
+  stays skipped on CI: the sign-up test, and "a new customer has no
+  orders yet".
 
 ## What a test writes out
 

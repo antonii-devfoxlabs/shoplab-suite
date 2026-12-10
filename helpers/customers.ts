@@ -1,8 +1,16 @@
 import { test, type APIRequestContext } from "@playwright/test";
 import { AccountsApi } from "../api/accounts-api.ts";
+import { CartApi, readCart } from "../api/cart-api.ts";
 import { expect } from "../api/expect.ts";
 import { OrdersApi, readOrders } from "../api/orders-api.ts";
 import { runsOnCi, settings } from "../config/settings.ts";
+import { anOrder } from "../domain/checkout.ts";
+import {
+  hasAccountPool,
+  workerAccount,
+  type PoolAccount,
+  type Role,
+} from "./account-pool.ts";
 
 // The password of every customer the suite signs up. A test that signs
 // in again reads it from here, so the copies always stay the same.
@@ -38,6 +46,56 @@ export async function signUpCustomer(request: APIRequestContext) {
     const response = await new AccountsApi(request).signUp(customer);
     await expect(response).toHaveStatus(201);
     return customer.email;
+  });
+}
+
+// Signs in to an account that is already on the shop
+export async function signInTo(
+  request: APIRequestContext,
+  account: PoolAccount,
+) {
+  await test.step(`sign in to ${account.email}`, async () => {
+    const response = await new AccountsApi(request).signIn(
+      account.email,
+      account.password,
+    );
+    if (response.status() === 401) {
+      throw new Error(
+        `${account.email} cannot sign in: the pool has no such account. ` +
+          `Make the missing ones: npm run seed-accounts -- <workers>`,
+      );
+    }
+    await expect(response).toHaveStatus(200);
+  });
+}
+
+// A customer no other test uses while this test runs, signed in on the
+// request: this worker's account for the role when there is a pool,
+// and a new invented customer when there is none
+export async function signInOwnCustomer(
+  request: APIRequestContext,
+  role: Role,
+): Promise<PoolAccount> {
+  if (!hasAccountPool) {
+    const email = await signUpCustomer(request);
+    return { email, password: customerPassword };
+  }
+  const account = workerAccount(test.info().parallelIndex, role);
+  await signInTo(request, account);
+  return account;
+}
+
+// Leaves the signed-in customer's cart empty. An order takes every
+// line out of the cart at once, whatever the test left there, so what
+// is left is placed as an order here, and cancelOpenOrders cancels it.
+export async function placeWhatIsLeftInTheCart(request: APIRequestContext) {
+  await test.step("place what the test left in the cart", async () => {
+    const response = await new CartApi(request).read();
+    await expect(response).toHaveStatus(200);
+    if ((await readCart(response)).lines.length > 0) {
+      const placed = await new OrdersApi(request).place(anOrder().build());
+      await expect(placed).toHaveStatus(201);
+    }
   });
 }
 

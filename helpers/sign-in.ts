@@ -2,7 +2,8 @@ import { type APIRequestContext } from "@playwright/test";
 import { AccountsApi } from "../api/accounts-api.ts";
 import { expect } from "../api/expect.ts";
 import { settings } from "../config/settings.ts";
-import { signUpCustomer } from "./customers.ts";
+import { hasAccountPool, sharedAccount } from "./account-pool.ts";
+import { signInTo, signUpCustomer } from "./customers.ts";
 
 // The ways to get the shared customer, who is signed in at the start
 // of every signed-in test. Each way is one small object of the same
@@ -53,6 +54,15 @@ export const aNewCustomer: SignInWay = {
   },
 };
 
+// The pool's shared account, signed up once by npm run seed-accounts:
+// Ana Lopez, with no orders, like the new invented customer
+export const thePoolsSharedAccount: SignInWay = {
+  name: "the pool's shared account",
+  async signIn(request) {
+    await signInTo(request, sharedAccount());
+  },
+};
+
 // The one place that picks the way, from the settings
 export function chooseSignInWay(): SignInWay {
   if (settings.SHOPLAB_ACCOUNTS === "none") {
@@ -61,6 +71,9 @@ export function chooseSignInWay(): SignInWay {
   const email = settings.SHOPLAB_CUSTOMER_EMAIL;
   if (email) {
     return anAccount(email, settings.SHOPLAB_CUSTOMER_PASSWORD);
+  }
+  if (hasAccountPool) {
+    return thePoolsSharedAccount;
   }
   return aNewCustomer;
 }

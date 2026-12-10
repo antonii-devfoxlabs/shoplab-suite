@@ -1,17 +1,22 @@
 import { test, expect } from "../../fixtures/customers.ts";
 import { AccountsApi } from "../../api/accounts-api.ts";
 import { readError } from "../../api/api-error.ts";
-import { CartApi } from "../../api/cart-api.ts";
 import { OrdersApi, readOrder, readOrders } from "../../api/orders-api.ts";
 import { anOrder, type DeliveryMethod } from "../../domain/checkout.ts";
 import { placeAnOrder } from "../../domain/orders.ts";
 import { deskMat } from "../../domain/products.ts";
 import { addToCart } from "../../helpers/cart.ts";
-import { customerPassword, signUpCustomer } from "../../helpers/customers.ts";
+import {
+  signInOwnCustomer,
+  signUpCustomer,
+} from "../../helpers/customers.ts";
 
 test.describe("the orders API", { tag: "@SL-8" }, () => {
-  test("a new customer has no orders yet", async ({ customer }) => {
-    const ordersApi = new OrdersApi(customer.request);
+  test("a new customer has no orders yet", async ({ request }) => {
+    // Arrange: only a new customer has no orders, so this test signs one
+    // up even when there is an account pool
+    await signUpCustomer(request);
+    const ordersApi = new OrdersApi(request);
 
     // Act
     const response = await ordersApi.list();
@@ -29,7 +34,10 @@ test.describe("the orders API", { tag: "@SL-8" }, () => {
     await accountsApi.signOut();
 
     // Act
-    const signIn = await accountsApi.signIn(customer.email, customerPassword);
+    const signIn = await accountsApi.signIn(
+      customer.email,
+      customer.password,
+    );
 
     // Assert
     await expect(signIn).toHaveStatus(200);
@@ -116,9 +124,11 @@ test.describe("the phone rule at checkout", { tag: "@SL-7" }, () => {
     test(`refuses ${phoneCase.why}: "${phoneCase.phone}"`, async ({
       customer,
     }) => {
-      // Arrange
+      // Arrange: the account may hold orders of earlier tests, so count
+      // them first
       const ordersApi = new OrdersApi(customer.request);
-      const itemId = await addToCart(customer.request, deskMat);
+      const ordersBefore = await readOrders(await ordersApi.list());
+      await addToCart(customer.request, deskMat);
 
       // Act
       const placed = await ordersApi.place(
@@ -132,11 +142,7 @@ test.describe("the phone rule at checkout", { tag: "@SL-7" }, () => {
       expect(error.fields).toEqual({ phone: expect.any(String) });
       const orders = await ordersApi.list();
       await expect(orders).toHaveStatus(200);
-      expect(await readOrders(orders)).toEqual([]);
-
-      // Clean up
-      const removed = await new CartApi(customer.request).remove(itemId);
-      await expect(removed).toHaveStatus(200);
+      expect(await readOrders(orders)).toHaveLength(ordersBefore.length);
     });
   }
 });
@@ -170,7 +176,7 @@ test.describe("the address at checkout", { tag: "@SL-7" }, () => {
     }) => {
       // Arrange
       const ordersApi = new OrdersApi(customer.request);
-      const itemId = await addToCart(customer.request, deskMat);
+      await addToCart(customer.request, deskMat);
 
       // Act
       const placed = await ordersApi.place(
@@ -186,21 +192,18 @@ test.describe("the address at checkout", { tag: "@SL-7" }, () => {
         city: "City is required",
         postcode: "Postcode is required",
       });
-
-      // Clean up
-      const removed = await new CartApi(customer.request).remove(itemId);
-      await expect(removed).toHaveStatus(200);
     });
   }
 });
 
 test.describe("what the orders API refuses", { tag: "@SL-8" }, () => {
   test("another customer cannot cancel the order", async ({ request }) => {
-    // Arrange: Ana places an order, then a second customer signs up
+    // Arrange: two accounts with two roles. Ana places an order, then
+    // the second customer signs in on the same request
     const ordersApi = new OrdersApi(request);
-    const email = await signUpCustomer(request);
+    const ana = await signInOwnCustomer(request, "customer");
     const order = await placeAnOrder(request, deskMat);
-    await signUpCustomer(request);
+    await signInOwnCustomer(request, "second-customer");
 
     // Act
     const response = await ordersApi.cancel(order.id);
@@ -209,8 +212,8 @@ test.describe("what the orders API refuses", { tag: "@SL-8" }, () => {
     await expect(response).toHaveStatus(404);
     expect((await readError(response)).code).toBe("not_found");
     const signIn = await new AccountsApi(request).signIn(
-      email,
-      customerPassword,
+      ana.email,
+      ana.password,
     );
     await expect(signIn).toHaveStatus(200);
     const read = await ordersApi.read(order.id);
