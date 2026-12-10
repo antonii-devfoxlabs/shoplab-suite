@@ -78,6 +78,9 @@ The suite's choices for its API clients (lessons 2.2.9 and 2.2.10):
   passes. The types come from the schemas (`z.infer`), so the two
   never disagree. What the suite sends is a type alone: the compiler
   checks the code that builds it.
+- **Every request goes through a client.** The accounts, cart, orders
+  and products APIs each have one, so no test or helper writes a path
+  of the API itself (lesson 2.3.9).
 
 ## Screenplay: tried on a branch, not used here
 
@@ -305,9 +308,6 @@ green after each one:
 
 ## Where the suite does not follow it yet
 
-- The product search request is still sent by the test itself:
-  `tests/api/catalogue.spec.ts`. Give a part of the API its client when
-  you next change a test that uses it.
 - Several UI tests (account, cart, catalogue, header, cart quantity)
   still find a few of the page's parts and texts themselves. Move a
   part into its page's client when you next change the test.
