@@ -92,4 +92,30 @@ test.describe("an order", { tag: "@SL-8" }, () => {
     // Assert
     await expect(page.getByTestId(`orders-order-${order.id}`)).toBeVisible();
   });
+
+  test("shows when it was placed, in the customer's time zone", async ({
+    customer,
+    page,
+  }) => {
+    // Arrange: an order, and a time the test chooses for it. The shop
+    // keeps times in UTC; 22:30 on 30 November in UTC is already
+    // 1 December in Kyiv, the suite's time zone (playwright.config.ts)
+    const order = await placeAnOrder(customer.request, deskMat);
+    await page.route("**/api/v1/orders", async (route) => {
+      const response = await route.fetch();
+      const body = await response.json();
+      for (const listed of body.orders) {
+        listed.placedAt = "2026-11-30T22:30:00.000Z";
+      }
+      await route.fulfill({ response, json: body });
+    });
+
+    // Act
+    await page.goto("/orders");
+
+    // Assert
+    await expect(page.getByTestId(`orders-order-${order.id}`)).toContainText(
+      "1 Dec 2026, 00:30",
+    );
+  });
 });

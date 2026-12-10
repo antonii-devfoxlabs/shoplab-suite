@@ -19,6 +19,11 @@ export default defineConfig({
     // otherwise (config/settings.ts)
     baseURL: settings.SHOPLAB_URL,
     locale: "en-US",
+    // One time zone on every machine, so a page shows the same times on a
+    // laptop and on CI. Not UTC: the shop keeps its times in UTC, and a
+    // page that forgot to turn them into local time would still look
+    // right in UTC (lesson 2.4.5)
+    timezoneId: "Europe/Kyiv",
     actionTimeout: 10_000,
     navigationTimeout: 15_000,
     // Keep evidence of failed tests only: a screenshot of the last page
