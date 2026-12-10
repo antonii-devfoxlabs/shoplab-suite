@@ -22,6 +22,7 @@ const orderSchema = z.object({
   placedAt: z.iso.datetime(),
   canCancel: z.boolean(),
   deliveryMethod: z.string(),
+  fullName: z.string(),
   phone: z.string(),
   addressLine: z.string().nullable(),
   lines: z.array(

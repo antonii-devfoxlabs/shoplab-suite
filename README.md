@@ -21,6 +21,7 @@ These files are in the repository, so every copy has them:
 | `tests/api/orders.spec.ts`                 | Orders API: place, read, cancel; the phone rule (Modules 6 to 8)                                   |
 | `tests/api/sign-in-code.spec.ts`           | Signing in with a code sent by email; the services only (lesson 2.4.7)                             |
 | `tests/api/cart-files.spec.ts`             | A shopping list uploaded, a quote downloaded and read (the services, 2.4.8)                        |
+| `tests/api/delivery-names.spec.ts`         | The name on an order, kept as typed, in four invented shapes (lesson 2.4.9)                        |
 | `tests/ui/catalogue.spec.ts`               | The catalogue; a shop that fails (Modules 2, 4, 5, 6, 8)                                           |
 | `tests/ui/product-page.spec.ts`            | The product page: badge, cart, new tab (Modules 5, 8)                                              |
 | `tests/ui/cart.spec.ts`                    | The cart: badge, lines, a failed load (Modules 1, 4, 6, 8)                                         |
@@ -58,6 +59,7 @@ These files are in the repository, so every copy has them:
 | `domain/checkout.ts`                       | The shop's words for a checkout: an address, an order builder (2.2.1, 2.3.2)                       |
 | `domain/products.ts`                       | The products the tests use, each by name (lesson 2.3.2)                                            |
 | `domain/orders.ts`                         | Domain actions: placing an order in one call, a named step (2.3.3, 2.3.8)                          |
+| `domain/people.ts`                         | Invented names, each of a shape real customers write (lesson 2.4.9)                                |
 | `test-data/`                               | Files kept byte for byte, as another program saved them (2.4.8)                                    |
 | `docs/checkout-map.md`                     | The checkout flow, its controls' locators (Modules 3, 4)                                           |
 | `docs/locator-strategy.md`                 | Finding elements and acting on them (Module 4)                                                     |
