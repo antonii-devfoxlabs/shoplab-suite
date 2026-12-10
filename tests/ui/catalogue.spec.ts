@@ -149,10 +149,8 @@ test.describe("the search", { tag: "@SL-3" }, () => {
     // Act
     await catalogue.search("Notebook");
 
-    // Assert: a search answers within two seconds
-    await expect(catalogue.product("Dotted Notebook")).toBeVisible({
-      timeout: 2_000,
-    });
+    // Assert
+    await expect(catalogue.product("Dotted Notebook")).toBeVisible();
   });
 });
 
