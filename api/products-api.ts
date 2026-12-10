@@ -45,4 +45,12 @@ export class ProductsApi {
       params: { search: words, category },
     });
   }
+
+  // One category's products, in the order a sort names: name-asc,
+  // price-asc or price-desc
+  async sortedIn(category: string, sort: string) {
+    return this.request.get("/api/v1/products", {
+      params: { category, sort },
+    });
+  }
 }
