@@ -107,3 +107,20 @@ time, with no change to the test or the shop.
 A test that needs a layout or a speed checks it on purpose, in a test
 that names its window or its budget: not by chance, in a test about
 something else.
+
+## Test size
+
+Every step of a test is one more place where a dial can turn it red,
+and the first red ends the test: no step after it runs (lesson 2.5.6).
+A long test is red more often than a short one, and its red checks
+less. A short, atomic test checks one behaviour, makes everything else
+it needs itself, through the API, and needs no other test.
+
+Each behaviour has a short test. A journey, a customer's whole path
+through the pages in one test, checks only what one page hands on to
+the next. The suite keeps one.
+
+| Shape        | What it checks                                              | What a red tells you                                                          | Where in this suite                                  |
+| ------------ | ----------------------------------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------- |
+| A short test | One behaviour; everything before it is made through the API | Which behaviour broke; every other test still gives its verdict               | Every other test file                                |
+| A journey    | What one page hands on to the next                          | The step where the pages stopped joining up; the steps after it are unchecked | `tests/ui/journey.spec.ts`, its steps in `test.step` |

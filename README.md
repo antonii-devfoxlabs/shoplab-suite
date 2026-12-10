@@ -35,6 +35,7 @@ These files are in the repository, so every copy has them:
 | `tests/ui/sign-up.spec.ts`                 | Signing up a new customer with unique data (Modules 7, 8, 2.2.3)                                   |
 | `tests/ui/account.spec.ts`                 | Pages of the shared customer, who only reads (Modules 7, 8, 2.3.5)                                 |
 | `tests/ui/checkout.spec.ts`                | The checkout form, every required field; an order: cancel it, list it (7, 8, 2.2.3, 2.3.5)         |
+| `tests/ui/journey.spec.ts`                 | One journey: a customer buys a Desk Mat and finds the order; checks only the hand-offs (2.5.6)     |
 | `pages/catalogue-page.ts`                  | The catalogue page object: its parts and actions (Module 8)                                        |
 | `pages/product-page.ts`                    | The product page object: its parts and actions (Module 8)                                          |
 | `pages/checkout-page.ts`                   | The checkout page: its form and Place Order (lesson 2.2.1)                                         |
