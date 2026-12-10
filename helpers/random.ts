@@ -18,9 +18,8 @@ export function newSeed(): number {
 export function randomFrom(seed: number): Random {
   let state = seed;
   // The next number from 0 up to, but not including, 1. The lines mix
-  // the state's bits (an algorithm called Mulberry32); all that matters
-  // here is that they use nothing but the state, so a seed decides every
-  // number that follows it.
+  // the state's bits (an algorithm called Mulberry32). They use nothing
+  // but the state, so a seed decides every number after it.
   function next() {
     state = (state + 0x6d2b79f5) | 0;
     let mixed = Math.imul(state ^ (state >>> 15), 1 | state);
