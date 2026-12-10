@@ -1,4 +1,8 @@
 import { test, expect } from "@playwright/test";
+import { CartApi, readCart } from "../../api/cart-api.ts";
+import { CartTable } from "../../components/cart-table.ts";
+import { birdFeeder, deskMat } from "../../domain/products.ts";
+import { addToCart, emptyCart } from "../../helpers/cart.ts";
 import { skipSignUpOnCiUnlessAllowed } from "../../helpers/customers.ts";
 import { startAsTheSharedCustomer } from "../../helpers/shared-customer.ts";
 import {
@@ -51,4 +55,34 @@ test.describe("pages of a signed-in customer", () => {
       );
     },
   );
+});
+
+test.describe("the shared customer's cart", { tag: "@SL-4" }, () => {
+  test("shows the product the customer put in it", async ({ page }) => {
+    // Arrange: one Bird Feeder, and nothing else
+    await emptyCart(page.request);
+    await addToCart(page.request, birdFeeder);
+
+    // Act
+    await page.goto("/cart");
+
+    // Assert
+    const cartTable = new CartTable(page);
+    await expect(cartTable.row("Bird Feeder")).toHaveCount(1);
+    await expect(cartTable.root.getByRole("row")).toHaveCount(2);
+  });
+
+  test("keeps two Desk Mats on one line", async ({ page }) => {
+    // Arrange
+    await emptyCart(page.request);
+
+    // Act
+    await addToCart(page.request, deskMat, 2);
+
+    // Assert
+    const cart = await readCart(await new CartApi(page.request).read());
+    expect(cart.lines).toMatchObject([
+      { productName: "Desk Mat", quantity: 2 },
+    ]);
+  });
 });
