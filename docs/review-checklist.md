@@ -51,6 +51,10 @@ no you find, so the author can fix them all at once.
       a helper that names its locale, what the page shows rather than
       where, and no time limit of its own (`docs/determinism.md`,
       "Drift").
+- [ ] It checks one behaviour, and makes what it needs before that
+      through the API: it walks through no page it does not check. A
+      journey checks only what one page hands on to the next
+      (`docs/determinism.md`, "Test size").
 
 ## 5. Does it fit the suite?
 
