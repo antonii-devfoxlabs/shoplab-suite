@@ -84,6 +84,9 @@ These files are in the repository, so every copy has them:
 | `docs/determinism.md`                      | What can change a test's result, and how the suite locks each source (lesson 2.5.1)                |
 | `docs/testability.md`                      | Ways in: what the suite asks of the shop's developers, and has (lesson 2.5.8)                      |
 | `docs/stability-audit.md`                  | The whole suite against a stable-test checklist: every dial, every file, each finding (2.5.10)     |
+| `docs/flakiness.md`                        | Flaky tests: the flake rate, how to measure it, what flakiness costs (2.6.1)                       |
+| `scripts/record-runs.ts`                   | `npm run record-runs -- 10`: ten runs of the suite, kept in `run-history/` (2.6.1)                 |
+| `scripts/flake-rate.ts`                    | `npm run flake-rate`: the run history, each red test and its count (2.6.1)                         |
 | `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                                            |
 | `docs/level-1-checklist.md`                | The whole suite against Level 1's promise (Module 10)                                              |
 | `pull_request_template.md`                 | What every pull request says before its review (Module 10)                                         |
@@ -215,7 +218,9 @@ like it.
 - `tests/seed.setup.ts`, then `tests/auth.setup.ts`: the setup the
   other tests wait for.
 - `scripts/`: commands you run by hand, never in a run:
-  `npm run seed-accounts`, for a pool that CI uses (lesson 2.4.3).
+  `npm run seed-accounts`, for a pool that CI uses (lesson 2.4.3);
+  `npm run record-runs` and `npm run flake-rate`, to measure flaky
+  tests (lesson 2.6.1).
 - `pages/`, `components/`, `api/`, `helpers/`, `fixtures/`: the code
   the tests share. No test file goes there, and their code never
   imports a test.
