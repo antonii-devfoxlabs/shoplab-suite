@@ -93,6 +93,24 @@ test.describe("an order", { tag: "@SL-8" }, () => {
     await expect(page.getByTestId(`orders-order-${order.id}`)).toBeVisible();
   });
 
+  test("shows the day it was placed", async ({ customer, page }) => {
+    // Arrange: an order placed now, through the API
+    const order = await placeAnOrder(customer.request, deskMat);
+    const today = new Date().toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+
+    // Act
+    await page.goto("/orders");
+
+    // Assert
+    await expect(page.getByTestId(`orders-order-${order.id}`)).toContainText(
+      today,
+    );
+  });
+
   test("shows when it was placed, in the customer's time zone", async ({
     customer,
     page,
