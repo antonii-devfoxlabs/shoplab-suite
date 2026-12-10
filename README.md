@@ -69,6 +69,7 @@ These files are in the repository, so every copy has them:
 | `docs/decisions/0001-test-architecture.md` | Why this architecture, and the ones it rejected (lesson 2.2.11)                                    |
 | `docs/decisions/0002-test-data.md`         | Where each kind of test data comes from, and why (lesson 2.4.1)                                    |
 | `docs/patterns.md`                         | Problems in the test code, and the pattern for each (lesson 2.3.1)                                 |
+| `docs/determinism.md`                      | What can change a test's result, and how the suite locks each source (lesson 2.5.1)                |
 | `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                                            |
 | `docs/level-1-checklist.md`                | The whole suite against Level 1's promise (Module 10)                                              |
 | `pull_request_template.md`                 | What every pull request says before its review (Module 10)                                         |
