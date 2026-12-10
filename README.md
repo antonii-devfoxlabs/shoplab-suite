@@ -204,9 +204,9 @@ passes. The workflow also runs every night at 02:30 UTC, and by hand
 from the **Run workflow** button on the **Actions** tab (lesson 10.6).
 There a red test gets one retry on the same commit, and a test that
 passes only on it is reported `flaky` and still fails the run
-(`--fail-on-flaky-tests`). On a pull request the `burn-in` job runs
-every test the pull request adds or changes ten times
-(`docs/flakiness.md`, "Detecting", lesson 2.6.2).
+(`--fail-on-flaky-tests`). On a pull request, once that run is green,
+the `burn-in` job runs every test the pull request adds or changes ten
+times (`docs/flakiness.md`, "Detecting", lesson 2.6.2).
 Once a module, and before you call the suite done, read the whole
 suite against `docs/level-1-checklist.md` (lesson 10.7).
 
