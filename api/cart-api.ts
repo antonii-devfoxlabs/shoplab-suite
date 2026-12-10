@@ -75,11 +75,11 @@ export class CartApi {
     });
   }
 
-  // Gives this cart its own value of a shop setting, which wins for this
-  // cart alone. The shop's own copy, which every other cart reads, stays
-  // as it is (the services only, SV-9).
-  async setOwnSettings(own: CartSettings) {
-    return this.request.put("/api/v1/cart/settings", { data: own });
+  // Gives this cart its own value of a shop setting. Only this cart sees
+  // it. The shop's copy, which other carts read, does not change. Only
+  // the services have this address (SV-9).
+  async setOwnSettings(ownSettings: CartSettings) {
+    return this.request.put("/api/v1/cart/settings", { data: ownSettings });
   }
 
   // The cart as a PDF file: the answer's body is the file's bytes (the
