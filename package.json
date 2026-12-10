@@ -7,6 +7,8 @@
     "smoke": "playwright test --grep @smoke",
     "settings": "node config/show-settings.ts",
     "seed-accounts": "node scripts/seed-accounts.ts",
+    "record-runs": "node scripts/record-runs.ts",
+    "flake-rate": "node scripts/flake-rate.ts",
     "lint": "oxlint",
     "format": "prettier --write .",
     "check:code": "tsc --noEmit && oxlint && prettier --check .",
