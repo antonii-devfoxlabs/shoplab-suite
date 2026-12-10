@@ -19,7 +19,7 @@ comes from a lesson of Module 6.
   two versions.
 - **A count with no reds is not a zero rate**: no red in N runs says
   the rate is probably below 3 in N (with 95% confidence). Ten green
-  runs leave room for a test that is red one run in four.
+  runs leave room for a test that is red almost one run in three.
 
 How to measure:
 
