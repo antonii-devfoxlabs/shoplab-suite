@@ -188,6 +188,26 @@ three ways, each a small object of the same shape in
 - **A new way is one new object** and one line in `chooseSignInWay()`;
   the setup does not change.
 
+## What tests may share
+
+A thing that every test of a worker, or of the whole run, reaches is a
+singleton: one object that many tests share (lesson 2.3.5). It is safe
+only while nobody changes it.
+
+- **Shared only when no test changes it.** The products in
+  `domain/products.ts` are `readonly`, so `tsc` refuses a test that
+  changes one. The ways in `helpers/sign-in.ts` hold no data at all.
+- **The shared customer has one door.** A test file that starts as
+  the shared customer calls `startAsTheSharedCustomer()` from
+  `helpers/shared-customer.ts`, never `test.use({ storageState })`
+  itself. The door counts the customer's orders before and after each
+  test, and fails a test that changed them.
+- **A test that changes a customer gets its own**: the `customer`
+  fixture, a new customer for each test. Placing, cancelling and
+  filling a cart are all changes.
+- **When readers start to read something new** (the cart, the name),
+  the door checks that too.
+
 ## Where the suite does not follow it yet
 
 - `helpers/sign-in.ts` and `helpers/customers.ts` read settings from
