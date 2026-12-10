@@ -26,9 +26,20 @@ export function skipSignUpOnCiUnlessAllowed() {
   );
 }
 
+// A shop with no accounts, such as the services, can neither sign a
+// customer up nor sign one in. A test that needs a customer is skipped
+// there with the reason, not left to fail on the sign-in (lesson 2.5.10).
+export function skipWithoutAccounts() {
+  test.skip(
+    settings.SHOPLAB_ACCOUNTS === "none",
+    "needs a customer; this shop has no accounts",
+  );
+}
+
 // A new invented customer, with an email no other test has used. Every
 // test that signs up starts here, so on CI it is skipped here too.
 export function newCustomer() {
+  skipWithoutAccounts();
   skipSignUpOnCiUnlessAllowed();
   return {
     firstName: "Ana",
@@ -76,6 +87,7 @@ export async function signInOwnCustomer(
   request: APIRequestContext,
   role: Role,
 ): Promise<PoolAccount> {
+  skipWithoutAccounts();
   if (!hasAccountPool) {
     const email = await signUpCustomer(request);
     return { email, password: customerPassword };
