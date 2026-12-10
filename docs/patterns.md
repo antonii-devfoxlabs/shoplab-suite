@@ -14,6 +14,6 @@ removes a problem updates its row.
 | The same steps in many tests | `git grep -n -F -e "ordersApi.place(" -e "placeOrder()" -- tests` | Done: `placeAnOrder()`, in 3 tests                          | Facade, domain action            | 2.3.3  |
 | A branch for each variant    | `git grep -n "if (" -- tests helpers fixtures`                    | Done: 3 ways, chosen once, in `helpers/sign-in.ts`          | Strategy; Decorator: not yet     | 2.3.4  |
 | One object every test shares | `git grep -n "storageState" -- tests helpers`                     | Done: 1 shared customer, read only, checked after each test | A singleton: read only, one door | 2.3.5  |
-| Repeats that should stay     | Read the test: its values and its checks                          | "Desk Mat" in the titles and checks                         | None: keep them                  | 2.3.6  |
+| Repeats that should stay     | Read the test: its values and its checks                          | Done: kept, and the rule is in `docs/layers.md`             | None: keep them                  | 2.3.6  |
 | Settings read everywhere     | `git grep -n "process.env" -- tests helpers`                      | 4 lines in 2 files                                          | One typed configuration          | 2.3.7  |
 | A red that says nothing      | `git grep -c -F "test.step" -- tests helpers`                     | No named step anywhere                                      | Named steps, a matcher           | 2.3.8  |
