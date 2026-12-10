@@ -31,8 +31,9 @@ from. Every request says four things:
 The request that gave the services their test door:
 
 > - **The state:** a product of the test's own, in a category it picks.
-> - **The test:** the category test reads Travel Pillow, which the
->   catalogue team can rename or remove any day (lesson 2.5.7).
+> - **The test:** a category check of the products API. Today it could
+>   only lean on Travel Pillow, which the catalogue team can rename or
+>   remove any day (lesson 2.5.7).
 > - **The shape:** `POST /api/v1/test/products` with a name, a
 >   category and a price; 201 with the product.
 > - **Where:** only with `TEST_HOOKS=on`. Elsewhere, 404, and a service
