@@ -156,3 +156,31 @@ signature, and record a history with it and one without it.
   with too little time.
 - **Probes are never committed.** Put the `beforeEach` in the file
   for the diagnosis, then `git restore` it.
+
+## Repairing: remove the variance, do not widen the wait
+
+A flaky test reads a hidden input that varies from run to run. A
+**repair** takes that input away from the test, so the verdict no
+longer varies. A **patch** leaves the input where it is and only
+changes when the test gives up: a longer timeout, a retry, one
+worker, a skip at certain hours.
+
+| Cause                        | The patch               | The repair                                                  |
+| ---------------------------- | ----------------------- | ----------------------------------------------------------- |
+| Data two tests share         | One worker, longer wait | Each test its own data: a new page's cart, its own customer |
+| A list a worker keeps        | Run the tests in order  | Keep it read-only; sort or change a copy (`toSorted`)       |
+| The machine's clock and zone | Skip it near midnight   | Take the day from the shop's own time, in the page's zone   |
+| Data picked at random        | Fix one lucky seed      | Pick only from values the shop promises to take             |
+| A time budget the test made  | A longer timeout        | Check what the page shows, with the suite's one budget      |
+
+- **A repair is proven with its dial on.** Record ten runs with the
+  condition the signature names, before and after the change, on
+  one commit each. Red before and green after is the proof; green
+  before and after proves nothing.
+- **A longer timeout moves the edge, nothing more.** It turns a red
+  green only when the cause is speed, and then only until a slower
+  day. A race, a wrong day or an out-of-stock product stays red
+  however long the test waits.
+- **Only the shop's documents set a time budget.** A test checks
+  what the shop promises. A promise about speed belongs in a speed
+  check, against the requirement that makes it.
