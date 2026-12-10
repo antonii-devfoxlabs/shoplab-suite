@@ -21,6 +21,9 @@ const cartSchema = z.object({
 export type CartLine = z.infer<typeof cartLineSchema>;
 export type Cart = z.infer<typeof cartSchema>;
 
+// A file the test sends: its name, its type, and its bytes
+export type ListFile = { name: string; mimeType: string; buffer: Buffer };
+
 // Reads the cart out of an answer of the cart API, and checks its shape
 export async function readCart(response: APIResponse): Promise<Cart> {
   const body = z.object({ cart: cartSchema }).parse(await response.json());
@@ -54,5 +57,19 @@ export class CartApi {
 
   async remove(itemId: number) {
     return this.request.delete(`/api/v1/cart/items/${itemId}`);
+  }
+
+  // Sends a shopping list as the field "list" of a form, as a browser
+  // sends a file (the services only, SV-7)
+  async uploadList(list: ListFile) {
+    return this.request.post("/api/v1/cart/list", {
+      multipart: { list },
+    });
+  }
+
+  // The cart as a PDF file: the answer's body is the file's bytes (the
+  // services only, SV-8)
+  async quote() {
+    return this.request.get("/api/v1/cart/quote");
   }
 }
