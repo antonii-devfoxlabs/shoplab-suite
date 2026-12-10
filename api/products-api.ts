@@ -48,6 +48,13 @@ export class ProductsApi {
     });
   }
 
+  // One page of the whole catalogue, with `limit` products a page
+  async page(page: number, limit: number) {
+    return this.request.get("/api/v1/products", {
+      params: { page, limit },
+    });
+  }
+
   // One category's products, in the order a sort names: name-asc,
   // price-asc or price-desc
   async sortedIn(category: string, sort: string) {
