@@ -36,7 +36,7 @@ These files are in the repository, so every copy has them:
 | `tests/ui/account.spec.ts`                 | Pages of the shared customer, who only reads (Modules 7, 8, 2.3.5)                                 |
 | `tests/ui/checkout.spec.ts`                | The checkout form, every required field; an order: cancel it, list it (7, 8, 2.2.3, 2.3.5)         |
 | `tests/ui/journey.spec.ts`                 | One journey: a customer buys a Desk Mat and finds the order; checks only the hand-offs (2.5.6)     |
-| `tests/ui/healing.spec.ts`                 | The suite's own healers: each finds Add to Cart again after a change, or refuses (2.5.9)           |
+| `tests/ui/healing.spec.ts`                 | The suite's own healers: each finds Add to Cart again and proposes the change, or refuses (2.5.10) |
 | `pages/catalogue-page.ts`                  | The catalogue page object: its parts and actions (Module 8)                                        |
 | `pages/product-page.ts`                    | The product page object: its parts and actions (Module 8)                                          |
 | `pages/checkout-page.ts`                   | The checkout page: its form and Place Order (lesson 2.2.1)                                         |
@@ -64,7 +64,7 @@ These files are in the repository, so every copy has them:
 | `helpers/pdf-text.ts`                      | The text of a PDF file, for a test that checks a document (2.4.8)                                  |
 | `helpers/random.ts`                        | Random numbers from a seed: the same seed gives the same numbers (lesson 2.5.4)                    |
 | `helpers/money.ts`                         | Money as the shop writes it, the same on every machine: `euros(5000)` is €50.00 (lesson 2.5.5)     |
-| `helpers/healing.ts`                       | Self-healing by rule: a fallback, and matching by five facts (lesson 2.5.9)                        |
+| `helpers/healing.ts`                       | Healing by rule: a fallback, matching by five facts; every heal is a proposal (2.5.9, 2.5.10)      |
 | `fixtures/shop.ts`                         | Fixtures of the UI tests: the pages and customers files, merged (2.2.6)                            |
 | `fixtures/pages.ts`                        | Fixtures: the open catalogue, the pages, the header (Module 8, 2.2.1)                              |
 | `fixtures/customers.ts`                    | Fixtures: a new customer, signed in, on any request (lesson 2.2.6)                                 |

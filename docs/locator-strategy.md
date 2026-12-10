@@ -126,6 +126,40 @@ A tool that sits between the tests and the browser and heals every
 search, with no change to the tests, is a healing proxy. This suite
 has none.
 
-No test of the shop heals yet. A test that heals in silence can pass
-on the wrong element. Until the suite has a rule for what a healed
-test must report, a broken locator is fixed in its page client.
+### A heal is a proposed change
+
+A healer sees only that a locator found nothing. It cannot tell why
+(lesson 2.5.10):
+
+1. **A harmless change**, such as new words on a button. The heal is
+   right, and the page client needs the new locator.
+2. **A broken promise**, such as a button with no words. The heal
+   finds the right element and hides a defect that users meet.
+3. **The element is gone**, and another one looks like it. The heal
+   finds the wrong element, and the test checks that one instead.
+
+A locator is also a check: it says that an element with these facts
+is on the page. So no heal is silent. Every heal sends a proposal: the
+locator the test was written with, the one that found an element
+instead, and that element as the accessibility tree shows it. By
+default the test fails softly (`failSoftly`): it goes on with the
+healed element, so its later checks still run, and its verdict is red
+with the proposal as the message.
+
+A person reads each proposal and does one of two things:
+
+1. **Accept it**: change the page client, by the order of preference
+   above. A new name on a button is a new name in `getByRole`, not a
+   step down to the test id.
+2. **Report a defect**: the element lost a fact users rely on, or the
+   healed element is not the one the test meant.
+
+Never accept a proposal without reading it, and never turn the red
+into a note on a green run: nobody opens the report of a green run.
+
+No test of the shop heals today. Every locator follows the order of
+preference, and a cut is fixed in its page client. A test may heal
+only where a harmless change has cut the same locator more than once,
+and only through the healers in `helpers/healing.ts`. The test calls
+the healer itself: a page client hands out locators and checks nothing
+(`docs/layers.md`).
