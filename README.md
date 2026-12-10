@@ -84,10 +84,11 @@ These files are in the repository, so every copy has them:
 | `docs/determinism.md`                      | What can change a test's result, and how the suite locks each source (lesson 2.5.1)                |
 | `docs/testability.md`                      | Ways in: what the suite asks of the shop's developers, and has (lesson 2.5.8)                      |
 | `docs/stability-audit.md`                  | The whole suite against a stable-test checklist: every dial, every file, each finding (2.5.10)     |
-| `docs/flakiness.md`                        | Flaky tests: the flake rate, what they cost, how to detect them (2.6.1, 2.6.2)                     |
+| `docs/flakiness.md`                        | Flaky tests: measure, detect, diagnose, repair, retry, quarantine (2.6.1–2.6.8)                    |
 | `scripts/record-runs.ts`                   | `npm run record-runs -- 10`: ten runs of the suite, kept in `run-history/` (2.6.1)                 |
 | `scripts/flake-rate.ts`                    | `npm run flake-rate`: the run history, each red test and its count (2.6.1)                         |
 | `scripts/find-polluter.ts`                 | `npm run find-polluter -- <file>:<line>`: what turns it red (2.6.4)                                |
+| `scripts/quarantine.ts`                    | `npm run quarantine`: each quarantined test has an owner, an issue and a date (2.6.8)              |
 | `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                                            |
 | `docs/level-1-checklist.md`                | The whole suite against Level 1's promise (Module 10)                                              |
 | `pull_request_template.md`                 | What every pull request says before its review (Module 10)                                         |
@@ -207,7 +208,11 @@ There a red test gets one retry on the same commit, and a test that
 passes only on it is reported `flaky` and still fails the run
 (`--fail-on-flaky-tests`). On a pull request, once that run is green,
 the `burn-in` job runs every test the pull request adds or changes ten
-times (`docs/flakiness.md`, "Detecting", lesson 2.6.2).
+times (`docs/flakiness.md`, "Detecting", lesson 2.6.2). A flaky test
+that cannot be repaired today waits in quarantine: the tag
+`@quarantine`, an owner, an issue and a date. The run leaves it out,
+and the `quarantine` job runs it ten times without turning the run
+red (`docs/flakiness.md`, "Quarantine", lesson 2.6.8).
 Once a module, and before you call the suite done, read the whole
 suite against `docs/level-1-checklist.md` (lesson 10.7).
 
@@ -227,7 +232,8 @@ like it.
   `npm run seed-accounts`, for a pool that CI uses (lesson 2.4.3);
   `npm run record-runs` and `npm run flake-rate`, to measure flaky
   tests (lesson 2.6.1); `npm run find-polluter`, to find the test
-  that turns another red (lesson 2.6.4).
+  that turns another red (lesson 2.6.4); `npm run quarantine`, to
+  check the quarantine (lesson 2.6.8).
 - `pages/`, `components/`, `api/`, `helpers/`, `fixtures/`: the code
   the tests share. No test file goes there, and their code never
   imports a test.
