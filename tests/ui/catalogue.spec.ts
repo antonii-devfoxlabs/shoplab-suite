@@ -1,4 +1,5 @@
 import { test, expect } from "../../fixtures/shop.ts";
+import { ProductsApi, readProductList } from "../../api/products-api.ts";
 import { CataloguePage } from "../../pages/catalogue-page.ts";
 
 test.describe("the category list", { tag: "@SL-3" }, () => {
@@ -14,13 +15,20 @@ test.describe("the category list", { tag: "@SL-3" }, () => {
 
   test("choosing Travel shows only Travel products", async ({
     catalogue,
+    request,
   }) => {
+    // Arrange: a Travel product as the shop lists it today. The test did
+    // not make it, so it reads it rather than naming it (lesson 2.5.10).
+    const answer = await new ProductsApi(request).searchIn("travel", "");
+    await expect(answer).toHaveStatus(200);
+    const [aTravelProduct] = (await readProductList(answer)).products;
+
     // Act
     await catalogue.chooseCategory("Travel");
 
     // Assert: a Travel product is there, then a Desk product is not.
     // Not how many: a new Travel product is not a defect (lesson 2.5.7).
-    await expect(catalogue.product("Travel Pillow")).toBeVisible();
+    await expect(catalogue.product(aTravelProduct.name)).toBeVisible();
     await expect(catalogue.product("Desk Mat")).toHaveCount(0);
   });
 

@@ -31,7 +31,7 @@ These files are in the repository, so every copy has them:
 | `tests/ui/cart.spec.ts`                    | The cart: badge, lines, a failed load (Modules 1, 4, 6, 8)                                         |
 | `tests/ui/cart-quantity.spec.ts`           | Changing a cart line's quantity (Modules 4, 5, 8)                                                  |
 | `tests/ui/header.spec.ts`                  | The header on the empty cart page (Module 8)                                                       |
-| `tests/ui/home.spec.ts`                    | The home page: the free-delivery line, written the same on any machine; its offers (2.5.5)         |
+| `tests/ui/home.spec.ts`                    | The home page: the free-delivery line, written the same on any machine (2.5.5)                     |
 | `tests/ui/sign-up.spec.ts`                 | Signing up a new customer with unique data (Modules 7, 8, 2.2.3)                                   |
 | `tests/ui/account.spec.ts`                 | Pages of the shared customer, who only reads (Modules 7, 8, 2.3.5)                                 |
 | `tests/ui/checkout.spec.ts`                | The checkout form, every required field; an order: cancel it, list it (7, 8, 2.2.3, 2.3.5)         |
@@ -83,6 +83,7 @@ These files are in the repository, so every copy has them:
 | `docs/patterns.md`                         | Problems in the test code, and the pattern for each (lesson 2.3.1)                                 |
 | `docs/determinism.md`                      | What can change a test's result, and how the suite locks each source (lesson 2.5.1)                |
 | `docs/testability.md`                      | Ways in: what the suite asks of the shop's developers, and has (lesson 2.5.8)                      |
+| `docs/stability-audit.md`                  | The whole suite against a stable-test checklist: every dial, every file, each finding (2.5.10)     |
 | `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                                            |
 | `docs/level-1-checklist.md`                | The whole suite against Level 1's promise (Module 10)                                              |
 | `pull_request_template.md`                 | What every pull request says before its review (Module 10)                                         |

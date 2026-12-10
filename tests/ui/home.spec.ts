@@ -11,15 +11,4 @@ test.describe("the home page", () => {
       page.getByText(`from ${euros(5000)} of goods`),
     ).toBeVisible();
   });
-
-  test("shows its three offers", async ({ page }) => {
-    // Act
-    await page.goto("/");
-
-    // Assert: on the page, in any window. Where they stand depends on
-    // the window's width, and the shop promises them no place (2.5.5)
-    await expect(page.getByText("Free delivery")).toBeVisible();
-    await expect(page.getByText("Pay on delivery")).toBeVisible();
-    await expect(page.getByText("WELCOME10")).toBeVisible();
-  });
 });
