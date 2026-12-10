@@ -20,6 +20,14 @@ const settingsSchema = z.strictObject({
     .regex(/^[a-z0-9-]+$/, "Use small letters, digits and -, as ana-k7")
     .optional(),
   SHOPLAB_ACCOUNT_POOL_PASSWORD: z.string().optional(),
+  // The seed of the random fixture: set it to make a red run's random
+  // numbers again (lesson 2.5.4). Unset, each test gets a new one.
+  SHOPLAB_SEED: z.coerce
+    .number({ error: "Give a seed the run printed, a whole number" })
+    .int()
+    .min(0)
+    .max(2 ** 32 - 1, "Give a seed the run printed, a whole number")
+    .optional(),
   // The inbox of a mail server for tests, where the shop's emails land.
   // Only a test environment has one (lesson 2.4.7).
   SHOPLAB_MAILBOX_URL: z
