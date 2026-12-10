@@ -71,7 +71,7 @@ test.describe("healing Add to Cart", () => {
 
     // Act and assert: no guess, a red with the reason
     await expect(bestMatch(page, remembered)).rejects.toThrow(
-      "No element kept more than 2 of the 5 facts",
+      "No element kept 3 of the 5 facts",
     );
   });
 
@@ -89,8 +89,6 @@ test.describe("healing Add to Cart", () => {
     });
 
     // Act and assert
-    await expect(bestMatch(page, remembered)).rejects.toThrow(
-      "too close to choose",
-    );
+    await expect(bestMatch(page, remembered)).rejects.toThrow("elements tie");
   });
 });
