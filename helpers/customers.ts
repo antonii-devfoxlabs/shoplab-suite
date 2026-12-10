@@ -1,4 +1,5 @@
 import { test, type APIRequestContext } from "@playwright/test";
+import { AccountsApi } from "../api/accounts-api.ts";
 import { expect } from "../api/expect.ts";
 import { OrdersApi, readOrders } from "../api/orders-api.ts";
 import { runsOnCi, settings } from "../config/settings.ts";
@@ -34,9 +35,7 @@ export function newCustomer() {
 export async function signUpCustomer(request: APIRequestContext) {
   return test.step("sign up a new invented customer", async () => {
     const customer = newCustomer();
-    const response = await request.post("/api/v1/auth/sign-up", {
-      data: customer,
-    });
+    const response = await new AccountsApi(request).signUp(customer);
     await expect(response).toHaveStatus(201);
     return customer.email;
   });
