@@ -87,4 +87,13 @@ export class CartApi {
   async quote() {
     return this.request.get("/api/v1/cart/quote");
   }
+
+  // Asks the cart to email its quote (the services only, SV-10). The
+  // cart answers 202 at once, and a job sends the email later. The
+  // answer's location header is the address of the job's status.
+  async emailQuote(email: string) {
+    return this.request.post("/api/v1/cart/quote-emails", {
+      data: { email },
+    });
+  }
 }

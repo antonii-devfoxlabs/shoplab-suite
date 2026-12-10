@@ -44,3 +44,25 @@ No test changes a shared copy, not even to put it back after.
 | A cache                                | Everyone whose request passes it | Nobody on purpose: it serves an older copy until it refreshes | The tests read the API, which Vercel answers fresh for every request (`x-vercel-cache: MISS`); no test reads back through a cache what it has just changed |
 | The shop itself: build, services       | Every run pointed at it          | A deploy, a restart, the team that owns it                    | Your own copy of the services on your computer; CI tests build 1.0 and skips what needs the services                                                       |
 | Another run: the account pool          | Every run that names that pool   | Another run with the same pool name                           | One pool per person or machine (`SHOPLAB_ACCOUNT_POOL`); CI has its own                                                                                    |
+
+## Readiness signals
+
+Some of the shop's work goes on after it has answered, and some parts
+of it show a change later than others (lesson 2.5.3). A test that
+reads too soon is red on a slow day and green on a fast one. Before
+each step, ask what must be finished, and wait for the sign that says
+so.
+
+The best sign is one the work gives itself: a job's status, or a page
+that marks itself awake. Where nothing says when, ask the place the
+reader looks until the change is there, for as long as the shop
+promises. Never a fixed time, never a quiet network, and never the
+answer alone: an answer says the shop has taken the work, not that the
+work is done.
+
+| Hard case                         | What may not be done yet       | The signal                                                  | How this suite waits                                                                                      |
+| --------------------------------- | ------------------------------ | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Hydration                         | The page's code is awake       | ShopLab adds its controls only once its code is awake (3.4) | On the controls themselves, with auto-waiting; a page with server-written controls needs a page-wide mark |
+| A background job: the quote email | The email has gone             | The job's status, at the address in `location`              | `finishedQuoteEmail`: asks the job until it is not pending, for SV-10's 10 seconds                        |
+| Eventual consistency: the inbox   | The inbox shows the email      | None                                                        | `expect.poll` on the inbox until the email is there                                                       |
+| Eventual consistency: a cache     | The cached copy has the change | None                                                        | The tests read the API, where no cache sits in between ("Shared things")                                  |
