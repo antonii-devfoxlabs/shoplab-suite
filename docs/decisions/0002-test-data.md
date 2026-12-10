@@ -39,6 +39,22 @@ seeds data or takes a snapshot, it makes the data through the
 product's API first, so the data holds only what the product's rules
 allow.
 
+### Cleaning up (lesson 2.4.4)
+
+- **Before, not after.** A test cleans what it needs before it starts:
+  the `customer` fixture places what is left in the cart and cancels
+  every open order, then hands the account over. A teardown runs only
+  while its worker lives; a killed worker skips it, and the next run
+  would start from what it left.
+- **After, only for what costs others while it exists.** Nothing the
+  suite makes on ShopLab does: an open order or a cart line blocks no
+  one. So no test cleans up at its end.
+- **What no test cleans is garbage.** On ShopLab on the web, nothing
+  can delete an account or an order, so the suite makes as little as it
+  can: the pool, and 2 sign-ups per local run. On the services, which
+  you own, a sweep removes carts no one has saved for an hour (the
+  services' README, "Old carts").
+
 ## Alternatives rejected
 
 - **One seeded account for every test that changes a customer.** It

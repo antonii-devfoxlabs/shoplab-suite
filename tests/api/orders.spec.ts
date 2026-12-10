@@ -219,9 +219,5 @@ test.describe("what the orders API refuses", { tag: "@SL-8" }, () => {
     const read = await ordersApi.read(order.id);
     await expect(read).toHaveStatus(200);
     expect((await readOrder(read)).status).toBe("processing");
-
-    // Clean up
-    const cancelled = await ordersApi.cancel(order.id);
-    await expect(cancelled).toHaveStatus(200);
   });
 });

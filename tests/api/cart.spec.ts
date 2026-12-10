@@ -23,10 +23,6 @@ test.describe("the cart API", { tag: "@SL-4" }, () => {
         { productId: 11, productName: "Desk Mat", quantity: 1 },
       ]);
       expect(cart.itemCount).toBe(1);
-
-      // Clean up
-      const removed = await cartApi.remove(cart.lines[0].itemId);
-      await expect(removed).toHaveStatus(200);
     },
   );
 
@@ -44,10 +40,6 @@ test.describe("the cart API", { tag: "@SL-4" }, () => {
     await expect(response).toHaveStatus(200);
     const cart = await readCart(response);
     expect(cart.itemCount).toBe(3);
-
-    // Clean up
-    const removed = await cartApi.remove(itemId);
-    await expect(removed).toHaveStatus(200);
   });
 
   test("removing the Desk Mat line empties the cart", async ({ request }) => {

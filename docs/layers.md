@@ -228,15 +228,16 @@ worker accounts of its own, so a run needs no sign-up.
   `<pool>.worker-<n>.<role>@example.com`. The pool's name keeps your
   accounts apart from every other pool on the same shop.
 - **The worker's number is `parallelIndex`**: from 0 up to the number
-  of workers less 1, kept by a worker that replaces one after a failed
+  of workers minus 1, kept by a worker that replaces one after a failed
   test. `workerIndex` counts every worker the run starts, the setup's
   among them, so it runs past the pool.
 - **A test checks only what it made.** An account a worker reuses
   holds the orders of earlier tests, so a test counts before and after,
   or reads its own order by id, and never expects an empty list.
-- **The fixture leaves the account ready for the next test**: an
-  empty cart and no open orders. It places what a test left in the
-  cart and cancels every open order.
+- **The fixture cleans before the test, not after it**: it places what
+  is left in the cart and cancels every open order, then hands the
+  account over. A teardown never runs when its worker is killed, so
+  each test makes its own start (lesson 2.4.4).
 - **A test that needs a new account signs one up**, pool or not, and
   stays skipped on CI: the sign-up test, and "a new customer has no
   orders yet".
