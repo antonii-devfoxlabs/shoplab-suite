@@ -30,8 +30,17 @@ function poolAccount(name: string): PoolAccount {
 
 // The account of one role that belongs to one worker. workerNumber is
 // the worker's parallelIndex: from 0 up to the number of workers minus 1.
-export function workerAccount(workerNumber: number, role: Role) {
-  return poolAccount(`worker-${workerNumber}.${role}`);
+// Every shard numbers its workers from 0, so a sharded run puts the
+// shard's number in the name too: two machines never share an account
+// (lesson 2.7.3). shard is 1 for the first shard, undefined unsharded.
+export function workerAccount(
+  workerNumber: number,
+  role: Role,
+  shard?: number,
+) {
+  const worker = `worker-${workerNumber}`;
+  const lane = shard ? `shard-${shard}.${worker}` : worker;
+  return poolAccount(`${lane}.${role}`);
 }
 
 // The shared customer's account: one for the whole run, only read
@@ -40,12 +49,12 @@ export function sharedAccount() {
 }
 
 // Every account of a pool for this many workers: the shared account
-// first, then one account of each role for each worker
-export function poolAccounts(workers: number): PoolAccount[] {
+// first, then one account of each role for each worker of the shard
+export function poolAccounts(workers: number, shard?: number): PoolAccount[] {
   const accounts = [sharedAccount()];
   for (let workerNumber = 0; workerNumber < workers; workerNumber++) {
     for (const role of roles) {
-      accounts.push(workerAccount(workerNumber, role));
+      accounts.push(workerAccount(workerNumber, role, shard));
     }
   }
   return accounts;

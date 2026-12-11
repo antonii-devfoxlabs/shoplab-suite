@@ -90,11 +90,12 @@ These files are in the repository, so every copy has them:
 | `scripts/find-polluter.ts`                 | `npm run find-polluter -- <file>:<line>`: what turns it red (2.6.4)                                |
 | `scripts/quarantine.ts`                    | `npm run quarantine`: each quarantined test has an owner, an issue and a date (2.6.8)              |
 | `scripts/profile-reporter.ts`              | `npm run profile`: time by phase, by worker, by test; worker processes (2.7.1, 2.7.2)              |
-| `docs/speed.md`                            | Speed: the profile, the baseline (2.7.1); processes, per file or per test (2.7.2)                  |
+| `docs/speed.md`                            | Speed: the profile, the baseline (2.7.1); processes, per file or per test (2.7.2); shards (2.7.3)  |
 | `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                                            |
 | `docs/level-1-checklist.md`                | The whole suite against Level 1's promise (Module 10)                                              |
 | `pull_request_template.md`                 | What every pull request says before its review (Module 10)                                         |
 | `.github/workflows/tests.yml`              | The suite on GitHub: every push, every night; a burn-in of each pull request (M10, 2.6.2)          |
+| `.github/workflows/shards.yml`             | By hand: the suite on three machines, `--shard`, one merged report (2.7.3)                         |
 | `playwright.config.ts`                     | Shop address, deadlines, no retries, evidence, report (Modules 9, 10)                              |
 | `.env.example`                             | The names of the settings, with no values (Module 7)                                               |
 | `package.json`                             | The packages the suite needs, at fixed versions                                                    |
@@ -195,7 +196,9 @@ account pool (the variable `SHOPLAB_ACCOUNT_POOL` and the secret
 `SHOPLAB_ACCOUNT_POOL_PASSWORD`), those tests sign in to accounts made
 once with `npm run seed-accounts -- 2` and run there too
 (lesson 2.4.3, `docs/layers.md`, "One account per worker"). On your
-computer a run makes its own pool first (lesson 2.4.9).
+computer a run makes its own pool first (lesson 2.4.9). A run split
+with `--shard` gives each shard accounts of its own; for a sharded CI
+run, seed them with `npm run seed-accounts -- 2 3` (lesson 2.7.3).
 Every run writes an HTML report to `playwright-report/`, and
 `npx playwright show-report` opens it. On GitHub the run keeps that
 report as an artifact called `playwright-report`, which you download
