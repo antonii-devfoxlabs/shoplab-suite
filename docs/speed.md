@@ -60,3 +60,56 @@ and signs in its own accounts. With `--workers=1` the wall time was
 The biggest phase is setup, and more than half of it is the `customer`
 fixture: it signs in, empties the cart and cancels open orders before
 every test that asks for a customer.
+
+## Models of parallelism: what a worker is made of
+
+A run is made of processes. A process is a program the operating system
+runs, with memory of its own that no other process can see.
+
+| Part           | How many                        | Kept apart there                                    |
+| -------------- | ------------------------------- | --------------------------------------------------- |
+| Runner         | 1 process                       | Hands out the tests, gathers the results            |
+| Worker process | Up to `workers` at once         | Module variables, worker fixtures, the pool account |
+| Browser        | 1 for each worker process       | Launched when the worker's first test needs it      |
+| Context        | 1 for each test                 | Cookies, storage, cache: a clean browser profile    |
+| Page           | 1 for each test, in its context | The tab the test drives                             |
+
+Nothing in the run keeps the shop, its database or files on disk apart:
+every test shares them.
+
+Playwright keeps a worker process for many tests. It starts a new one
+on the same lane when the next test belongs to another project (seed,
+then setup, then chromium), and after every failed test. The profile
+counts them under "Worker processes": a green run of this suite starts
+8 on 6 lanes.
+
+What each part cost to start, on the machine of "The baseline", three
+runs on 11 December 2026:
+
+| Part                      | Time to start                           |
+| ------------------------- | --------------------------------------- |
+| A new worker process      | 0.27 s to 0.31 s, after a failed test   |
+| A browser, once a process | 0.11 s to 0.15 s (middle of 6 launches) |
+| A context                 | 3 ms to 4 ms (middle of 44 tests)       |
+| A page                    | 37 ms to 41 ms (middle of 44 tests)     |
+
+## Per file or per test
+
+The config shares the tests out one at a time (`fullyParallel: true`,
+lesson 1.10.5). Three runs each way, on the same machine and day:
+
+| Measure        | Per file (`fullyParallel: false`) | Per test         |
+| -------------- | --------------------------------- | ---------------- |
+| Wall time      | 12.2 s to 12.3 s                  | 9.0 s to 9.9 s   |
+| Test time      | 33.4 s to 34.2 s                  | 34.7 s to 36.6 s |
+| Busiest worker | 10.3 s to 10.4 s                  | 7.1 s to 8.0 s   |
+| Least busy     | 2.8 s                             | 5.2 s to 5.5 s   |
+
+Per file, two files hold the run: `ui/checkout.spec.ts` (10 tests) and
+`api/orders.spec.ts` (15 tests) each stay on one worker. Per test, every
+file is spread over all six. Then one test holds the run: the journey,
+about 2.8 s, starts last, at about 7 s, and the other workers wait for
+it. No way of sharing can cut a run below its longest test.
+
+Per test, a `beforeAll` runs once in every worker that takes a test of
+its file. This suite has none, so per test costs it nothing there.
