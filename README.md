@@ -5,6 +5,7 @@ job adds a line to runs.jsonl after each run (docs/pipeline.md).
 
 | Finished (UTC) | Stage | Commit | Verdict | Passed | Failed | Flaky | Skipped | Tests took |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| [2026-12-11 23:32](https://github.com/antonii-devfoxlabs/shoplab-suite/actions/runs/48898457785) | merge | ddc7f07 | green | 61 | 0 | 0 | 67 | 19 s |
 | [2026-12-11 23:15](https://github.com/antonii-devfoxlabs/shoplab-suite/actions/runs/48896040488) | merge | af1818f | green | 61 | 0 | 0 | 67 | 20.5 s |
 | [2026-12-11 22:35](https://github.com/antonii-devfoxlabs/shoplab-suite/actions/runs/48890103531) | merge | 15549da | green | 61 | 0 | 0 | 67 | 19.4 s |
 | [2026-12-11 22:21](https://github.com/antonii-devfoxlabs/shoplab-suite/actions/runs/48887891100) | merge | 777ed5d | green | 61 | 0 | 0 | 67 | 15.8 s |
@@ -34,7 +35,6 @@ job adds a line to runs.jsonl after each run (docs/pipeline.md).
 | [2026-12-11 14:32](https://github.com/antonii-devfoxlabs/shoplab-suite/actions/runs/48803167247) | merge | 307ecca | green | 39 | 0 | 0 | 47 | 18 s |
 | [2026-12-11 14:31](https://github.com/antonii-devfoxlabs/shoplab-suite/actions/runs/48803053547) | merge | 4484da1 | green | 39 | 0 | 0 | 47 | 19.8 s |
 | [2026-12-11 14:00](https://github.com/antonii-devfoxlabs/shoplab-suite/actions/runs/48797554654) | merge | 78d503f | green | 39 | 0 | 0 | 47 | 20 s |
-| [2026-12-11 13:57](https://github.com/antonii-devfoxlabs/shoplab-suite/actions/runs/48796699689) | merge | c8ff60d | green | 39 | 0 | 0 | 47 | 15.1 s |
 
 ## Tests that were not green
 
@@ -42,7 +42,7 @@ The last 30 runs, newest on the left. ● failed or flaky; ○ passed, skipped o
 
 | Test | Owner | Runs | Not green |
 | --- | --- | --- | ---: |
-| tests/ui/cart.spec.ts › the cart badge › adding a product makes it say 1 | Kofi | ○○○○○●○○○○○○○○●○○○○○○○○○○○○○○○ | 2 of 30 |
-| tests/api/cart.spec.ts › the cart API › adding Desk Mat puts one item in the cart | Kofi | ○○○○○○○○○○○○○○●○○○○○○○○○○○○○○○ | 1 of 30 |
-| tests/api/catalogue.spec.ts › the products API › searching for Desk finds only products with Desk in the name | Marta | ○○○○○○○○○○○○○○●○○○○○○○○○○○○○○○ | 1 of 30 |
-| tests/ui/catalogue.spec.ts › the product cards › opening Cable Organizer shows its page | Marta | ○○○○○○○○○○○○○○●○○○○○○○○○○○○○○○ | 1 of 30 |
+| tests/ui/cart.spec.ts › the cart badge › adding a product makes it say 1 | Kofi | ○○○○○○●○○○○○○○○●○○○○○○○○○○○○○○ | 2 of 30 |
+| tests/api/cart.spec.ts › the cart API › adding Desk Mat puts one item in the cart | Kofi | ○○○○○○○○○○○○○○○●○○○○○○○○○○○○○○ | 1 of 30 |
+| tests/api/catalogue.spec.ts › the products API › searching for Desk finds only products with Desk in the name | Marta | ○○○○○○○○○○○○○○○●○○○○○○○○○○○○○○ | 1 of 30 |
+| tests/ui/catalogue.spec.ts › the product cards › opening Cable Organizer shows its page | Marta | ○○○○○○○○○○○○○○○●○○○○○○○○○○○○○○ | 1 of 30 |
