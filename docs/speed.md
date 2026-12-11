@@ -379,7 +379,9 @@ selection too.
 Two clocks run on every pipeline. **Wall time** is what a person waits
 for. **Billed minutes** are what the repository's owner pays for:
 GitHub bills every job on its own, from its start to its end, rounded
-up to the next whole minute. A skipped job bills nothing.
+up to the next whole minute. A skipped job bills nothing, and a re-run
+bills every attempt again (GitHub's billing rules on 11 December 2026;
+they may change).
 
 `npm run minutes -- <owner>/<repository> <run>` prints a run's jobs,
 their time, the time their test steps took, and the minutes each one
@@ -415,10 +417,10 @@ Larger runners need the Team or Enterprise Cloud plan, and are billed
 in public repositories too. A job's `timeout-minutes` defaults to 360:
 the 15 in `tests.yml` caps what a hung job can bill.
 
-Playwright's default is half the machine's cores (`--workers`, "default:
-50%"): 2 workers on a public `ubuntu-latest`, 1 on a private one. The
-same workflow is slower on a private repository unless the config
-names the workers.
+Playwright's default is half the machine's logical cores (`--workers`,
+"default: 50%"): 2 workers on a public `ubuntu-latest`, 1 on a private
+one. The same workflow is slower on a private repository unless the
+config names the workers.
 
 What each lever costs, on the machine of "The baseline" (11 December
 2026, three runs each, local shop):
@@ -452,8 +454,10 @@ on the machine of "The baseline", 11 December 2026, local shop:
 
 Half of the start is 9.3 s. The module's code (mostly the kept cart,
 2.7.5) took about 3 s off at 2 workers. The rest of the half comes from
-lanes: 6 workers reach it, 4 do not quite. On this machine the lanes
-are free: it has 12 cores and runs 6 workers by default. On CI they are
-not: 6 workers need a runner with 6 cores or more, a larger runner on
-any repository. For 10 seconds less in a job of about 70, nobody
-waits, so the pipeline keeps its runner.
+lanes: 6 workers reach it in one run of three (8.5 s) and miss it by
+0.1 to 0.2 s in the other two; 4 workers do not. On this machine the
+lanes are free: it has 12 logical cores and runs 6 workers by default.
+On CI they are not: 6 workers need a runner with 6 logical cores or
+more, a larger runner with 8, which is billed on any repository. For
+about 6 seconds less in a job of about 70, nobody waits, so the
+pipeline keeps its runner.
