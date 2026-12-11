@@ -41,6 +41,8 @@ jobs:
         # the push prints holds the digest to pin in tests.yml
         run: |
           image="ghcr.io/${GITHUB_REPOSITORY,,}-ci:${GITHUB_SHA}"
-          docker build --file ci/Dockerfile --tag "$image" --provenance=false \
-            --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" .
+          source="https://github.com/${GITHUB_REPOSITORY}"
+          docker build --file ci/Dockerfile --tag "$image" \
+            --label "org.opencontainers.image.source=$source" \
+            --provenance=false .
           docker push "$image"
