@@ -1,8 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
-import {
-  type JSONReport,
-  type JSONReportSuite,
-} from "@playwright/test/reporter";
+// Types only, so Node.js drops this line when it runs the file: the
+// report job, which can write, installs no packages (lesson 2.8.6)
+import type { JSONReport, JSONReportSuite } from "@playwright/test/reporter";
 
 // What the report job knows about one run of the pipeline (lesson
 // 2.8.4): each test job's outcome, as GitHub gives it, and its tests'
