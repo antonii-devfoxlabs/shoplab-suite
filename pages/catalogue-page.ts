@@ -55,7 +55,9 @@ export class CataloguePage {
     await this.productLink(name).click();
   }
 
-  async addToCart(name: string) {
+  // By the product's name, so it is never mixed up with the product
+  // page's addToCart, which takes a quantity
+  async addToCartByName(name: string) {
     await this.product(name)
       .getByRole("button", { name: "Add to Cart" })
       .click();
