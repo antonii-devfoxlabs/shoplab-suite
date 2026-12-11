@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { githubRun } from "../config/github.ts";
+import { onDuty, ownerOf, triageBy } from "../config/triage.ts";
 import {
   historyFolder,
   parseHistory,
@@ -12,7 +13,8 @@ import {
 // issue of this repository: it opens when main turns red, gets a comment
 // when other tests turn red, and closes when main is green again. Every
 // other run sends nothing. Everyone who watches the repository gets the
-// issue and its comments.
+// issue and its comments. Each red names who triages it, by when, and
+// the owner of each test (lesson 2.8.5, docs/triage.md).
 //
 //   npm run notify                          after the history step
 //   npm run notify -- --replay upstream/history
@@ -55,8 +57,28 @@ function listOf(entry: HistoryEntry): string {
     return "No test was red: a job ended before its tests. Read its log.";
   }
   return entry.notGreen
-    .map((test) => `- ${test.verdict}: ${test.name}`)
+    .map(
+      (test) =>
+        `- ${test.verdict}: ${test.name} (owner: ${ownerOf(test.name)})`,
+    )
     .join("\n");
+}
+
+// The person on duty when the red is due, and when that is
+export function triageOf(entry: HistoryEntry) {
+  const due = triageBy(new Date(entry.finishedAt));
+  return {
+    who: onDuty(due),
+    by: `${due.toISOString().slice(0, 16).replace("T", " ")} UTC`,
+  };
+}
+
+function triageLine(entry: HistoryEntry): string {
+  const { who, by } = triageOf(entry);
+  return (
+    `Triage: ${who}, on duty, by ${by}. Write the kind, the owner and ` +
+    "the date here (docs/triage.md)."
+  );
 }
 
 function messageOf(action: Action, entry: HistoryEntry): string {
@@ -64,6 +86,7 @@ function messageOf(action: Action, entry: HistoryEntry): string {
   if (action === "open") {
     return [
       `${run}\n`,
+      `${triageLine(entry)}\n`,
       `Not green:\n${listOf(entry)}\n`,
       "The run's Summary page names each test's error and the report " +
         "that holds its trace. This issue closes itself when a run of " +
@@ -71,9 +94,15 @@ function messageOf(action: Action, entry: HistoryEntry): string {
     ].join("\n");
   }
   if (action === "comment") {
-    return `Still red, with other tests. ${run}\n\n${listOf(entry)}`;
+    return (
+      `Still red, with other tests. ${run}\n\n${triageLine(entry)}\n\n` +
+      listOf(entry)
+    );
   }
-  return `Green again. ${run}`;
+  return (
+    `Green again. ${run}\n\nGreen is not triaged: a red that has no ` +
+    "kind, owner and date above still gets them (docs/triage.md)."
+  );
 }
 
 // The open notice, if any: an open issue with the notice's title
@@ -159,8 +188,11 @@ function replay(entries: HistoryEntry[], ref: string) {
       close: "close: green again",
     }[action];
     const tests = entry.red ? `, ${entry.notGreen.length} not green` : "";
+    const { who, by } = triageOf(entry);
+    const triage = entry.red ? `; ${who} by ${by.slice(5, 16)}` : "";
     console.log(
-      `${when}  ${entry.stage.padEnd(5)}  ${entry.commit}  ${what}${tests}`,
+      `${when}  ${entry.stage.padEnd(5)}  ${entry.commit}  ${what}` +
+        `${tests}${triage}`,
     );
   });
   const plural = messages === 1 ? "" : "s";
