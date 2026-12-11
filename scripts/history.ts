@@ -195,7 +195,7 @@ function add(jobs: JobResult[]) {
     if (tryGit("-C", historyFolder, "push", "origin", historyBranch)) {
       console.log(
         `Added run ${entry.run} (${entry.red ? "red" : "green"}) to the ` +
-          `history: ${entries.length} runs on the branch ${historyBranch}`,
+          `history: ${runsOf(entries.length)} on the branch ${historyBranch}`,
       );
       return;
     }
@@ -213,4 +213,9 @@ if (import.meta.main) {
     process.exit(1);
   }
   add(readResults(folder, outcomes));
+}
+
+// "1 run", "121 runs"
+export function runsOf(count: number): string {
+  return `${count} run${count === 1 ? "" : "s"}`;
 }
