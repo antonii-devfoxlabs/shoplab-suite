@@ -12,8 +12,14 @@ export default defineConfig({
   retries: 0,
   expect: { timeout: 5_000 },
   // Two reports of every run: a line per test in the terminal, and an
-  // HTML report in playwright-report/ to open after it (lesson 10.4)
-  reporter: [["list"], ["html", { open: "never" }]],
+  // HTML report in playwright-report/ to open after it (lesson 10.4).
+  // The third is for scripts: every result in one JSON file, which the
+  // pipeline's report job reads (lesson 2.8.4)
+  reporter: [
+    ["list"],
+    ["html", { open: "never" }],
+    ["json", { outputFile: "test-results/results.json" }],
+  ],
   use: {
     // The shop to test, from the settings: build 1.0 unless you say
     // otherwise (config/settings.ts)

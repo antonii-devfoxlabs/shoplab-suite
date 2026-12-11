@@ -4,7 +4,8 @@
 # green with every change in it? Night: the same commit against a shop
 # that may have changed; did anything outside the code change? Its red
 # goes to a person, not to a merge button. Each stage's environment, the
-# shop its tests talk to, is in docs/pipeline.md (2.8.3)
+# shop its tests talk to, is in docs/pipeline.md (2.8.3). After every
+# stage the report job tells people what happened (2.8.4)
 name: Tests
 
 on:
@@ -99,6 +100,18 @@ jobs:
           path: playwright-report/
           retention-days: 30
 
+      - name: Keep the results for the report job
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: test-results/results.json
+          # Missing when the job ended before its tests: the report job
+          # says so itself
+          if-no-files-found: ignore
+          # Only the report job of this run reads it
+          retention-days: 1
+
   services:
     # The API tests against ShopLab's services, started inside this job
     # from one pinned commit: a shop made for this run alone, with fresh
@@ -154,6 +167,77 @@ jobs:
           name: services-report
           path: playwright-report/
           retention-days: 30
+
+      - name: Keep the results for the report job
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: services-results
+          path: test-results/results.json
+          if-no-files-found: ignore
+          retention-days: 1
+
+  report:
+    # The run, told to people (2.8.4). After every stage, a summary on
+    # the run's page: what failed, why, and which report holds it. After
+    # a merge and at night, the run also goes into the history, kept on
+    # the branch "history", and a notice tells people when main turns
+    # red and when it is green again
+    needs: [test, services]
+    # Also after a red job: a red run is when people need it most
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # What this job's token may do, and nothing more: push the history
+    # branch, open and close the notice, pull the suite's image. Lesson
+    # 2.8.6 is about tokens
+    permissions:
+      contents: write
+      issues: write
+      packages: read
+    # The suite's own image (ci/Dockerfile): the same system, Node.js and
+    # Chromium in every run, pinned by its digest (2.8.2)
+    container:
+      # The digest is long, so the \ continues it on the next line
+      image: "ghcr.io/antonii-devfoxlabs/shoplab-suite-ci@sha256:\
+        a9b360ac938eeafef9fb2bbbd77cc347cefcf47f8b363504dd8fc5ff86e43906"
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Get the suite's code
+        uses: actions/checkout@v7
+
+      - name: Install the packages
+        run: npm ci
+
+      - name: Get every job's results
+        uses: actions/download-artifact@v8
+        with:
+          pattern: "*-results"
+          path: results
+
+      - name: Write the summary
+        # Each job's outcome comes from GitHub: success, failure, or
+        # skipped when the stage does not run it
+        run: >-
+          npm run --silent summary -- results
+          test=${{ needs.test.result }}
+          services=${{ needs.services.result }}
+          >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Add the run to the history
+        if: github.event_name == 'push' || github.event_name == 'schedule'
+        run: >-
+          npm run history -- add results
+          test=${{ needs.test.result }}
+          services=${{ needs.services.result }}
+
+      - name: Tell people when main changes colour
+        if: github.event_name == 'push' || github.event_name == 'schedule'
+        run: npm run notify
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   burn-in:
     # Before a pull request is merged, every test it adds or changes runs
