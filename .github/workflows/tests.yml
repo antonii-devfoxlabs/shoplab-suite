@@ -31,7 +31,9 @@ jobs:
     # The suite's own image (ci/Dockerfile): the same system, Node.js and
     # Chromium in every run, pinned by its digest (2.8.2)
     container:
-      image: ghcr.io/antonii-devfoxlabs/shoplab-suite-ci@sha256:34656f12d3f7ea2f495ed6c1b95600ae4f09a1e799a085f33d959eee46883624
+      # The digest is long, so the \ continues it on the next line
+      image: "ghcr.io/antonii-devfoxlabs/shoplab-suite-ci@sha256:\
+        34656f12d3f7ea2f495ed6c1b95600ae4f09a1e799a085f33d959eee46883624"
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
@@ -112,7 +114,9 @@ jobs:
     # The suite's own image (ci/Dockerfile): the same system, Node.js and
     # Chromium in every run, pinned by its digest (2.8.2)
     container:
-      image: ghcr.io/antonii-devfoxlabs/shoplab-suite-ci@sha256:34656f12d3f7ea2f495ed6c1b95600ae4f09a1e799a085f33d959eee46883624
+      # The digest is long, so the \ continues it on the next line
+      image: "ghcr.io/antonii-devfoxlabs/shoplab-suite-ci@sha256:\
+        34656f12d3f7ea2f495ed6c1b95600ae4f09a1e799a085f33d959eee46883624"
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
@@ -164,7 +168,9 @@ jobs:
     # The suite's own image (ci/Dockerfile): the same system, Node.js and
     # Chromium in every run, pinned by its digest (2.8.2)
     container:
-      image: ghcr.io/antonii-devfoxlabs/shoplab-suite-ci@sha256:34656f12d3f7ea2f495ed6c1b95600ae4f09a1e799a085f33d959eee46883624
+      # The digest is long, so the \ continues it on the next line
+      image: "ghcr.io/antonii-devfoxlabs/shoplab-suite-ci@sha256:\
+        34656f12d3f7ea2f495ed6c1b95600ae4f09a1e799a085f33d959eee46883624"
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
