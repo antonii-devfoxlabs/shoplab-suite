@@ -11,10 +11,11 @@ FROM node:24.22.3-trixie-slim@sha256:4d00acb4bcc42c454c4eb801526f7ad7f772ea3bd4f
 # folder of its own, so the default under ~/.cache would not be found
 ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 
-# Git: actions/checkout needs it to fetch the history that the burn-in's
-# --only-changed compares against
+# Git, for actions/checkout and the history the burn-in's --only-changed
+# compares against, and the certificates git needs to trust github.com.
+# A slim image holds only what you put in it
 RUN apt-get update \
-  && apt-get install --yes --no-install-recommends git \
+  && apt-get install --yes --no-install-recommends git ca-certificates \
   && rm -rf /var/lib/apt/lists/*
 
 # Chromium for the Playwright version in package-lock.json, with its
