@@ -145,7 +145,9 @@ function printProcesses(tests: Profiled[], workers: number) {
       if (!before) started.lane++;
       else if (test.process === before.process) return;
       else if (!before.passed) started.failure++;
-      else if (test.project !== before.project) started.project++;
+      // Otherwise the test needs a worker set up another way: in this
+      // suite, a test of another project
+      else started.project++;
     });
   }
   const all = started.lane + started.project + started.failure;
