@@ -7,6 +7,8 @@ export const githubRun = {
   api: process.env.GITHUB_API_URL ?? "https://api.github.com",
   repository: process.env.GITHUB_REPOSITORY ?? "",
   runId: process.env.GITHUB_RUN_ID ?? "",
+  // 1, then 2 after Re-run failed jobs: the same run, tried again
+  attempt: Number(process.env.GITHUB_RUN_ATTEMPT ?? "1"),
   event: process.env.GITHUB_EVENT_NAME ?? "",
   branch: process.env.GITHUB_REF_NAME ?? "",
   commit: process.env.GITHUB_SHA ?? "",

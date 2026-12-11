@@ -12,19 +12,19 @@ Each part comes from a lesson of Module 8. The workflow is
   Those are steps and jobs now.)
 - **A gate**: what a stage's red sets off. On a pull request, the
   merge stops. On main, new work waits until main is green again. At
-  night, a person goes to look. A red that sets nothing off is only a
-  report.
+  night, the person on triage duty looks (`docs/triage.md`). A red that
+  sets nothing off is only a report.
 - **What a green run proves**: only what ran, against what it ran,
   at that moment. Nothing more.
 - **Where a check goes**: the earliest stage whose time budget it fits
   and whose environment can run it. A later stage runs what an
   earlier one cannot afford or cannot see.
 
-| Stage        | Starts on                                         | Runs                                            | Against                                                         | Its red                                       | A green run proves                                        |
-| ------------ | ------------------------------------------------- | ----------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------- | --------------------------------------------------------- |
-| Pull request | Every push to a pull request                      | `test`, `services`, then `burn-in`, `report`    | The services, started in the job; the deployed shop, as a guest | Stops the merge, once the checks are required | The change works with main as it was when the run started |
-| Merge        | A push to `main` (`my-suite` in a learner's copy) | `test`, `services`, `quarantine`, then `report` | The services, started in the job; the deployed shop, as a guest | Holds new work until main is green again      | Main works, with every change merged so far               |
-| Night        | 02:30 UTC, often hours late                       | `test`, `quarantine`, then `report`             | The deployed shop, as a guest                                   | Sends a person to look; no change waits on it | Main still works with the shop as it is that day          |
+| Stage        | Starts on                                         | Runs                                            | Against                                                         | Its red                                        | A green run proves                                        |
+| ------------ | ------------------------------------------------- | ----------------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------- | --------------------------------------------------------- |
+| Pull request | Every push to a pull request                      | `test`, `services`, then `burn-in`, `report`    | The services, started in the job; the deployed shop, as a guest | Stops the merge, once the checks are required  | The change works with main as it was when the run started |
+| Merge        | A push to `main` (`my-suite` in a learner's copy) | `test`, `services`, `quarantine`, then `report` | The services, started in the job; the deployed shop, as a guest | Holds new work until main is green again       | Main works, with every change merged so far               |
+| Night        | 02:30 UTC, often hours late                       | `test`, `quarantine`, then `report`             | The deployed shop, as a guest                                   | The person on triage duty looks; nothing waits | Main still works with the shop as it is that day          |
 
 ### Why each stage is there
 
@@ -126,8 +126,10 @@ more things, and the `report` job gives them, after every other job:
   `npm run notify -- --replay upstream/history` prints what a history
   would have sent: for the 120 runs of main from 7 to 11 December 2026,
   8 messages.
-- **Who acts on a notice, and by when**, is the next part of the
-  pipeline (2.8.5). The notice only makes sure that someone hears.
+- **Who acts on a notice, and by when**, is `docs/triage.md` (2.8.5):
+  the notice names the person on triage duty, the time the red is due,
+  and the owner of each test. The notice makes sure that someone hears;
+  triage makes sure that one person acts.
 
 ## The tools every run gets
 
