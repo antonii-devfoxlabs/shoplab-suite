@@ -11,7 +11,8 @@ export const workingHours = { start: 8, end: 16 };
 
 const hour = 60 * 60 * 1000;
 const week = 7 * 24 * hour;
-// The Monday the rota starts from: its first name has that week
+// The Monday the rota starts from. The first name, Marta, is on duty
+// that week
 const firstMonday = Date.UTC(2026, 0, 5);
 
 // Monday to Friday
