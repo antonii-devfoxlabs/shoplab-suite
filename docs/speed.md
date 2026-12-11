@@ -155,3 +155,49 @@ again. So `.github/workflows/shards.yml` runs only by hand: three shards
 would add two machines' worth of getting ready to save at most the 14 s
 to 21 s of tests. Shard when the tests take much longer than getting a
 machine ready.
+
+## What the runs share
+
+Accounts of their own (per worker, per shard) split the data. Five things
+stay shared by every worker of every run, and each needs its own answer:
+own it (a copy per run or per worker) or ration it (fewer workers at
+once). A run can be only as wide as the narrowest thing its workers share.
+
+| Shared thing        | How it fails                                   | The way out                                    |
+| ------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| Folders             | Two runs in one checkout delete each other's   | `--output` and report folders of its own       |
+| Ports               | A second server on a port fails to start       | One copy per machine, or port 0 (any free one) |
+| The database        | Connections run out; a reset breaks the others | A database of its own for a run that resets it |
+| Another's limit     | 429 above it, counted for every worker at once | A virtual service; a project with `workers: 1` |
+| The shop's capacity | Slower answers; timeouts only under load       | Measure where more workers stop paying         |
+
+Two shards at once in one folder, after the accounts were split, on the
+machine of "The baseline" (11 December 2026): shard 2 had 6, 4 and 6 red
+tests in three runs, each with `ENOENT` when its trace was saved. Each
+worker process keeps its traces in `test-results/.playwright-artifacts-<n>`,
+`<n>` its `workerIndex`, and deletes the folder when it ends; both runs
+count from 0. With `--output=test-results/shard-1` and `shard-2`: 38
+passed in both, three runs out of three.
+
+The whole suite against a local ShopLab by number of workers, the middle
+of three runs (the spread in brackets). Requests is the time all tests
+waited for the shop's answers, added up:
+
+| Workers | Wall time          | Requests |
+| ------- | ------------------ | -------- |
+| 1       | 34.1 s (33.4–38.5) | 9.6 s    |
+| 2       | 18.4 s (18.3–18.9) | 9.6 s    |
+| 4       | 11.6 s (11.6–11.7) | 9.7 s    |
+| 6       | 9.6 s (9.4–10.4)   | 9.8 s    |
+| 8       | 9.2 s (9.2–9.4)    | 10.0 s   |
+| 12      | 9.0 s (8.9–9.3)    | 11.0 s   |
+| 16      | 9.2 s (8.8–9.7)    | 11.8 s   |
+| 24      | 10.8 s (10.6–11.7) | 15.3 s   |
+
+Past 8 workers, more workers buy nothing here, and at 24 the run is
+slower: the shop and the tests share this machine's cores. Against the
+services with the gateway limited to 0.05 of a processor
+(`docker update --cpus 0.05 shoplab-services-gateway-1`), `tests/api`
+ten times over without `@SV-10` took 24.2–30.1 s with 1 worker,
+16.9–21.1 s with 4 and 15.4–21.1 s with 12; with `--timeout=3000`, 24
+workers had 19, 83 and 24 red tests of 201, and 2 workers 0, 0 and 2.
