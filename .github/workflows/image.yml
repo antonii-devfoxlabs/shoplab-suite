@@ -35,10 +35,13 @@ jobs:
       - name: Build the image and publish it
         # The name is the repository's, in lower case, as the registry
         # wants. The label links the image to the repository, so the
-        # repository's workflows may pull it. The last line the push
-        # prints holds the digest to pin in tests.yml
+        # repository's workflows may pull it. --provenance=false keeps
+        # the image one plain manifest: with the build record Docker
+        # adds by default, the registry cannot read the label, and
+        # refuses the push with "denied". The last line the push prints
+        # holds the digest to pin in tests.yml
         run: |
           image="ghcr.io/${GITHUB_REPOSITORY,,}-ci:${GITHUB_SHA}"
-          docker build --file ci/Dockerfile --tag "$image" \
+          docker build --file ci/Dockerfile --tag "$image" --provenance=false \
             --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" .
           docker push "$image"
