@@ -70,7 +70,8 @@ export default class ProfileReporter {
       add("Test code", Math.max(0, result.duration - counted));
     }
     this.tests.push({
-      name: test.titlePath().slice(2).join(" › "),
+      // The file's folder joined with / on every system, Windows too
+      name: test.titlePath().slice(2).join(" › ").replaceAll("\\", "/"),
       worker: result.parallelIndex,
       start: result.startTime.getTime(),
       duration: result.duration,
