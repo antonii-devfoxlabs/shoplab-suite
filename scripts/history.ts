@@ -23,6 +23,10 @@ const historyBranch = "history";
 // up; a test of the services job is named "services: <test>"
 export type HistoryEntry = {
   run: string;
+  // Re-run failed jobs tries the same run again (lesson 2.8.5). Each
+  // attempt gets its own line, so a red that passed on its second try
+  // stays in the history. Lines from before 2.8.5 have no attempt: 1
+  attempt?: number;
   url: string;
   branch: string;
   stage: "merge" | "night";
@@ -56,6 +60,7 @@ export function entryOf(jobs: JobResult[]): HistoryEntry {
     counted.reduce((total, counts) => total + pick(counts), 0);
   return {
     run: githubRun.runId,
+    attempt: githubRun.attempt,
     url:
       `${githubRun.server}/${githubRun.repository}` +
       `/actions/runs/${githubRun.runId}`,
@@ -98,8 +103,10 @@ export function pageOf(entries: HistoryEntry[]): string {
   for (const entry of newest) {
     const { passed, failed, flaky, skipped, seconds } = entry.counts;
     const when = entry.finishedAt.slice(0, 16).replace("T", " ");
+    const attempt =
+      (entry.attempt ?? 1) > 1 ? `, attempt ${entry.attempt}` : "";
     lines.push(
-      `| [${when}](${entry.url}) | ${entry.stage} | ${entry.commit} ` +
+      `| [${when}](${entry.url}) | ${entry.stage} | ${entry.commit}${attempt} ` +
         `| ${entry.red ? "red" : "green"} | ${passed} | ${failed} ` +
         `| ${flaky} | ${skipped} | ${seconds} s |`,
     );
@@ -193,11 +200,15 @@ function add(jobs: JobResult[]) {
       "commit",
       "--quiet",
       "-m",
-      `Add run ${entry.run}: ${entry.stage}, ${entry.red ? "red" : "green"}`,
+      `Add run ${entry.run}, attempt ${entry.attempt}: ${entry.stage}, ` +
+        (entry.red ? "red" : "green"),
     );
     if (tryGit("-C", historyFolder, "push", "origin", historyBranch)) {
+      const again =
+        (entry.attempt ?? 1) > 1 ? `, attempt ${entry.attempt},` : "";
       console.log(
-        `Added run ${entry.run} (${entry.red ? "red" : "green"}) to the ` +
+        `Added run ${entry.run}${again} (${entry.red ? "red" : "green"}) ` +
+          "to the " +
           `history: ${runsOf(entries.length)} on the branch ${historyBranch}`,
       );
       return;
