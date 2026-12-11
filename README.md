@@ -95,7 +95,7 @@ These files are in the repository, so every copy has them:
 | `config/owners.ts`                         | Who answers for each test file (2.7.7)                                                             |
 | `scripts/minutes.ts`                       | `npm run minutes -- <owner>/<repository> <run>`: what each job of a run bills (2.7.8)              |
 | `docs/speed.md`                            | Speed: profile, processes, shards, shared things, setup, runtime, selection, money (2.7.1–2.7.8)   |
-| `docs/pipeline.md`                         | The pipeline: stages, gates, what a green run proves; the tools each run gets (2.8.1, 2.8.2)       |
+| `docs/pipeline.md`                         | The pipeline: stages, gates, environments, what a green proves; each run's tools (2.8.1–2.8.3)     |
 | `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                                            |
 | `docs/level-1-checklist.md`                | The whole suite against Level 1's promise (Module 10)                                              |
 | `pull_request_template.md`                 | What every pull request says before its review (Module 10)                                         |
