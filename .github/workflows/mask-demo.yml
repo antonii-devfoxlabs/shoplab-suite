@@ -31,9 +31,12 @@ jobs:
           echo "::add-mask::$password"
           echo "After the mask: $password"
 
-      - name: Print the same password in base64
-        # Only the exact value is masked. The same password, written
-        # another way, is a different text, and the log shows it
+      - name: Print the same password written other ways
+        # The runner also blanks out a few common encodings of a masked
+        # value, base64 among them. Any other way of writing it is a
+        # different text, and the log shows it
         run: |
           password="pool-$GITHUB_RUN_ID"
           echo "In base64: $(printf '%s' "$password" | base64)"
+          echo "In hex: $(printf '%s' "$password" | od -An -tx1 | tr -d ' ')"
+          echo "Letter by letter: $(echo "$password" | sed 's/./& /g')"
