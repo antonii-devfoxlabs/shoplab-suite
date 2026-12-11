@@ -14,7 +14,7 @@ test.describe("the cart badge", { tag: "@SL-4" }, () => {
     { tag: "@smoke" },
     async ({ catalogue }) => {
       // Act
-      await catalogue.addToCart("Cable Organizer");
+      await catalogue.addToCartByName("Cable Organizer");
 
       // Assert
       await expect(catalogue.header.cartCount).toHaveText("1");
