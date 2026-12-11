@@ -11,12 +11,13 @@
     "flake-rate": "node scripts/flake-rate.ts",
     "find-polluter": "node scripts/find-polluter.ts",
     "quarantine": "node scripts/quarantine.ts",
+    "owners": "node scripts/owners.ts",
     "profile": "playwright test --reporter=dot,./scripts/profile-reporter.ts",
     "page-requests": "node scripts/page-requests.ts",
     "lint": "oxlint",
     "format": "prettier --write .",
     "check:code": "tsc --noEmit && oxlint && prettier --check .",
-    "check": "npm run check:code && npm run quarantine && playwright test --forbid-only --grep-invert @quarantine"
+    "check": "npm run check:code && npm run quarantine && npm run owners && playwright test --forbid-only --grep-invert @quarantine"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
