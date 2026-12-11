@@ -1,0 +1,46 @@
+# Builds the suite's CI image from ci/Dockerfile and publishes it to the
+# repository's own packages on GitHub (2.8.2). It runs on a pull request
+# that changes what goes into the image, or by the button. No test uses
+# the new image until its digest is written into tests.yml, in that same
+# pull request
+name: CI image
+
+on:
+  pull_request:
+    # Only when the image's inputs change: the Dockerfile, or the lock
+    # file that names the Playwright version and so the browser
+    paths:
+      - ci/Dockerfile
+      - package-lock.json
+  workflow_dispatch:
+
+# The token this workflow gets may publish packages; nothing more
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Get the suite's code
+        uses: actions/checkout@v7
+
+      - name: Sign in to GitHub's container registry
+        run: >-
+          echo "${{ secrets.GITHUB_TOKEN }}" |
+          docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Build the image and publish it
+        # The name is the repository's, in lower case, as the registry
+        # wants. The label links the image to the repository, so the
+        # repository's workflows may pull it. --provenance=false leaves
+        # out the build record Docker adds by default: with it, the
+        # registry refused the first push with "denied". The last line
+        # the push prints holds the digest to pin in tests.yml
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}-ci:${GITHUB_SHA}"
+          docker build --file ci/Dockerfile --tag "$image" --provenance=false \
+            --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" .
+          docker push "$image"

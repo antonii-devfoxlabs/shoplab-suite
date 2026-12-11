@@ -1,0 +1,34 @@
+# The suite's CI image (2.8.2): the operating system, Node.js and
+# Chromium with the system libraries it needs, the same in every run.
+# The packages are not in it: each run installs them with npm ci, from
+# package-lock.json
+
+# Node.js 24.22.3 on Debian 13 (trixie), pinned by its digest. A tag
+# can be moved to another image; a digest names one image for good
+FROM node:24.22.3-trixie-slim@sha256:4d00acb4bcc42c454c4eb801526f7ad7f772ea3bd4fd168c5cc2e384abcbb9d4
+
+# Where Playwright keeps its browsers. A job in a container gets a home
+# folder of its own, so the default under ~/.cache would not be found
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+
+# Git, for actions/checkout and the history the burn-in's --only-changed
+# compares against, and the certificates git needs to trust github.com.
+# A slim image holds only what you put in it
+RUN apt-get update \
+  && apt-get install --yes --no-install-recommends git ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+
+# The job's folder belongs to the runner's user, and the job runs as
+# root, so git would refuse it as "dubious ownership". In this image
+# every folder is the job's own
+RUN git config --system --add safe.directory '*'
+
+# Chromium for the Playwright version in package-lock.json, with its
+# system libraries. The lock file names the version, so an upgrade
+# changes one file, and the image is built again from it
+WORKDIR /tmp/suite
+COPY package.json package-lock.json ./
+RUN npm ci \
+  && npx playwright install --with-deps chromium \
+  && rm -rf /tmp/suite /root/.npm /var/lib/apt/lists/*
+WORKDIR /
