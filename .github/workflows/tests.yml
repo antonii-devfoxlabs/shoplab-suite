@@ -28,20 +28,21 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # The suite's own image (ci/Dockerfile): the same system, Node.js and
+    # Chromium in every run, pinned by its digest (2.8.2)
+    container:
+      image: ghcr.io/antonii-devfoxlabs/shoplab-suite-ci@sha256:1f2974293f867e0c1d4106a76fc7de99a7eae8bd8b02656e337c96ccd17e8f3d
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+      # Chromium needs more shared memory than Docker gives by default
+      options: --ipc=host
     steps:
       - name: Get the suite's code
         uses: actions/checkout@v7
 
-      - name: Install Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-
       - name: Install the packages
         run: npm ci
-
-      - name: Install the browser
-        run: npx playwright install --with-deps chromium
 
       - name: Run the smoke tests
         # The shop's main road first: if it is broken, the run stops
@@ -108,6 +109,15 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # The suite's own image (ci/Dockerfile): the same system, Node.js and
+    # Chromium in every run, pinned by its digest (2.8.2)
+    container:
+      image: ghcr.io/antonii-devfoxlabs/shoplab-suite-ci@sha256:1f2974293f867e0c1d4106a76fc7de99a7eae8bd8b02656e337c96ccd17e8f3d
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+      # Chromium needs more shared memory than Docker gives by default
+      options: --ipc=host
     steps:
       - name: Get the suite's code, with the branch it merges into
         uses: actions/checkout@v7
@@ -116,16 +126,8 @@ jobs:
           # origin/main to compare with, and --only-changed stops
           fetch-depth: 0
 
-      - name: Install Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-
       - name: Install the packages
         run: npm ci
-
-      - name: Install the browser
-        run: npx playwright install --with-deps chromium
 
       - name: Run each changed test ten times
         # The test files the pull request changed, and those that import a
@@ -159,20 +161,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     continue-on-error: true
+    # The suite's own image (ci/Dockerfile): the same system, Node.js and
+    # Chromium in every run, pinned by its digest (2.8.2)
+    container:
+      image: ghcr.io/antonii-devfoxlabs/shoplab-suite-ci@sha256:1f2974293f867e0c1d4106a76fc7de99a7eae8bd8b02656e337c96ccd17e8f3d
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+      # Chromium needs more shared memory than Docker gives by default
+      options: --ipc=host
     steps:
       - name: Get the suite's code
         uses: actions/checkout@v7
 
-      - name: Install Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-
       - name: Install the packages
         run: npm ci
-
-      - name: Install the browser
-        run: npx playwright install --with-deps chromium
 
       - name: Run the quarantined tests ten times
         # With none in quarantine, nothing runs and the step passes
