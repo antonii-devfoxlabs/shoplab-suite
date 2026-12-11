@@ -1,0 +1,39 @@
+# What GitHub blanks out in a run's log, and what it does not (lesson
+# 2.8.6). Runs on a push to the branch mask-demo only. The password here
+# is invented, made from the run's number: it opens nothing
+name: Mask demo
+
+on:
+  push:
+    branches: [mask-demo]
+
+# This job needs nothing from its token
+permissions: {}
+
+jobs:
+  mask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Print the job's token
+        # GITHUB_TOKEN is a secret: the log shows *** in its place
+        run: echo "The token is $TOKEN"
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Print an invented password, then mask it
+        # A value that is not a secret is printed as it is, until the
+        # step registers it with ::add-mask::. Then it is blanked out
+        # like a secret, from that line on, in every later step too
+        run: |
+          password="pool-$GITHUB_RUN_ID"
+          echo "Before the mask: $password"
+          echo "::add-mask::$password"
+          echo "After the mask: $password"
+
+      - name: Print the same password in base64
+        # Only the exact value is masked. The same password, written
+        # another way, is a different text, and the log shows it
+        run: |
+          password="pool-$GITHUB_RUN_ID"
+          echo "In base64: $(printf '%s' "$password" | base64)"
