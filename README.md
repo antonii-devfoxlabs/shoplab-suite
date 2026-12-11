@@ -89,8 +89,8 @@ These files are in the repository, so every copy has them:
 | `scripts/flake-rate.ts`                    | `npm run flake-rate`: the run history, each red test and its count (2.6.1)                         |
 | `scripts/find-polluter.ts`                 | `npm run find-polluter -- <file>:<line>`: what turns it red (2.6.4)                                |
 | `scripts/quarantine.ts`                    | `npm run quarantine`: each quarantined test has an owner, an issue and a date (2.6.8)              |
-| `scripts/profile-reporter.ts`              | `npm run profile`: where a run's time goes, by phase and by worker; the slowest tests (2.7.1)      |
-| `docs/speed.md`                            | Speed: wall time, test time, the profile, the baseline (2.7.1)                                     |
+| `scripts/profile-reporter.ts`              | `npm run profile`: time by phase, by worker, by test; worker processes (2.7.1, 2.7.2)              |
+| `docs/speed.md`                            | Speed: the profile, the baseline (2.7.1); processes, per file or per test (2.7.2)                  |
 | `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                                            |
 | `docs/level-1-checklist.md`                | The whole suite against Level 1's promise (Module 10)                                              |
 | `pull_request_template.md`                 | What every pull request says before its review (Module 10)                                         |

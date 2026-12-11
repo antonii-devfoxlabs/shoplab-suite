@@ -7,7 +7,8 @@ import type {
 
 // A reporter that answers "where did the time go?" after a run: the
 // test time split into phases, the wall time split by worker, and the
-// slowest tests (lesson 2.7.1).
+// slowest tests (lesson 2.7.1), and the worker processes the run
+// started (lesson 2.7.2).
 //
 //   npm run profile                  the whole suite
 //   npm run profile -- tests/api     one folder, file or --grep
@@ -35,7 +36,11 @@ const requests = ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD"];
 
 type Profiled = {
   name: string;
+  project: string;
   worker: number;
+  // The worker process: a new number each time Playwright starts one
+  process: number;
+  passed: boolean;
   start: number;
   duration: number;
   phases: Map<Phase, number>;
@@ -72,7 +77,10 @@ export default class ProfileReporter {
     this.tests.push({
       // The file's folder joined with / on every system, Windows too
       name: test.titlePath().slice(2).join(" › ").replaceAll("\\", "/"),
+      project: test.parent.project()?.name ?? "",
       worker: result.parallelIndex,
+      process: result.workerIndex,
+      passed: result.status === "passed",
       start: result.startTime.getTime(),
       duration: result.duration,
       phases: time,
@@ -108,6 +116,8 @@ export default class ProfileReporter {
     const idle = wall - timeCovered(this.tests);
     console.log(`  ${row("No test running", idle, wall)}`);
 
+    printProcesses(this.tests, workers);
+
     console.log("\nThe five slowest tests");
     const slowest = this.tests.toSorted((a, b) => b.duration - a.duration);
     for (const test of slowest.slice(0, 5)) {
@@ -119,6 +129,30 @@ export default class ProfileReporter {
   printsToStdio() {
     return true;
   }
+}
+
+// Each lane is one worker at a time. Playwright stops a worker process
+// and starts a new one on its lane when the next test belongs to another
+// project, or after a failed test (lesson 2.7.2)
+function printProcesses(tests: Profiled[], workers: number) {
+  const started = { lane: 0, project: 0, failure: 0 };
+  for (let worker = 0; worker < workers; worker++) {
+    const lane = tests
+      .filter((test) => test.worker === worker)
+      .toSorted((a, b) => a.start - b.start);
+    lane.forEach((test, index) => {
+      const before = lane[index - 1];
+      if (!before) started.lane++;
+      else if (test.process === before.process) return;
+      else if (!before.passed) started.failure++;
+      else if (test.project !== before.project) started.project++;
+    });
+  }
+  const all = started.lane + started.project + started.failure;
+  console.log(`\nWorker processes: ${all} started on ${workers} lanes`);
+  console.log(`  A lane's first       ${started.lane}`);
+  console.log(`  Another project      ${started.project}`);
+  console.log(`  After a failed test  ${started.failure}`);
 }
 
 // The time of the browser fixture, wherever a hook started it
