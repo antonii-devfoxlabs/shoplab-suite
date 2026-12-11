@@ -261,3 +261,47 @@ took 1.1 s in all, and a test that signs out ends the session it signed
 in with, so a session kept for the worker would end with it. The seed
 project takes 0.6 s to 0.7 s once per run, and every shard pays it
 again; no test runs until it ends.
+
+## Runtime costs
+
+A page test pays four prices besides its own steps, each at its own
+scope:
+
+| Price                | Paid                       | On this suite                                              |
+| -------------------- | -------------------------- | ---------------------------------------------------------- |
+| Browser launch       | Once per worker process    | 78 ms to 94 ms; 4 launches with 2 workers, 8 with 6        |
+| A context and a page | Once per test              | 3 ms to 7 ms and 38 ms to 51 ms; 23 ms to 47 ms to close   |
+| A navigation         | Once per page a test opens | 35 ms to 55 ms to `load`; about 0.3 s on the deployed shop |
+| What the page loads  | With every navigation      | 15 or 16 requests, all from the shop, about 150 KB         |
+
+Measured on the machine of "The baseline" (11 December 2026), three
+runs of one Desk Mat test, and the profile. Timed alone in a script:
+Chromium's headless shell launched in 70 ms (8 launches; the first took
+243 ms), Chromium's new headless mode in 166 ms, WebKit in 145 ms,
+Firefox in 443 ms; a new context in 1 ms, a new page in 31 ms.
+
+Decisions:
+
+- **A context per test stays.** It gives each test its own cookies, so
+  its own cart, and it is the cheap part. One page shared by the three
+  cart-line tests would save two contexts and pages, under 0.2 s, and
+  it turned one of them red: it found the line another test had left in
+  the cart.
+- **The trace stays `retain-on-failure`.** It records every test and
+  keeps only the failed ones: the first red's evidence, which a rerun
+  cannot give back. With 6 workers the whole suite took 10.1 s to
+  10.7 s with it and 8.2 s to 9.1 s with `--trace=off` (three runs
+  each); with 2 workers, as on CI, 15.5 s to 16.0 s against 15.3 s to
+  15.4 s. The DOM snapshots are most of it. For a quick run on your own
+  machine, add `--trace=off`.
+- **`waitUntil` stays `load`.** An earlier one moves the wait from
+  `page.goto` to the next check; it does not remove it. From `goto` to
+  the Desk Mat page's heading: 62 ms to 70 ms here whatever the
+  `waitUntil`, about 0.5 s on the deployed shop.
+- **Nothing is blocked.** `npm run page-requests` shows only the shop's
+  own scripts, styles, data and one picture of under 1 KB, drawn after
+  the page's data arrives, so `load` does not wait for it. Blocking the
+  pictures changed nothing measurable (34 ms against 35 ms to `load`
+  here, 304 ms against 296 ms on the deployed shop). Block a resource
+  when it is large or slow, comes from a host the tests do not test,
+  and no check reads it.
