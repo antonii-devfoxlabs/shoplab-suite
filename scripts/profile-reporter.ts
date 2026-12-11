@@ -36,7 +36,6 @@ const requests = ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD"];
 
 type Profiled = {
   name: string;
-  project: string;
   worker: number;
   // The worker process: a new number each time Playwright starts one
   process: number;
@@ -77,7 +76,6 @@ export default class ProfileReporter {
     this.tests.push({
       // The file's folder joined with / on every system, Windows too
       name: test.titlePath().slice(2).join(" › ").replaceAll("\\", "/"),
-      project: test.parent.project()?.name ?? "",
       worker: result.parallelIndex,
       process: result.workerIndex,
       passed: result.status === "passed",
