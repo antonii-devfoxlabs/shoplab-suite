@@ -153,7 +153,8 @@ jobs:
     # night: their owners get a fresh history to read. A red here never
     # turns the run red; the job shows it, and the report keeps it
     # (2.6.8). Not on a pull request: a red here stops nothing, and a
-    # history mixes no code versions, so it comes from main (2.8.1)
+    # run history must not mix code versions, so it comes from main
+    # (2.8.1)
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 15
