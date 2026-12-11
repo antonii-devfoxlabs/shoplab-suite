@@ -36,7 +36,7 @@ jobs:
 
       - name: Run this shard's tests
         # The flags of the main workflow, plus --shard. The blob reporter
-        # writes blob-report/report-<shard>.zip for the merge job
+        # writes a zip to blob-report/, the shard's number in its name
         run: >-
           npx playwright test --shard=${{ matrix.shard }}/3
           --reporter=dot,blob --forbid-only
