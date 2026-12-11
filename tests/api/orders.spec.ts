@@ -122,13 +122,12 @@ test.describe("the phone rule at checkout", { tag: "@SL-7" }, () => {
 
   for (const phoneCase of refusedPhones) {
     test(`refuses ${phoneCase.why}: "${phoneCase.phone}"`, async ({
-      customer,
+      keptCart,
     }) => {
-      // Arrange: the account may hold orders of earlier tests, so count
-      // them first
-      const ordersApi = new OrdersApi(customer.request);
+      // Arrange: the worker's kept cart already holds a Desk Mat. The
+      // account may hold orders of earlier tests, so count them first
+      const ordersApi = new OrdersApi(keptCart.request);
       const ordersBefore = await readOrders(await ordersApi.list());
-      await addToCart(customer.request, deskMat);
 
       // Act
       const placed = await ordersApi.place(
@@ -172,11 +171,10 @@ test.describe("the address at checkout", { tag: "@SL-7" }, () => {
 
   for (const method of methodsThatNeedAnAddress) {
     test(`refuses a ${method} order with no address`, async ({
-      customer,
+      keptCart,
     }) => {
-      // Arrange
-      const ordersApi = new OrdersApi(customer.request);
-      await addToCart(customer.request, deskMat);
+      // Arrange: the worker's kept cart already holds a Desk Mat
+      const ordersApi = new OrdersApi(keptCart.request);
 
       // Act
       const placed = await ordersApi.place(

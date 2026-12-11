@@ -47,7 +47,7 @@ test.describe("the checkout form", { tag: "@SL-7" }, () => {
     test(`refuses an empty field: ${field.label}`, async ({
       page,
       checkoutPage,
-      cart,
+      keptCart,
     }) => {
       // Arrange
       await checkoutPage.goto();
@@ -60,7 +60,9 @@ test.describe("the checkout form", { tag: "@SL-7" }, () => {
       // Assert
       await expect(checkoutPage.text(field.message)).toBeVisible();
       await expect(page).toHaveURL("/checkout");
-      await expect(checkoutPage.text(`${cart} × 1`)).toBeVisible();
+      await expect(
+        checkoutPage.text(`${keptCart.product} × 1`),
+      ).toBeVisible();
     });
   }
 });

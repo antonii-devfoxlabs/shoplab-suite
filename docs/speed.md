@@ -201,3 +201,53 @@ services with the gateway limited to 0.05 of a processor
 ten times over without `@SV-10` took 24.2–30.1 s with 1 worker,
 16.9–21.1 s with 4 and 15.4–21.1 s with 12; with `--timeout=3000`, 24
 workers had 19, 83 and 24 red tests of 201, and 2 workers 0, 0 and 2.
+
+## The price of setup
+
+Every piece of setup has a price and a scope: it runs once per test,
+once per worker process, or once per run. Move a piece to a wider scope
+only when no test changes what it makes.
+
+| Scope      | How it is written                                  | Its price is paid                              |
+| ---------- | -------------------------------------------------- | ---------------------------------------------- |
+| Per test   | A fixture (the default) or `beforeEach`            | In test time, shared out among the workers     |
+| Per worker | A fixture with `{ scope: "worker" }`               | Once by each worker process, in its first test |
+| Per run    | A setup project (`dependencies`), or `globalSetup` | In wall time: no test runs until it ends       |
+
+`npm run profile` prints "Where the setup goes": the fixtures, and the
+named steps inside them, that took longest.
+
+On the machine of "The baseline" (11 December 2026), three runs each:
+the `customer` fixture took 8.6 s to 9.8 s of setup, and 6.9 s to 7.4 s
+of that was placing what an earlier test had left in the cart, so it
+could be cancelled. The tests that left it were the 11 checkout tests
+the shop refuses: they fill a cart, the order is refused, the cart
+stays full. An order takes the shop about 0.6 s, and the next test on
+that worker paid for it.
+
+Those 11 tests now share the worker's **kept cart** (the `keptCart`
+fixture): an account of the pool, role `kept-cart`, whose cart holds one
+Desk Mat. A worker fixture signs it in once and fills the cart only
+when it does not hold exactly one Desk Mat, so later runs only read it.
+After each test the fixture checks that the cart still holds one Desk
+Mat; a test that changed it is red there, and takes the `customer`
+fixture instead. Without that check, the refused-order tests stay green
+on an empty cart: the shop checks the form before it looks at the cart.
+
+| Measure              | Before           | With the kept cart |
+| -------------------- | ---------------- | ------------------ |
+| 6 workers: wall time | 9.8 s to 10.8 s  | 9.4 s to 9.8 s     |
+| 6 workers: test time | 37.0 s to 37.7 s | 29.3 s to 31.2 s   |
+| 6 workers: setup     | 15.3 s to 16.2 s | 8.9 s to 9.4 s     |
+| 2 workers: wall time | 18.4 s to 18.9 s | 15.7 s to 15.8 s   |
+| 2 workers: setup     | 11.8 s to 12.0 s | 5.5 s to 5.6 s     |
+
+With 6 workers the wall time falls least: the busiest lane holds the
+checkout tests and the journey, and sets the wall time. With 2 workers
+(as on CI) each lane carries more of the saving.
+
+The `customer` fixture still signs in before each test: 28 sign-ins
+took 1.1 s in all, and a test that signs out ends the session it signed
+in with, so a session kept for the worker would end with it. The seed
+project takes 0.6 s to 0.7 s once per run, and every shard pays it
+again; no test runs until it ends.

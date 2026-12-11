@@ -67,7 +67,7 @@ These files are in the repository, so every copy has them:
 | `helpers/healing.ts`                       | Healing by rule: a fallback, matching by five facts; every heal is a proposal (2.5.9, 2.5.10)      |
 | `fixtures/shop.ts`                         | Fixtures of the UI tests: the pages and customers files, merged (2.2.6)                            |
 | `fixtures/pages.ts`                        | Fixtures: the open catalogue, the pages, the header (Module 8, 2.2.1)                              |
-| `fixtures/customers.ts`                    | Fixtures: a new customer, signed in, on any request (lesson 2.2.6)                                 |
+| `fixtures/customers.ts`                    | Fixtures: a new customer, signed in, on any request (2.2.6); the worker's kept cart (2.7.5)        |
 | `fixtures/random.ts`                       | Fixture: a test's random numbers, its seed attached to the report (lesson 2.5.4)                   |
 | `domain/checkout.ts`                       | The shop's words for a checkout: an address, an order builder (2.2.1, 2.3.2)                       |
 | `domain/products.ts`                       | The products the tests use, each by name (lesson 2.3.2)                                            |
@@ -89,8 +89,8 @@ These files are in the repository, so every copy has them:
 | `scripts/flake-rate.ts`                    | `npm run flake-rate`: the run history, each red test and its count (2.6.1)                         |
 | `scripts/find-polluter.ts`                 | `npm run find-polluter -- <file>:<line>`: what turns it red (2.6.4)                                |
 | `scripts/quarantine.ts`                    | `npm run quarantine`: each quarantined test has an owner, an issue and a date (2.6.8)              |
-| `scripts/profile-reporter.ts`              | `npm run profile`: time by phase, by worker, by test; worker processes (2.7.1, 2.7.2)              |
-| `docs/speed.md`                            | Speed: the profile, the baseline (2.7.1); processes, per file or per test (2.7.2); shards (2.7.3)  |
+| `scripts/profile-reporter.ts`              | `npm run profile`: phases, workers, processes, setup parts, slowest tests (2.7.1, 2.7.2, 2.7.5)    |
+| `docs/speed.md`                            | Speed: profile, baseline (2.7.1); processes (2.7.2); shards (2.7.3); shared (2.7.4); setup (2.7.5) |
 | `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                                            |
 | `docs/level-1-checklist.md`                | The whole suite against Level 1's promise (Module 10)                                              |
 | `pull_request_template.md`                 | What every pull request says before its review (Module 10)                                         |
