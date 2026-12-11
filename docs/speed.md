@@ -133,22 +133,22 @@ of three slices. A sharded run ends when its slowest shard ends.
   `npx playwright merge-reports --reporter=html <folder>` makes one HTML
   report from all of them.
 
-Three runs of each shard on its own, on the machine of "The baseline",
+Five runs of each shard on its own, on the machine of "The baseline",
 11 December 2026, six workers in each:
 
 | Run          | Tests run | What it holds                    | Wall time        |
 | ------------ | --------- | -------------------------------- | ---------------- |
 | Whole suite  | 74        | All 26 files                     | 10.1 s to 10.7 s |
-| Shard 1 of 3 | 2 + 24    | API files, most of orders        | 4.2 s to 4.3 s   |
-| Shard 2 of 3 | 2 + 24    | The rest of the API, first UI    | 4.1 s to 4.5 s   |
-| Shard 3 of 3 | 2 + 24    | Checkout, journey, last UI files | 7.0 s to 7.3 s   |
+| Shard 1 of 3 | 2 + 24    | API files, most of orders        | 4.2 s to 4.8 s   |
+| Shard 2 of 3 | 2 + 24    | The rest of the API, first UI    | 4.0 s to 4.5 s   |
+| Shard 3 of 3 | 2 + 24    | Checkout, journey, last UI files | 7.0 s to 7.7 s   |
 
 The counts are equal; the times are not. Shard 3 holds the slow UI
 files: `ui/checkout.spec.ts` (10 tests) and the journey test. "2 +"
 counts the `seed` and `setup` tests every shard runs.
 
-On GitHub (`.github/workflows/tests.yml`, six runs in December 2026, an
-`ubuntu-latest` machine with 4 processors and 2 workers) the step "Run
+On GitHub (`.github/workflows/tests.yml`, six runs on 11 December 2026, an
+`ubuntu-latest` machine with 4 logical cores and 2 workers) the step "Run
 the tests" took 14 s to 21 s. Before it, each machine spent 26 s to 36 s
 getting ready, most of it installing the browser. Every shard pays that
 again. So `.github/workflows/shards.yml` runs only by hand: three shards

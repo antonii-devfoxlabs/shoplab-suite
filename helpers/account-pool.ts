@@ -39,8 +39,8 @@ export function workerAccount(
   shard?: number,
 ) {
   const worker = `worker-${workerNumber}`;
-  const lane = shard ? `shard-${shard}.${worker}` : worker;
-  return poolAccount(`${lane}.${role}`);
+  const owner = shard ? `shard-${shard}.${worker}` : worker;
+  return poolAccount(`${owner}.${role}`);
 }
 
 // The shared customer's account: one for the whole run, only read
