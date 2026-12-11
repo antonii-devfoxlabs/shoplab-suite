@@ -113,3 +113,45 @@ it. No way of sharing can cut a run below its longest test.
 
 Per test, a `beforeAll` runs once in every worker that takes a test of
 its file. This suite has none, so per test costs it nothing there.
+
+## Sharding across machines
+
+A shard is one slice of the suite, run as a run of its own, usually on
+a machine of its own: `npx playwright test --shard=2/3` runs the second
+of three slices. A sharded run ends when its slowest shard ends.
+
+- **How Playwright splits.** Per test (`fullyParallel: true`), it takes
+  the tests in file order, counts those not skipped when the files load,
+  and cuts them into slices of equal count. It knows nothing of how long
+  a test takes.
+- **Every shard is a whole run.** It runs the `seed` and `setup`
+  projects again, and numbers its workers from 0. So the account pool
+  puts the shard's number in each worker's account name:
+  `<pool>.shard-2.worker-0.customer@example.com`.
+- **One report from many.** Each shard writes a blob report
+  (`--reporter=blob`, `blob-report/report-<shard>.zip`).
+  `npx playwright merge-reports --reporter=html <folder>` makes one HTML
+  report from all of them.
+
+Three runs of each shard on its own, on the machine of "The baseline",
+11 December 2026, six workers in each:
+
+| Run          | Tests run | What it holds                    | Wall time        |
+| ------------ | --------- | -------------------------------- | ---------------- |
+| Whole suite  | 74        | All 26 files                     | 10.1 s to 10.7 s |
+| Shard 1 of 3 | 2 + 24    | API files, most of orders        | 4.2 s to 4.3 s   |
+| Shard 2 of 3 | 2 + 24    | The rest of the API, first UI    | 4.1 s to 4.5 s   |
+| Shard 3 of 3 | 2 + 24    | Checkout, journey, last UI files | 7.0 s to 7.3 s   |
+
+The counts are equal; the times are not. Shard 3 holds the slow UI
+files: `ui/checkout.spec.ts` (10 tests) and the journey test. "2 +"
+counts the `seed` and `setup` tests every shard runs.
+
+On GitHub (`.github/workflows/tests.yml`, six runs in December 2026, an
+`ubuntu-latest` machine with 4 processors and 2 workers) the step "Run
+the tests" took 14 s to 21 s. Before it, each machine spent 26 s to 36 s
+getting ready, most of it installing the browser. Every shard pays that
+again. So `.github/workflows/shards.yml` runs only by hand: three shards
+would add two machines' worth of getting ready to save at most the 14 s
+to 21 s of tests. Shard when the tests take much longer than getting a
+machine ready.
