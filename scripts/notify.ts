@@ -216,7 +216,11 @@ if (first === "--replay") {
   const entries = parseHistory(
     readFileSync(`${historyFolder}/runs.jsonl`, "utf8"),
   );
-  const index = entries.findIndex((entry) => entry.run === githubRun.runId);
+  const index = entries.findIndex(
+    (entry) =>
+      entry.run === githubRun.runId &&
+      (entry.attempt ?? 1) === githubRun.attempt,
+  );
   if (index === -1) {
     throw new Error(`Run ${githubRun.runId} is not in the history yet`);
   }
