@@ -156,3 +156,45 @@ every run, on every machine. Each tool is pinned by one thing:
   its own, read the tool's release notes first, and change nothing
   else in it. A pinned image gets no security fixes by itself, so
   upgrade at least once a month.
+
+## Secrets and access
+
+Every credential the pipeline holds, what it opens, and where its
+value can end up (2.8.6). For each one, ask three questions: what can
+it do, where can its value end up, and whose code runs beside it?
+
+| Credential                                | What it opens                                                         | Which jobs get it                               | Where its value can end up                                                                         |
+| ----------------------------------------- | --------------------------------------------------------------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `GITHUB_TOKEN`                            | This repository, during one job; the job's `permissions:` say how far | Every job gets its own                          | Every step and action of its job can use it; it ends when the job ends                             |
+| `SHOPLAB_ACCOUNT_POOL_PASSWORD`, a secret | The pool's test accounts on the shop, and nothing else                | `test`, `burn-in`, `quarantine`, and the shards | The log shows `***`; a failed test's trace holds it in clear text, so the `playwright-report` does |
+
+- **The least, written in the file.** The top of each workflow gives
+  every job's token read access to the code and the image. A job that
+  needs more asks for it in its own `permissions:`. Only the report
+  job writes: it pushes the branch `history` and opens and closes the
+  notice. The file says it, so a change to the repository's settings
+  cannot give a job more.
+- **No package beside a token that can write.** `npm ci` runs code
+  from every package it installs, and every step of a job can use the
+  job's token. So the report job runs only the suite's own scripts,
+  which need no package. `npm run permissions` checks all three rules
+  of this section on every run.
+- **The log masks a secret; nothing else does.** GitHub blanks out a
+  secret's exact value in the log. A value made from it, such as the
+  same text in base64, is shown unless the step masks it first with
+  `::add-mask::`. A file a job uploads is not masked at all: a report
+  is as public as the repository. In a public copy, anyone signed in to
+  GitHub can download a run's `playwright-report` and read the pool's
+  password in a failed test's trace.
+- **So the pool's password opens only the pool.** It is invented for
+  the pool, used nowhere else, and opens only test accounts with no
+  real person's data. If it leaks, start a new pool: a new
+  `SHOPLAB_ACCOUNT_POOL` and a new password, then
+  `npm run seed-accounts`. A real person's password, or a token that
+  can change a real system, never goes into a test run.
+- **A pull request from a fork is untrusted code.** It runs on
+  `pull_request`, with a token that only reads and with no secrets: the
+  tests that need a customer skip, and the merge runs them. A first-time
+  contributor's run waits until someone with write access approves it.
+  No workflow here runs on `pull_request_target`, which would give that
+  code the secrets and a token that can write.
