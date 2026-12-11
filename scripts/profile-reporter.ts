@@ -7,8 +7,9 @@ import type {
 
 // A reporter that answers "where did the time go?" after a run: the
 // test time split into phases, the wall time split by worker, and the
-// slowest tests (lesson 2.7.1), and the worker processes the run
-// started (lesson 2.7.2).
+// slowest tests (lesson 2.7.1), the worker processes the run started
+// (lesson 2.7.2), and the fixtures and named steps setup spent its time
+// on (lesson 2.7.5).
 //
 //   npm run profile                  the whole suite
 //   npm run profile -- tests/api     one folder, file or --grep
@@ -45,8 +46,13 @@ type Profiled = {
   phases: Map<Phase, number>;
 };
 
+// One fixture, or one named step inside it: how long it took in all,
+// and how many tests it ran for
+type SetupPart = { milliseconds: number; times: number };
+
 export default class ProfileReporter {
   private tests: Profiled[] = [];
+  private setupParts = new Map<string, SetupPart>();
 
   onTestEnd(test: TestCase, result: TestResult) {
     if (result.status === "skipped") return;
@@ -65,6 +71,7 @@ export default class ProfileReporter {
           const launch = browserLaunch(step);
           add("Browser launch", launch);
           add("Setup", step.duration - launch);
+          addSetupParts(step, this.setupParts);
         } else {
           addBody(step, add);
         }
@@ -115,6 +122,7 @@ export default class ProfileReporter {
     console.log(`  ${row("No test running", idle, wall)}`);
 
     printProcesses(this.tests, workers);
+    printSetupParts(this.setupParts);
 
     console.log("\nThe five slowest tests");
     const slowest = this.tests.toSorted((a, b) => b.duration - a.duration);
@@ -153,6 +161,49 @@ function printProcesses(tests: Profiled[], workers: number) {
   console.log(`  A lane's first       ${started.lane}`);
   console.log(`  Another project      ${started.project}`);
   console.log(`  After a failed test  ${started.failure}`);
+}
+
+// Adds up each fixture a hook set up or tore down, and each named step
+// inside one, such as "sign in to …" in the customer fixture
+function addSetupParts(hook: TestStep, parts: Map<string, SetupPart>) {
+  // A fixture shows up before the test and again after it: count the
+  // time of both, and the test once
+  const before = hook.title === "Before Hooks";
+  const count = (name: string, milliseconds: number) => {
+    const part = parts.get(name) ?? { milliseconds: 0, times: 0 };
+    parts.set(name, {
+      milliseconds: part.milliseconds + milliseconds,
+      times: part.times + (before ? 1 : 0),
+    });
+  };
+  const walk = (step: TestStep, fixture: string | undefined) => {
+    if (step.category === "fixture") {
+      const name = step.title.replace(/^Fixture "(.*)"$/, "$1");
+      count(name, step.duration);
+      for (const inner of step.steps) walk(inner, name);
+    } else if (step.category === "test.step" && fixture) {
+      // A step's title can name an account: keep the words before it
+      const title = step.title.replace(/ \S+@\S+$/, " …");
+      count(`${fixture} › ${title}`, step.duration);
+    } else {
+      for (const inner of step.steps) walk(inner, fixture);
+    }
+  };
+  walk(hook, undefined);
+}
+
+// The six parts of setup that took longest, each with how many tests
+// it ran for
+function printSetupParts(parts: Map<string, SetupPart>) {
+  console.log("\nWhere the setup goes: the six longest parts");
+  const longest = [...parts.entries()]
+    .toSorted(([, a], [, b]) => b.milliseconds - a.milliseconds)
+    .slice(0, 6);
+  for (const [name, part] of longest) {
+    const time = seconds(part.milliseconds).padStart(6);
+    const times = `${part.times}×`.padStart(4);
+    console.log(`  ${time} ${times}  ${name}`);
+  }
 }
 
 // The time of the browser fixture, wherever a hook started it
