@@ -8,20 +8,23 @@ Each part comes from a lesson of Module 8. The workflow is
 
 - **A stage**: a moment in a change's life when the pipeline runs
   checks. The suite has three: the pull request, the merge and the
-  night.
-- **A gate**: what a stage's red stops. A stage whose red stops
-  nothing is a report, not a gate.
+  night. (In Level 1 a stage was one step of a run, like Install.
+  Those are steps and jobs now.)
+- **A gate**: what a stage's red sets off. On a pull request, the
+  merge stops. On main, new work waits until main is green again. At
+  night, a person goes to look. A red that sets nothing off is only a
+  report.
 - **What a green run proves**: only what ran, against what it ran,
   at that moment. Nothing more.
 - **Where a check goes**: the earliest stage whose time budget it fits
   and whose environment can run it. A later stage runs what an
   earlier one cannot afford or cannot see.
 
-| Stage        | Starts on                                         | Runs                   | Against                       | Its red stops                                                  | A green run proves                                        |
-| ------------ | ------------------------------------------------- | ---------------------- | ----------------------------- | -------------------------------------------------------------- | --------------------------------------------------------- |
-| Pull request | Every push to a pull request                      | `test`, then `burn-in` | The deployed shop, as a guest | The merge, once the checks are required                        | The change works with main as it was when the run started |
-| Merge        | A push to `main` (`my-suite` in a learner's copy) | `test`, `quarantine`   | The deployed shop, as a guest | The next change: main must be green before anyone builds on it | Main works, with every change merged so far               |
-| Night        | 02:30 UTC, often hours late                       | `test`, `quarantine`   | The deployed shop, as a guest | Nothing waits on it: a person reads the red                    | Main still works with the shop as it is that day          |
+| Stage        | Starts on                                         | Runs                   | Against                       | Its red                                       | A green run proves                                        |
+| ------------ | ------------------------------------------------- | ---------------------- | ----------------------------- | --------------------------------------------- | --------------------------------------------------------- |
+| Pull request | Every push to a pull request                      | `test`, then `burn-in` | The deployed shop, as a guest | Stops the merge, once the checks are required | The change works with main as it was when the run started |
+| Merge        | A push to `main` (`my-suite` in a learner's copy) | `test`, `quarantine`   | The deployed shop, as a guest | Holds new work until main is green again      | Main works, with every change merged so far               |
+| Night        | 02:30 UTC, often hours late                       | `test`, `quarantine`   | The deployed shop, as a guest | Sends a person to look; no change waits on it | Main still works with the shop as it is that day          |
 
 ### Why each stage is there
 
