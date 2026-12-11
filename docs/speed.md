@@ -236,15 +236,25 @@ on an empty cart: the shop checks the form before it looks at the cart.
 
 | Measure              | Before           | With the kept cart |
 | -------------------- | ---------------- | ------------------ |
-| 6 workers: wall time | 9.8 s to 10.8 s  | 9.4 s to 9.8 s     |
-| 6 workers: test time | 37.0 s to 37.7 s | 29.3 s to 31.2 s   |
-| 6 workers: setup     | 15.3 s to 16.2 s | 8.9 s to 9.4 s     |
+| 6 workers: wall time | 9.8 s to 10.8 s  | 9.3 s to 10.1 s    |
+| 6 workers: test time | 37.0 s to 37.7 s | 29.2 s to 31.2 s   |
+| 6 workers: setup     | 15.3 s to 16.2 s | 8.5 s to 9.8 s     |
 | 2 workers: wall time | 18.4 s to 18.9 s | 15.7 s to 15.8 s   |
 | 2 workers: setup     | 11.8 s to 12.0 s | 5.5 s to 5.6 s     |
+
+Three runs before; with the kept cart, nine runs with 6 workers and
+three with 2.
 
 With 6 workers the wall time falls least: the busiest lane holds the
 checkout tests and the journey, and sets the wall time. With 2 workers
 (as on CI) each lane carries more of the saving.
+
+A worker fixture has one more price. Playwright reuses a worker process
+only for test files whose worker fixtures are the same. Files that
+import `test` from `@playwright/test` have no `keptCartState`, so a lane
+that moves between them and the fixture files starts a new process:
+"Other worker fixtures" in the profile, 6 of 14 processes, each about
+0.3 s of its lane's time.
 
 The `customer` fixture still signs in before each test: 28 sign-ins
 took 1.1 s in all, and a test that signs out ends the session it signed

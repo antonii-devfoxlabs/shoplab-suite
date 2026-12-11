@@ -40,6 +40,7 @@ type Profiled = {
   worker: number;
   // The worker process: a new number each time Playwright starts one
   process: number;
+  project: string;
   passed: boolean;
   start: number;
   duration: number;
@@ -85,6 +86,7 @@ export default class ProfileReporter {
       name: test.titlePath().slice(2).join(" › ").replaceAll("\\", "/"),
       worker: result.parallelIndex,
       process: result.workerIndex,
+      project: test.parent.project()?.name ?? "",
       passed: result.status === "passed",
       start: result.startTime.getTime(),
       duration: result.duration,
@@ -139,9 +141,10 @@ export default class ProfileReporter {
 
 // Each lane is one worker at a time. Playwright stops a worker process
 // and starts a new one on its lane when the next test belongs to another
-// project, or after a failed test (lesson 2.7.2)
+// project, after a failed test (lesson 2.7.2), or when the next test's
+// file has other worker fixtures (lesson 2.7.5)
 function printProcesses(tests: Profiled[], workers: number) {
-  const started = { lane: 0, project: 0, failure: 0 };
+  const started = { lane: 0, project: 0, fixtures: 0, failure: 0 };
   for (let worker = 0; worker < workers; worker++) {
     const lane = tests
       .filter((test) => test.worker === worker)
@@ -151,16 +154,19 @@ function printProcesses(tests: Profiled[], workers: number) {
       if (!before) started.lane++;
       else if (test.process === before.process) return;
       else if (!before.passed) started.failure++;
-      // Otherwise the test needs a worker set up another way: in this
-      // suite, a test of another project
-      else started.project++;
+      else if (test.project !== before.project) started.project++;
+      // Same project, yet a new process: the test's file imports a test
+      // whose worker fixtures differ from the file before it
+      else started.fixtures++;
     });
   }
-  const all = started.lane + started.project + started.failure;
+  const all =
+    started.lane + started.project + started.fixtures + started.failure;
   console.log(`\nWorker processes: ${all} started on ${workers} lanes`);
-  console.log(`  A lane's first       ${started.lane}`);
-  console.log(`  Another project      ${started.project}`);
-  console.log(`  After a failed test  ${started.failure}`);
+  console.log(`  A lane's first          ${started.lane}`);
+  console.log(`  Another project         ${started.project}`);
+  console.log(`  Other worker fixtures   ${started.fixtures}`);
+  console.log(`  After a failed test     ${started.failure}`);
 }
 
 // Adds up each fixture a hook set up or tore down, and each named step
