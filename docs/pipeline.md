@@ -20,11 +20,11 @@ Each part comes from a lesson of Module 8. The workflow is
   and whose environment can run it. A later stage runs what an
   earlier one cannot afford or cannot see.
 
-| Stage        | Starts on                                         | Runs                   | Against                       | Its red                                       | A green run proves                                        |
-| ------------ | ------------------------------------------------- | ---------------------- | ----------------------------- | --------------------------------------------- | --------------------------------------------------------- |
-| Pull request | Every push to a pull request                      | `test`, then `burn-in` | The deployed shop, as a guest | Stops the merge, once the checks are required | The change works with main as it was when the run started |
-| Merge        | A push to `main` (`my-suite` in a learner's copy) | `test`, `quarantine`   | The deployed shop, as a guest | Holds new work until main is green again      | Main works, with every change merged so far               |
-| Night        | 02:30 UTC, often hours late                       | `test`, `quarantine`   | The deployed shop, as a guest | Sends a person to look; no change waits on it | Main still works with the shop as it is that day          |
+| Stage        | Starts on                                         | Runs                               | Against                                                         | Its red                                       | A green run proves                                        |
+| ------------ | ------------------------------------------------- | ---------------------------------- | --------------------------------------------------------------- | --------------------------------------------- | --------------------------------------------------------- |
+| Pull request | Every push to a pull request                      | `test`, `services`, then `burn-in` | The services, started in the job; the deployed shop, as a guest | Stops the merge, once the checks are required | The change works with main as it was when the run started |
+| Merge        | A push to `main` (`my-suite` in a learner's copy) | `test`, `services`, `quarantine`   | The services, started in the job; the deployed shop, as a guest | Holds new work until main is green again      | Main works, with every change merged so far               |
+| Night        | 02:30 UTC, often hours late                       | `test`, `quarantine`               | The deployed shop, as a guest                                   | Sends a person to look; no change waits on it | Main still works with the shop as it is that day          |
 
 ### Why each stage is there
 
@@ -53,7 +53,7 @@ The workflow cannot stop a merge by itself. The repository's rules
 do, with a ruleset: on GitHub, **Settings**, then **Rulesets** in the
 sidebar, **New ruleset**, **New branch ruleset**. Target the default
 branch, turn on the rule that requires status checks to pass before
-merging, and add `test` and `burn-in`. GitHub's page "Creating
+merging, and add `test`, `services` and `burn-in`. GitHub's page "Creating
 rulesets for a repository" has the steps; its screens change. Without
 that rule a red pull request can still be merged, and its red stops
 nothing.
@@ -64,6 +64,35 @@ GitHub starts a scheduled run late when it is busy, and may drop it.
 The suite's night run is set for 02:30 UTC. From 8 to 11 December
 2026 it started between 13:31 and 18:29 UTC. Nothing should depend on
 the hour it runs.
+
+## The environments
+
+An **environment** is the shop a stage's tests talk to. A green run
+proves only what that environment holds.
+
+| Environment                   | Whose shop                           | Its data                          | Lives                          | A green proves                                                         | It cannot prove                                     |
+| ----------------------------- | ------------------------------------ | --------------------------------- | ------------------------------ | ---------------------------------------------------------------------- | --------------------------------------------------- |
+| Local: your computer          | The services you started, any commit | Whatever earlier runs left        | Until you stop it              | The tests pass on your machine, against your copy                      | Anything about another machine or the deployed shop |
+| Ephemeral: the `services` job | The services at one pinned commit    | Fresh in every run, nobody else's | One job; gone with the machine | The tests pass against that commit, with clean data and its test doors | Pages, real email, the deployed setup               |
+| Staging: the deployed shop    | Build 1.0, as deployed               | Shared with every other learner   | Always                         | The tests pass against the shop as it is deployed, at that moment      | Which change of the shop or its data made a red     |
+
+- **The `services` job** checks out `shoplab-services` at one commit,
+  starts it with `docker compose up --build --wait`, and runs
+  `tests/api` against it in the suite's image. The machine is thrown
+  away when the job ends, and the shop with it.
+- **Pin the environment as you pin the tools.** The job names the
+  services by a commit, not by a branch or a tag. A newer services
+  commit reaches the suite in a pull request of its own, as a tool
+  upgrade does.
+- **The tests that need the services** (the test door, the inbox, the
+  shop's settings, the shopping list) skip against the deployed shop.
+  Before 2.8.3 no pipeline run ran them.
+- **Not at night.** The pinned shop does not change at night, so a
+  night run there would repeat the merge's answer. The night keeps
+  the deployed shop, the one environment that can change.
+- **The deployed shop plays staging.** ShopLab has no staging of its
+  own that the suite can reach. Build 1.0 is deployed, long-lived and
+  shared, which is what a staging environment is.
 
 ## The tools every run gets
 
