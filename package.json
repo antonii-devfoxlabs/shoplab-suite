@@ -14,6 +14,7 @@
     "owners": "node scripts/owners.ts",
     "profile": "playwright test --reporter=dot,./scripts/profile-reporter.ts",
     "page-requests": "node scripts/page-requests.ts",
+    "minutes": "node scripts/minutes.ts",
     "lint": "oxlint",
     "format": "prettier --write .",
     "check:code": "tsc --noEmit && oxlint && prettier --check .",
