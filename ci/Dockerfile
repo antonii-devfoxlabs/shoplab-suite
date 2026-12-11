@@ -18,6 +18,11 @@ RUN apt-get update \
   && apt-get install --yes --no-install-recommends git ca-certificates \
   && rm -rf /var/lib/apt/lists/*
 
+# The job's folder belongs to the runner's user, and the job runs as
+# root, so git would refuse it as "dubious ownership". In this image
+# every folder is the job's own
+RUN git config --system --add safe.directory '*'
+
 # Chromium for the Playwright version in package-lock.json, with its
 # system libraries. The lock file names the version, so an upgrade
 # changes one file, and the image is built again from it
