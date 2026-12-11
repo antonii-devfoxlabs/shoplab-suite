@@ -1,6 +1,9 @@
-# Runs the suite on GitHub after every push to the main branch and to
-# every pull request, so each change shows its result before the merge,
-# and once every night, to catch a change in the shop itself
+# The suite's pipeline, in three stages (docs/pipeline.md, 2.8.1).
+# Pull request: is this change good enough to merge? Its red keeps the
+# change out of main. Merge: a push to the main branch; is main still
+# green with every change in it? Night: the same commit against a shop
+# that may have changed; did anything outside the code change? Its red
+# goes to a person, not to a merge button
 name: Tests
 
 on:
@@ -12,6 +15,14 @@ on:
     - cron: "30 2 * * *"
   # A Run workflow button on the Actions tab, to run it by hand
   workflow_dispatch:
+
+# A new push to a pull request cancels the run of the push before it:
+# nobody will merge that commit, so its answer is worth nothing. Every
+# other run has its own group, so a run on main is never cancelled and
+# each merge gets its own verdict
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
 
 jobs:
   test:
@@ -138,9 +149,12 @@ jobs:
           retention-days: 30
 
   quarantine:
-    # The quarantined tests, ten times each, on every run: their owners
-    # get a fresh history to read. A red here never turns the run red;
-    # the job shows it, and the report keeps it (2.6.8)
+    # The quarantined tests, ten times each, after each merge and every
+    # night: their owners get a fresh history to read. A red here never
+    # turns the run red; the job shows it, and the report keeps it
+    # (2.6.8). Not on a pull request: a red here stops nothing, and a
+    # history mixes no code versions, so it comes from main (2.8.1)
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     continue-on-error: true
