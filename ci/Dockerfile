@@ -4,8 +4,10 @@
 # package-lock.json
 
 # Node.js 24.23.0 on Debian 13 (trixie), pinned by its digest. A tag
-# can be moved to another image; a digest names one image for good
-FROM node:24.23.0-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143
+# can be moved to another image; a digest names one image for good.
+# The \ at the end of a line continues it on the next one
+FROM node:24.23.0-trixie-slim@sha256:\
+83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143
 
 # Where Playwright keeps its browsers. A job in a container gets a home
 # folder of its own, so the default under ~/.cache would not be found
