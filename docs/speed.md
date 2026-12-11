@@ -284,20 +284,23 @@ Decisions:
 
 - **A context per test stays.** It gives each test its own cookies, so
   its own cart, and it is the cheap part. One page shared by the three
-  cart-line tests would save two contexts and pages, under 0.2 s, and
+  cart-line tests would save two contexts and pages, about 0.2 s, and
   it turned one of them red: it found the line another test had left in
   the cart.
 - **The trace stays `retain-on-failure`.** It records every test and
   keeps only the failed ones: the first red's evidence, which a rerun
-  cannot give back. With 6 workers the whole suite took 10.1 s to
-  10.7 s with it and 8.2 s to 9.1 s with `--trace=off` (three runs
-  each); with 2 workers, as on CI, 15.5 s to 16.0 s against 15.3 s to
-  15.4 s. The DOM snapshots are most of it. For a quick run on your own
-  machine, add `--trace=off`.
+  cannot give back. With 6 workers the whole suite took 9.9 s to
+  10.2 s with it and 9.4 s to 9.5 s with `--trace=off` (three runs
+  each, by turns); with 2 workers, as on CI, 15.5 s to 16.0 s against
+  15.3 s to 15.4 s. The price grows with how busy the machine is: other
+  runs that day paid 0.4 s to 1.5 s with 6 workers. About half of it is
+  the DOM snapshots (`snapshots: false` alone: 9.7 s to 9.8 s). For a
+  quick run on your own machine, add `--trace=off`.
 - **`waitUntil` stays `load`.** An earlier one moves the wait from
   `page.goto` to the next check; it does not remove it. From `goto` to
-  the Desk Mat page's heading: 62 ms to 70 ms here whatever the
-  `waitUntil`, about 0.5 s on the deployed shop.
+  the Desk Mat page's heading: about 69 ms here whatever the
+  `waitUntil`, about 0.5 s on the deployed shop (498, 490 and 481 ms
+  for `load`, `domcontentloaded` and `commit`).
 - **Nothing is blocked.** `npm run page-requests` shows only the shop's
   own scripts, styles, data and one picture of under 1 KB, drawn after
   the page's data arrives, so `load` does not wait for it. Blocking the
