@@ -3,7 +3,8 @@
 # change out of main. Merge: a push to the main branch; is main still
 # green with every change in it? Night: the same commit against a shop
 # that may have changed; did anything outside the code change? Its red
-# goes to a person, not to a merge button
+# goes to a person, not to a merge button. Each stage's environment, the
+# shop its tests talk to, is in docs/pipeline.md (2.8.3)
 name: Tests
 
 on:
@@ -95,6 +96,61 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: playwright-report
+          path: playwright-report/
+          retention-days: 30
+
+  services:
+    # The API tests against ShopLab's services, started inside this job
+    # from one pinned commit: a shop made for this run alone, with fresh
+    # data, thrown away with the machine when the job ends (2.8.3). Not
+    # at night: a pinned shop gives the night the answer it gave the
+    # merge, and the night asks what changed outside the code
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # The suite's own image (ci/Dockerfile), the one every job runs in
+      IMAGE: "ghcr.io/antonii-devfoxlabs/shoplab-suite-ci@sha256:\
+        a9b360ac938eeafef9fb2bbbd77cc347cefcf47f8b363504dd8fc5ff86e43906"
+    steps:
+      - name: Get the suite's code
+        uses: actions/checkout@v7
+
+      - name: Get the services' code, at a pinned commit
+        uses: actions/checkout@v7
+        with:
+          repository: antonii-devfoxlabs/shoplab-services
+          # The services at the git tag l2-m06, named by the commit: a
+          # tag can be moved, and a branch moves with every push
+          ref: 12003203f88c4bf6c357f0f724cbe02e20cffc37
+          path: shop
+
+      - name: Start the shop
+        # Each service in its own container, as on your computer. --wait
+        # returns once every service answers its health check
+        run: docker compose --file shop/docker-compose.yml up --build --wait
+
+      - name: Sign in to GitHub's container registry
+        run: >-
+          echo "${{ secrets.GITHUB_TOKEN }}" |
+          docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Run the API tests against it
+        # In the suite's image, as every job. --network host puts the
+        # container on the machine's own network, where the shop answers
+        # at localhost:3570, as config/services.env expects
+        run: >-
+          docker run --rm --network host
+          --volume "$PWD:/suite" --workdir /suite
+          --env CI --env SHOPLAB_ENV=services "$IMAGE"
+          sh -c "npm ci && npx playwright test tests/api --forbid-only
+          --retries=1 --fail-on-flaky-tests"
+
+      - name: Keep the report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: services-report
           path: playwright-report/
           retention-days: 30
 
