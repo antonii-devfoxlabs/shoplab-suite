@@ -13,16 +13,17 @@ FROM node:24.23.0-trixie-slim@sha256:\
 # folder of its own, so the default under ~/.cache would not be found
 ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 
-# Git, for actions/checkout and the history the burn-in's --only-changed
-# compares against, and the certificates git needs to trust github.com.
-# A slim image holds only what you put in it
+# Git: actions/checkout needs it, and so does the burn-in's
+# --only-changed, which compares against the history. ca-certificates:
+# the certificates git needs to trust github.com. A slim image holds
+# only what you put in it
 RUN apt-get update \
   && apt-get install --yes --no-install-recommends git ca-certificates \
   && rm -rf /var/lib/apt/lists/*
 
 # The job's folder belongs to the runner's user, and the job runs as
-# root, so git would refuse it as "dubious ownership". In this image
-# every folder is the job's own
+# root, so git would refuse it as "dubious ownership". This line tells
+# git to trust every folder in this image
 RUN git config --system --add safe.directory '*'
 
 # Chromium for the Playwright version in package-lock.json, with its
