@@ -5,9 +5,10 @@ import { settings } from "../config/settings.ts";
 // worker signs in to accounts of its own, so two tests that run at the
 // same time never share one, and CI signs nobody up (lesson 2.4.3).
 
-// What an account is for in a test. A worker has one of each.
-export type Role = "customer" | "second-customer";
-export const roles: Role[] = ["customer", "second-customer"];
+// What an account is for in a test. A worker has one of each. The
+// kept-cart account's cart always holds one Desk Mat (lesson 2.7.5).
+export type Role = "customer" | "second-customer" | "kept-cart";
+export const roles: Role[] = ["customer", "second-customer", "kept-cart"];
 
 export type PoolAccount = { email: string; password: string };
 

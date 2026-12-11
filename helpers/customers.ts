@@ -1,10 +1,15 @@
-import { test, type APIRequestContext } from "@playwright/test";
+import {
+  test,
+  type APIRequestContext,
+  type WorkerInfo,
+} from "@playwright/test";
 import { AccountsApi } from "../api/accounts-api.ts";
 import { CartApi, readCart } from "../api/cart-api.ts";
 import { expect } from "../api/expect.ts";
 import { OrdersApi, readOrders } from "../api/orders-api.ts";
 import { runsOnCi, settings } from "../config/settings.ts";
 import { anOrder } from "../domain/checkout.ts";
+import { type Product } from "../domain/products.ts";
 import {
   hasAccountPool,
   workerAccount,
@@ -125,5 +130,43 @@ export async function cancelOpenOrders(request: APIRequestContext) {
         await expect(cancelled).toHaveStatus(200);
       }
     }
+  });
+}
+
+// Signs the worker's kept-cart account in, once per worker process. A
+// worker fixture runs outside any one test, so it reads the worker's
+// number from workerInfo, not from test.info() (lesson 2.7.5)
+export async function signInKeptCartAccount(
+  request: APIRequestContext,
+  workerInfo: WorkerInfo,
+) {
+  const account = workerAccount(
+    workerInfo.parallelIndex,
+    "kept-cart",
+    workerInfo.config.shard?.current,
+  );
+  await signInTo(request, account);
+}
+
+// Makes sure the signed-in cart holds one of the product and nothing
+// else. On a cart that already does, it only reads it: the usual case,
+// since every test that uses the kept cart leaves it as it was.
+export async function fillTheKeptCart(
+  request: APIRequestContext,
+  product: Product,
+) {
+  await test.step(`keep one ${product.name} in the cart`, async () => {
+    const response = await new CartApi(request).read();
+    await expect(response).toHaveStatus(200);
+    const { lines } = await readCart(response);
+    const ready =
+      lines.length === 1 &&
+      lines[0].productId === product.id &&
+      lines[0].quantity === 1;
+    if (ready) return;
+    await placeWhatIsLeftInTheCart(request);
+    await cancelOpenOrders(request);
+    const added = await new CartApi(request).add(product.id, 1);
+    await expect(added).toHaveStatus(201);
   });
 }
