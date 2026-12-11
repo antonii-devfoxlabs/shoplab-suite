@@ -6,6 +6,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { githubRun } from "../config/github.ts";
+import { ownerOf } from "../config/triage.ts";
 import { isRed, readResults, type JobResult } from "./results.ts";
 
 // The pipeline's run history (lesson 2.8.4): one line for every run of
@@ -113,10 +114,11 @@ export function pageOf(entries: HistoryEntry[]): string {
   } else {
     lines.push(
       `The last ${newest.length} runs, newest on the left. ● failed or ` +
-        "flaky; ○ passed, skipped or did not run.",
+        "flaky; ○ passed, skipped or did not run. The person on triage " +
+        "duty reads this every Monday (docs/triage.md).",
       "",
-      "| Test | Runs | Not green |",
-      "| --- | --- | ---: |",
+      "| Test | Owner | Runs | Not green |",
+      "| --- | --- | --- | ---: |",
     );
     for (const name of names) {
       const cells = newest.map((entry) =>
@@ -124,7 +126,8 @@ export function pageOf(entries: HistoryEntry[]): string {
       );
       const count = cells.filter((cell) => cell === "●").length;
       lines.push(
-        `| ${name} | ${cells.join("")} | ${count} of ${newest.length} |`,
+        `| ${name} | ${ownerOf(name)} | ${cells.join("")} ` +
+          `| ${count} of ${newest.length} |`,
       );
     }
   }
