@@ -373,3 +373,87 @@ miss what the tables show. Select on the pull request only when the
 full run no longer fits its time budget; then run everything on the
 merge and every night, and read each red there as a question for the
 selection too.
+
+## Speed against money
+
+Two clocks run on every pipeline. **Wall time** is what a person waits
+for. **Billed minutes** are what the repository's owner pays for:
+GitHub bills every job on its own, from its start to its end, rounded
+up to the next whole minute. A skipped job bills nothing.
+
+`npm run minutes -- <owner>/<repository> <run>` prints a run's jobs,
+their time, the time their test steps took, and the minutes each one
+bills. For run 48843605514 (a push, 11 December 2026):
+
+| Job        | Time       | Tests | Billed |
+| ---------- | ---------- | ----- | ------ |
+| test       | 1 min 10 s | 26 s  | 2 min  |
+| quarantine | 32 s       | 2 s   | 1 min  |
+| burn-in    | skipped    |       | 0 min  |
+
+Three billed minutes for 28 seconds of tests. The rest is getting each
+machine ready (packages, the browser) and the part of the last minute
+nobody used. Over the suite's first 127 runs (7 to 11 December 2026):
+157 jobs ran for 3 h 5 min, billed 246 minutes, and their test steps
+took 23 minutes.
+
+This repository is public, so its standard runners cost nothing.
+Prices and runner sizes from GitHub's documentation, "GitHub Actions
+billing", "Actions runner pricing" and "GitHub-hosted runners",
+checked on 11 December 2026; GitHub changes them, so check those pages
+before you rely on them:
+
+| Runner                       | Cores          | Per minute, private |
+| ---------------------------- | -------------- | ------------------- |
+| `ubuntu-latest`, public      | 4              | free                |
+| `ubuntu-latest`, private     | 2              | $0.006              |
+| Linux 4-core (larger runner) | 4              | $0.012              |
+| Linux 8-core (larger runner) | 8              | $0.022              |
+| GitHub Free, included        | $12 of minutes | about 2,000 minutes |
+
+Larger runners need the Team or Enterprise Cloud plan, and are billed
+in public repositories too. A job's `timeout-minutes` defaults to 360:
+the 15 in `tests.yml` caps what a hung job can bill.
+
+Playwright's default is half the machine's cores (`--workers`, "default:
+50%"): 2 workers on a public `ubuntu-latest`, 1 on a private one. The
+same workflow is slower on a private repository unless the config
+names the workers.
+
+What each lever costs, on the machine of "The baseline" (11 December
+2026, three runs each, local shop):
+
+| Lever                       | Wall time                                             | What it costs                                    |
+| --------------------------- | ----------------------------------------------------- | ------------------------------------------------ |
+| More workers on one machine | 2 workers 15.5–15.7 s, 4: 10.3–11.7 s, 6: 8.5–9.5 s   | Nothing, up to its cores and the shop's capacity |
+| Setup at a wider scope      | 2 workers 18.5–18.9 s at `l2-m07-l1`, 15.5–15.7 s now | Code and a ready check (2.7.5)                   |
+| Fewer tests (a selection)   | `@SL-4` 2.5–3.1 s                                     | A full run behind it (2.7.7)                     |
+| More machines (shards)      | Slowest shard 7.0–7.7 s of 10.1–10.7 s                | Each shard bills its own minutes (2.7.3)         |
+| A bigger machine            | Not measured on GitHub                                | A larger runner: 2 to 3.7 times the rate         |
+
+Decision: nothing is bought. The pull request's job takes about a
+minute, far inside the ten-minute budget (lesson 1.10.6), and most of
+that minute is getting ready, which no lever above shortens. Free
+speed first: workers up to the cores, setup at the widest safe scope,
+then a selection with the full run behind it. Pay for machines only
+when the run is over its budget, and price it first: billed minutes ×
+the rate × runs a month.
+
+### Halving the wall time
+
+Module 7's project step: profile the suite, then halve its wall time.
+The start is `l2-m07-l1` with 2 workers, as on CI. Three runs of each
+on the machine of "The baseline", 11 December 2026, local shop:
+
+| Run                  | 1 worker    | 2 workers   | 4 workers   | 6 workers  |
+| -------------------- | ----------- | ----------- | ----------- | ---------- |
+| Start, `l2-m07-l1`   | 34.0–34.1 s | 18.5–18.9 s | 11.7–12.2 s | 9.6–10.0 s |
+| End of Module 7, now | 27.2–29.2 s | 15.5–15.7 s | 10.3–11.7 s | 8.5–9.5 s  |
+
+Half of the start is 9.3 s. The module's code (mostly the kept cart,
+2.7.5) took about 3 s off at 2 workers. The rest of the half comes from
+lanes: 6 workers reach it, 4 do not quite. On this machine the lanes
+are free: it has 12 cores and runs 6 workers by default. On CI they are
+not: 6 workers need a runner with 6 cores or more, a larger runner on
+any repository. For 10 seconds less in a job of about 70, nobody
+waits, so the pipeline keeps its runner.

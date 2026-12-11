@@ -93,7 +93,8 @@ These files are in the repository, so every copy has them:
 | `scripts/page-requests.ts`                 | `npm run page-requests -- /products/11`: a page's navigation moments and what it loads (2.7.6)     |
 | `scripts/owners.ts`                        | `npm run owners`: every test file has an owner; `-- Kofi` runs Kofi's tests (2.7.7)                |
 | `config/owners.ts`                         | Who answers for each test file (2.7.7)                                                             |
-| `docs/speed.md`                            | Speed: profile, processes, shards, what runs share, setup, runtime costs, selection (2.7.1–2.7.7)  |
+| `scripts/minutes.ts`                       | `npm run minutes -- <owner>/<repository> <run>`: what each job of a run bills (2.7.8)              |
+| `docs/speed.md`                            | Speed: profile, processes, shards, shared things, setup, runtime, selection, money (2.7.1–2.7.8)   |
 | `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                                            |
 | `docs/level-1-checklist.md`                | The whole suite against Level 1's promise (Module 10)                                              |
 | `pull_request_template.md`                 | What every pull request says before its review (Module 10)                                         |
@@ -245,7 +246,8 @@ like it.
   a run's time goes (lesson 2.7.1); `npm run page-requests`, to see
   what one page's navigation waits for and loads (lesson 2.7.6);
   `npm run owners`, to check who answers for each test file, or to run
-  one owner's tests (lesson 2.7.7).
+  one owner's tests (lesson 2.7.7); `npm run minutes`, to see what a
+  run of the workflow bills (lesson 2.7.8).
 - `pages/`, `components/`, `api/`, `helpers/`, `fixtures/`: the code
   the tests share. No test file goes there, and their code never
   imports a test.
