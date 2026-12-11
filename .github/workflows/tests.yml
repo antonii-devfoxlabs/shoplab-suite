@@ -31,7 +31,7 @@ jobs:
     # The suite's own image (ci/Dockerfile): the same system, Node.js and
     # Chromium in every run, pinned by its digest (2.8.2)
     container:
-      image: ghcr.io/antonii-devfoxlabs/shoplab-suite-ci@sha256:1f2974293f867e0c1d4106a76fc7de99a7eae8bd8b02656e337c96ccd17e8f3d
+      image: ghcr.io/antonii-devfoxlabs/shoplab-suite-ci@sha256:ac45519ab1210d9dc514b0f9c5c4b64fc2a97b55bba90f88198142f39c981526
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
@@ -112,7 +112,7 @@ jobs:
     # The suite's own image (ci/Dockerfile): the same system, Node.js and
     # Chromium in every run, pinned by its digest (2.8.2)
     container:
-      image: ghcr.io/antonii-devfoxlabs/shoplab-suite-ci@sha256:1f2974293f867e0c1d4106a76fc7de99a7eae8bd8b02656e337c96ccd17e8f3d
+      image: ghcr.io/antonii-devfoxlabs/shoplab-suite-ci@sha256:ac45519ab1210d9dc514b0f9c5c4b64fc2a97b55bba90f88198142f39c981526
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
@@ -164,7 +164,7 @@ jobs:
     # The suite's own image (ci/Dockerfile): the same system, Node.js and
     # Chromium in every run, pinned by its digest (2.8.2)
     container:
-      image: ghcr.io/antonii-devfoxlabs/shoplab-suite-ci@sha256:1f2974293f867e0c1d4106a76fc7de99a7eae8bd8b02656e337c96ccd17e8f3d
+      image: ghcr.io/antonii-devfoxlabs/shoplab-suite-ci@sha256:ac45519ab1210d9dc514b0f9c5c4b64fc2a97b55bba90f88198142f39c981526
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
