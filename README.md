@@ -95,12 +95,14 @@ These files are in the repository, so every copy has them:
 | `config/owners.ts`                         | Who answers for each test file (2.7.7)                                                             |
 | `scripts/minutes.ts`                       | `npm run minutes -- <owner>/<repository> <run>`: what each job of a run bills (2.7.8)              |
 | `docs/speed.md`                            | Speed: profile, processes, shards, shared things, setup, runtime, selection, money (2.7.1–2.7.8)   |
-| `docs/pipeline.md`                         | The pipeline: stages, gates, and what a green run at each proves (2.8.1)                           |
+| `docs/pipeline.md`                         | The pipeline: stages, gates, what a green run proves; the tools each run gets (2.8.1, 2.8.2)       |
 | `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                                            |
 | `docs/level-1-checklist.md`                | The whole suite against Level 1's promise (Module 10)                                              |
 | `pull_request_template.md`                 | What every pull request says before its review (Module 10)                                         |
 | `.github/workflows/tests.yml`              | The suite on GitHub: every push, every night; a burn-in of each pull request (M10, 2.6.2)          |
 | `.github/workflows/shards.yml`             | By hand: the suite on three machines, `--shard`, one merged report (2.7.3)                         |
+| `.github/workflows/image.yml`              | Builds the CI image and publishes it, when a pull request changes its inputs (2.8.2)               |
+| `ci/Dockerfile`                            | The CI image: Debian, Node.js and Chromium, each pinned; no packages (2.8.2)                       |
 | `playwright.config.ts`                     | Shop address, deadlines, no retries, evidence, report (Modules 9, 10)                              |
 | `.env.example`                             | The names of the settings, with no values (Module 7)                                               |
 | `package.json`                             | The packages the suite needs, at fixed versions                                                    |

@@ -64,3 +64,29 @@ GitHub starts a scheduled run late when it is busy, and may drop it.
 The suite's night run is set for 02:30 UTC. From 8 to 11 December
 2026 it started between 13:31 and 18:29 UTC. Nothing should depend on
 the hour it runs.
+
+## The tools every run gets
+
+A run is reproducible when the same commit gets the same tools, in
+every run, on every machine. Each tool is pinned by one thing:
+
+| Tool                              | Pinned by                                     | Before 2.8.2                           |
+| --------------------------------- | --------------------------------------------- | -------------------------------------- |
+| The packages, Playwright included | `package-lock.json`, installed with `npm ci`  | Pinned                                 |
+| Chromium                          | The Playwright version in `package-lock.json` | Pinned                                 |
+| Chromium's system libraries       | The image (`ci/Dockerfile`)                   | Whatever Ubuntu's servers had that day |
+| Node.js                           | The image's `FROM` line, to the patch version | Any 24, the newest the runner had      |
+| The operating system              | The image's `FROM` line, by digest            | Whatever GitHub's `ubuntu-latest` was  |
+| The image itself                  | Its digest in `tests.yml`                     | (no image)                             |
+
+- **Build** the image in a pull request that changes `ci/Dockerfile`
+  or `package-lock.json`: `image.yml` builds it and publishes it to
+  the repository's packages. The push's last line holds the digest.
+- **Pin** it in the same pull request: the digest goes into every
+  job's `container:` in `tests.yml`. The tests run on the new image
+  before it reaches main.
+- **Upgrade on purpose.** A pin does not stop change; it lets you pick
+  its day. Upgrade Node.js, Playwright or Debian in a pull request of
+  its own, read the tool's release notes first, and change nothing
+  else in it. A pinned image gets no security fixes by itself, so
+  upgrade at least once a month.
