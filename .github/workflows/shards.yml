@@ -19,20 +19,21 @@ jobs:
     name: Shard ${{ matrix.shard }} of 3
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # The suite's own image (ci/Dockerfile): the same system, Node.js and
+    # Chromium in every run, pinned by its digest (2.8.2)
+    container:
+      image: ghcr.io/antonii-devfoxlabs/shoplab-suite-ci@sha256:1f2974293f867e0c1d4106a76fc7de99a7eae8bd8b02656e337c96ccd17e8f3d
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+      # Chromium needs more shared memory than Docker gives by default
+      options: --ipc=host
     steps:
       - name: Get the suite's code
         uses: actions/checkout@v7
 
-      - name: Install Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-
       - name: Install the packages
         run: npm ci
-
-      - name: Install the browser
-        run: npx playwright install --with-deps chromium
 
       - name: Run this shard's tests
         # The flags of the main workflow, plus --shard. The blob reporter
@@ -63,14 +64,18 @@ jobs:
     needs: shard
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # The suite's own image (ci/Dockerfile): the same system, Node.js and
+    # Chromium in every run, pinned by its digest (2.8.2)
+    container:
+      image: ghcr.io/antonii-devfoxlabs/shoplab-suite-ci@sha256:1f2974293f867e0c1d4106a76fc7de99a7eae8bd8b02656e337c96ccd17e8f3d
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+      # Chromium needs more shared memory than Docker gives by default
+      options: --ipc=host
     steps:
       - name: Get the suite's code
         uses: actions/checkout@v7
-
-      - name: Install Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
 
       - name: Install the packages
         run: npm ci
