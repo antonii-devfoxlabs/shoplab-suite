@@ -3,9 +3,9 @@
 # The packages are not in it: each run installs them with npm ci, from
 # package-lock.json
 
-# Node.js 24.22.3 on Debian 13 (trixie), pinned by its digest. A tag
+# Node.js 24.23.0 on Debian 13 (trixie), pinned by its digest. A tag
 # can be moved to another image; a digest names one image for good
-FROM node:24.22.3-trixie-slim@sha256:4d00acb4bcc42c454c4eb801526f7ad7f772ea3bd4fd168c5cc2e384abcbb9d4
+FROM node:24.23.0-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143
 
 # Where Playwright keeps its browsers. A job in a container gets a home
 # folder of its own, so the default under ~/.cache would not be found
