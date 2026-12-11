@@ -98,9 +98,10 @@ These files are in the repository, so every copy has them:
 | `scripts/history.ts`                       | The report job adds each run of main to the branch `history` (2.8.4)                               |
 | `scripts/notify.ts`                        | `npm run notify -- --replay upstream/history`: the notices a history would have sent (2.8.4)       |
 | `docs/speed.md`                            | Speed: profile, processes, shards, shared things, setup, runtime, selection, money (2.7.1–2.7.8)   |
-| `docs/pipeline.md`                         | The pipeline: stages, gates, environments, what a green proves; tools; the report (2.8.1–2.8.4)    |
+| `docs/pipeline.md`                         | The pipeline: stages, gates, environments, proofs; tools; the report; access (2.8.1–2.8.6)         |
 | `docs/triage.md`                           | Who triages a red run of main, by when, and the record it gets (2.8.5)                             |
 | `config/triage.ts`                         | The triage rota, the working day, `triageBy` and `onDuty` (2.8.5)                                  |
+| `scripts/permissions.ts`                   | `npm run permissions`: what each workflow's token may do, what runs beside it (2.8.6)              |
 | `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                                            |
 | `docs/level-1-checklist.md`                | The whole suite against Level 1's promise (Module 10)                                              |
 | `pull_request_template.md`                 | What every pull request says before its review (Module 10)                                         |
