@@ -50,6 +50,11 @@ jobs:
         # the nightly run holds the deadline even on a quiet week (2.6.8)
         run: npm run quarantine
 
+      - name: Check the owners
+        # Every test file has one owner in config/owners.ts: a red in the
+        # full run always has someone to go to (2.7.7)
+        run: npm run owners
+
       - name: Run the tests
         # One retry, and --fail-on-flaky-tests: a test that passes only on
         # its retry still fails the run. The retry is a free second run of
