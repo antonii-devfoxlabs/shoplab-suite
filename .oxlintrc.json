@@ -79,7 +79,7 @@
       }
     },
     {
-      "files": ["config/settings.ts"],
+      "files": ["config/settings.ts", "config/github.ts"],
       "rules": { "node/no-process-env": "off" }
     }
   ]

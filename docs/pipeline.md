@@ -20,11 +20,11 @@ Each part comes from a lesson of Module 8. The workflow is
   and whose environment can run it. A later stage runs what an
   earlier one cannot afford or cannot see.
 
-| Stage        | Starts on                                         | Runs                               | Against                                                         | Its red                                       | A green run proves                                        |
-| ------------ | ------------------------------------------------- | ---------------------------------- | --------------------------------------------------------------- | --------------------------------------------- | --------------------------------------------------------- |
-| Pull request | Every push to a pull request                      | `test`, `services`, then `burn-in` | The services, started in the job; the deployed shop, as a guest | Stops the merge, once the checks are required | The change works with main as it was when the run started |
-| Merge        | A push to `main` (`my-suite` in a learner's copy) | `test`, `services`, `quarantine`   | The services, started in the job; the deployed shop, as a guest | Holds new work until main is green again      | Main works, with every change merged so far               |
-| Night        | 02:30 UTC, often hours late                       | `test`, `quarantine`               | The deployed shop, as a guest                                   | Sends a person to look; no change waits on it | Main still works with the shop as it is that day          |
+| Stage        | Starts on                                         | Runs                                            | Against                                                         | Its red                                       | A green run proves                                        |
+| ------------ | ------------------------------------------------- | ----------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------- | --------------------------------------------------------- |
+| Pull request | Every push to a pull request                      | `test`, `services`, then `burn-in`, `report`    | The services, started in the job; the deployed shop, as a guest | Stops the merge, once the checks are required | The change works with main as it was when the run started |
+| Merge        | A push to `main` (`my-suite` in a learner's copy) | `test`, `services`, `quarantine`, then `report` | The services, started in the job; the deployed shop, as a guest | Holds new work until main is green again      | Main works, with every change merged so far               |
+| Night        | 02:30 UTC, often hours late                       | `test`, `quarantine`, then `report`             | The deployed shop, as a guest                                   | Sends a person to look; no change waits on it | Main still works with the shop as it is that day          |
 
 ### Why each stage is there
 
@@ -93,6 +93,41 @@ proves only what that environment holds.
 - **The deployed shop plays staging.** ShopLab has no staging of its
   own that the suite can reach. Build 1.0 is deployed, long-lived and
   shared, which is what a staging environment is.
+
+## The report
+
+Each job keeps its own HTML report, as an artifact, for 30 days. Nobody
+opens it until a run is red, and it holds one run. People need three
+more things, and the `report` job gives them, after every other job:
+
+| Who reads it               | What            | Where                                         | Answers                                    |
+| -------------------------- | --------------- | --------------------------------------------- | ------------------------------------------ |
+| Whoever opens the run      | The **summary** | The run's Summary page, every stage           | What failed in this run, why, which report |
+| Anyone, later              | The **history** | The branch `history`: `runs.jsonl`, README.md | Is it new? Has it been red before? Trends  |
+| Everyone watching the repo | The **notice**  | An issue, "main is red", opened and closed    | Main changed colour: look now              |
+
+- **The summary** is the job summary GitHub shows on the run's page
+  (`$GITHUB_STEP_SUMMARY`): each test job's counts, each test that
+  was not green with its first error line, and the artifact that holds
+  its report. `npm run summary -- . test=failure` prints it for a run
+  on your computer.
+- **The history** keeps one line for every run of main: the merge and
+  the night, never a pull request (a pull request's red is about a
+  change that is not in main). Artifacts and logs are deleted after a
+  while; the branch keeps every run. Its README.md is the page people
+  read: the last 30 runs, and the tests that were not green in them.
+  It crosses commits on purpose, to show when something changed. A
+  flake rate needs runs of one commit (`docs/flakiness.md`); this is
+  not one.
+- **The notice** is sent only when main changes colour: it opens when
+  main turns red, gets a comment when other tests turn red, and closes
+  when main is green again. Every other run sends nothing. A message
+  for every run is a message nobody reads.
+  `npm run notify -- --replay upstream/history` prints what a history
+  would have sent: for the 120 runs of main from 7 to 11 December 2026,
+  8 messages.
+- **Who acts on a notice, and by when**, is the next part of the
+  pipeline (2.8.5). The notice only makes sure that someone hears.
 
 ## The tools every run gets
 
