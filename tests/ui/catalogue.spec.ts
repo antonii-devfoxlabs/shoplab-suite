@@ -198,3 +198,14 @@ test.describe("when the shop fails", () => {
     await expect(page.getByText("Loading the catalogue…")).toBeHidden();
   });
 });
+
+test.describe("the cards' Add to Cart buttons", { tag: "@SL-4" }, () => {
+  test("adding two products makes the badge say 2", async ({ catalogue }) => {
+    // Act
+    await catalogue.addToCart("Cable Organizer");
+    await catalogue.addToCart("Desk Mat");
+
+    // Assert
+    await expect(catalogue.header.cartCount).toHaveText("2");
+  });
+});
