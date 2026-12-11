@@ -308,3 +308,67 @@ Decisions:
   here, 304 ms against 296 ms on the deployed shop). Block a resource
   when it is large or slow, comes from a host the tests do not test,
   and no check reads it.
+
+## Running fewer tests
+
+A **selection** runs only the tests a change can break. It is a guess,
+made before the run, and each way of making it sees some changes and
+misses others:
+
+| Selection by  | How                        | It sees                               | It misses                                        |
+| ------------- | -------------------------- | ------------------------------------- | ------------------------------------------------ |
+| Changed files | `--only-changed=<ref>`     | The suite's code, through its imports | Files a test reads but does not import; the shop |
+| Tags          | `--grep "@SL-4\b"`         | The story a change names              | A test with a wrong tag, or with no story tag    |
+| Owner         | `npm run owners -- <name>` | The files a person answers for        | A test of the change kept in someone else's file |
+
+What `--only-changed` picked for a change to one file, at `l2-m07-l6`,
+on the machine of "The baseline" (11 December 2026). The counts include
+the `seed` and `setup` tests, which every run with a test in it runs:
+
+| Changed file                                   | Tests picked |
+| ---------------------------------------------- | ------------ |
+| `tests/ui/cart.spec.ts`                        | 8 in 3 files |
+| `components/cart-table.ts`                     | 13 in 6      |
+| `pages/product-page.ts`                        | 44 in 12     |
+| `api/cart-api.ts`                              | 80 in 22     |
+| `config/settings.ts`                           | 81 in 24     |
+| `playwright.config.ts`                         | 0            |
+| `config/web.env`                               | 0            |
+| `test-data/office-list-from-a-spreadsheet.csv` | 0            |
+
+A page client picks every UI test: `fixtures/pages.ts` imports every
+page client, and every UI test imports the fixtures. The import graph
+knows files, not which function a test calls. The last three are read
+from disk while the suite runs, not imported, so a change to them
+picks nothing; a change to the shop is not in this repository at all.
+
+Tags pick by story: `--grep "@SL-4\b"` picks 13 cart tests and the seed
+and setup. Twelve tests carry no story tag, on purpose: six check no
+story's rule (lesson 1.8.5), five check the suite's own healers, and the
+journey checks that the pages join up. No selection by tag runs them.
+The `\b` ends the tag: `--grep "@SV-1"` also picks `@SV-10`.
+
+Every test file has one owner, in `config/owners.ts`; `npm run owners`
+checks it and `npm run owners -- Kofi` runs Kofi's files. A red in the
+full run goes to the owner of its file.
+
+Every selection has the full run behind it. `.github/workflows/tests.yml`
+runs every test on every pull request, every push to `main` and every
+night; only the burn-in selects (changed files, ten times each). A red
+in the full run that a selection did not run is a fault in the
+selection: a missing tag, a file read but not imported, a file with the
+wrong owner.
+
+With 2 workers, as on CI (three runs each, 11 December 2026): the whole
+suite 15.5 s to 16.2 s; `--grep "@SL-4\b"` 2.5 s to 3.1 s, more than
+half of it with no test running while the run starts; `npm run owners --
+Kofi` 2.9 s to 3.4 s; the burn-in of a change to `tests/ui/cart.spec.ts`
+9.9 s to 10.3 s (62 tests), and of a change to `pages/product-page.ts`
+1.5 minutes (422 tests, two runs).
+
+Decision: a pull request keeps the full run. On CI it takes about 19 s
+of a job of about 70 s, so a selection there would save little and
+miss what the tables show. Select on the pull request only when the
+full run no longer fits its time budget; then run everything on the
+merge and every night, and read each red there as a question for the
+selection too.
