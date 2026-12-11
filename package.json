@@ -21,7 +21,7 @@
     "check": "npm run check:code && npm run quarantine && npm run owners && playwright test --forbid-only --grep-invert @quarantine"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.66.0",
     "@types/node": "24.10.1",
     "oxlint": "1.96.0",
     "oxlint-tsgolint": "7.0.2009",
