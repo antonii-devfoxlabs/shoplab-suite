@@ -33,7 +33,7 @@ jobs:
     container:
       # The digest is long, so the \ continues it on the next line
       image: "ghcr.io/antonii-devfoxlabs/shoplab-suite-ci@sha256:\
-        34656f12d3f7ea2f495ed6c1b95600ae4f09a1e799a085f33d959eee46883624"
+        a9b360ac938eeafef9fb2bbbd77cc347cefcf47f8b363504dd8fc5ff86e43906"
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
@@ -116,7 +116,7 @@ jobs:
     container:
       # The digest is long, so the \ continues it on the next line
       image: "ghcr.io/antonii-devfoxlabs/shoplab-suite-ci@sha256:\
-        34656f12d3f7ea2f495ed6c1b95600ae4f09a1e799a085f33d959eee46883624"
+        a9b360ac938eeafef9fb2bbbd77cc347cefcf47f8b363504dd8fc5ff86e43906"
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
@@ -170,7 +170,7 @@ jobs:
     container:
       # The digest is long, so the \ continues it on the next line
       image: "ghcr.io/antonii-devfoxlabs/shoplab-suite-ci@sha256:\
-        34656f12d3f7ea2f495ed6c1b95600ae4f09a1e799a085f33d959eee46883624"
+        a9b360ac938eeafef9fb2bbbd77cc347cefcf47f8b363504dd8fc5ff86e43906"
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
