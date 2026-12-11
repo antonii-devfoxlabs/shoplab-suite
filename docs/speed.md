@@ -336,8 +336,9 @@ the `seed` and `setup` tests, which every run with a test in it runs:
 | `config/web.env`                               | 0            |
 | `test-data/office-list-from-a-spreadsheet.csv` | 0            |
 
-A page client picks every UI test: `fixtures/pages.ts` imports every
-page client, and every UI test imports the fixtures. The import graph
+A page client picks 42 of the 44 UI tests: `fixtures/pages.ts` imports
+every page client, and every UI test but the two in
+`tests/ui/account.spec.ts` imports the fixtures. The import graph
 knows files, not which function a test calls. The last three are read
 from disk while the suite runs, not imported, so a change to them
 picks nothing; a change to the shop is not in this repository at all.
