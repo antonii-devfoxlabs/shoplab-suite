@@ -1,7 +1,12 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { githubRun } from "../config/github.ts";
-import { historyFolder, parseHistory, type HistoryEntry } from "./history.ts";
+import {
+  historyFolder,
+  parseHistory,
+  runsOf,
+  type HistoryEntry,
+} from "./history.ts";
 
 // Tells people when main changes colour (lesson 2.8.4). The notice is an
 // issue of this repository: it opens when main turns red, gets a comment
@@ -128,12 +133,12 @@ async function send(entry: HistoryEntry, previous?: HistoryEntry) {
       `${action === "close" ? "Closed" : "Commented on"} #${notice}`,
     );
   } else {
-    console.log("Nothing to tell: main did not change colour");
+    console.log(`Nothing to tell: ${entry.branch} did not change colour`);
   }
 }
 
 function replay(entries: HistoryEntry[], ref: string) {
-  console.log(`${entries.length} runs on ${ref}, oldest first:`);
+  console.log(`${runsOf(entries.length)} on ${ref}, oldest first:`);
   let noticeIsOpen = false;
   let messages = 0;
   entries.forEach((entry, index) => {
@@ -159,7 +164,7 @@ function replay(entries: HistoryEntry[], ref: string) {
     );
   });
   const plural = messages === 1 ? "" : "s";
-  console.log(`${messages} message${plural} for ${entries.length} runs`);
+  console.log(`${messages} message${plural} for ${runsOf(entries.length)}`);
 }
 
 const [first, second] = process.argv.slice(2);
