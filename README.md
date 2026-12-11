@@ -89,6 +89,8 @@ These files are in the repository, so every copy has them:
 | `scripts/flake-rate.ts`                    | `npm run flake-rate`: the run history, each red test and its count (2.6.1)                         |
 | `scripts/find-polluter.ts`                 | `npm run find-polluter -- <file>:<line>`: what turns it red (2.6.4)                                |
 | `scripts/quarantine.ts`                    | `npm run quarantine`: each quarantined test has an owner, an issue and a date (2.6.8)              |
+| `scripts/profile-reporter.ts`              | `npm run profile`: where a run's time goes, by phase and by worker; the slowest tests (2.7.1)      |
+| `docs/speed.md`                            | Speed: wall time, test time, the profile, the baseline (2.7.1)                                     |
 | `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                                            |
 | `docs/level-1-checklist.md`                | The whole suite against Level 1's promise (Module 10)                                              |
 | `pull_request_template.md`                 | What every pull request says before its review (Module 10)                                         |
@@ -233,7 +235,8 @@ like it.
   `npm run record-runs` and `npm run flake-rate`, to measure flaky
   tests (lesson 2.6.1); `npm run find-polluter`, to find the test
   that turns another red (lesson 2.6.4); `npm run quarantine`, to
-  check the quarantine (lesson 2.6.8).
+  check the quarantine (lesson 2.6.8); `npm run profile`, to see where
+  a run's time goes (lesson 2.7.1).
 - `pages/`, `components/`, `api/`, `helpers/`, `fixtures/`: the code
   the tests share. No test file goes there, and their code never
   imports a test.

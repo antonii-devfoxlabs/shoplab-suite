@@ -11,6 +11,7 @@
     "flake-rate": "node scripts/flake-rate.ts",
     "find-polluter": "node scripts/find-polluter.ts",
     "quarantine": "node scripts/quarantine.ts",
+    "profile": "playwright test --reporter=dot,./scripts/profile-reporter.ts",
     "lint": "oxlint",
     "format": "prettier --write .",
     "check:code": "tsc --noEmit && oxlint && prettier --check .",
