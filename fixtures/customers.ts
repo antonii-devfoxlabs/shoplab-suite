@@ -118,9 +118,9 @@ export const test = base.extend<CustomerFixtures, WorkerFixtures>({
       .join(", ");
     if (holds !== `1 × ${deskMat.name}`) {
       throw new Error(
-        `The kept cart changed while this test ran: it holds ` +
-          `${holds || "nothing"}, not 1 × ${deskMat.name}. A test that ` +
-          `changes a cart takes the customer fixture.`,
+        `After this test the kept cart holds ${holds || "nothing"}, ` +
+          `not 1 × ${deskMat.name}. A test that changes a cart takes ` +
+          `the customer fixture.`,
       );
     }
   },
