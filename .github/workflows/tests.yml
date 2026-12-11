@@ -128,7 +128,8 @@ jobs:
       - name: Start the shop
         # Each service in its own container, as on your computer. --wait
         # returns once every service answers its health check
-        run: docker compose --file shop/docker-compose.yml up --build --wait
+        working-directory: shop
+        run: docker compose up --build --wait
 
       - name: Sign in to GitHub's container registry
         run: >-
