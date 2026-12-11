@@ -5,7 +5,9 @@
 # that may have changed; did anything outside the code change? Its red
 # goes to a person, not to a merge button. Each stage's environment, the
 # shop its tests talk to, is in docs/pipeline.md (2.8.3). After every
-# stage the report job tells people what happened (2.8.4)
+# stage the report job tells people what happened (2.8.4). What each
+# job's token may do is written here, not left to the repository's
+# settings (2.8.6)
 name: Tests
 
 on:
@@ -25,6 +27,14 @@ on:
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
   cancel-in-progress: true
+
+# Every job's token may read the code and pull the suite's image, and
+# nothing more, unless the job asks for more itself. Only the report job
+# does. A pull request from a fork gets a token that only reads, and no
+# secrets, whatever this says (docs/pipeline.md, "Secrets and access")
+permissions:
+  contents: read
+  packages: read
 
 jobs:
   test:
@@ -70,6 +80,12 @@ jobs:
         # Every test file has one owner in config/owners.ts: a red in the
         # full run always has someone to go to (2.7.7)
         run: npm run owners
+
+      - name: Check the permissions
+        # Every workflow says what its token may do, none runs on
+        # pull_request_target, and no job that can write installs
+        # packages (2.8.6)
+        run: npm run permissions
 
       - name: Run the tests
         # One retry, and --fail-on-flaky-tests: a test that passes only on
@@ -188,9 +204,10 @@ jobs:
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    # What this job's token may do, and nothing more: push the history
-    # branch, open and close the notice, pull the suite's image. Lesson
-    # 2.8.6 is about tokens
+    # The one job whose token can write: push the history branch, open
+    # and close the notice, pull the suite's image. So it runs only the
+    # suite's own scripts, which need no package: an install would run
+    # every package's code beside this token (2.8.6)
     permissions:
       contents: write
       issues: write
@@ -207,9 +224,6 @@ jobs:
     steps:
       - name: Get the suite's code
         uses: actions/checkout@v7
-
-      - name: Install the packages
-        run: npm ci
 
       - name: Get every job's results
         uses: actions/download-artifact@v8

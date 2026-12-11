@@ -6,6 +6,12 @@ name: Tests in shards
 on:
   workflow_dispatch:
 
+# Every job's token reads the code and pulls the suite's image, nothing
+# more (lesson 2.8.6)
+permissions:
+  contents: read
+  packages: read
+
 jobs:
   shard:
     # One job for each value in the matrix: three jobs, on three machines,
