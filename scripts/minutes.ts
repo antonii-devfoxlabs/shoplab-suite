@@ -6,8 +6,10 @@
 //   npm run minutes -- antonii-devfoxlabs/shoplab-suite 48843605514
 //
 // It reads GitHub's public API without a token, so it reads public
-// repositories, about 60 times an hour. A private repository's usage is
-// on GitHub's billing page instead.
+// repositories, 60 requests an hour from one address (GitHub's limit on
+// 11 December 2026; it may change). A private repository's usage is on
+// GitHub's billing page instead. A re-run bills again, so every attempt
+// of the run is listed.
 
 type Step = {
   name: string;
@@ -17,6 +19,7 @@ type Step = {
 
 type Job = {
   name: string;
+  run_attempt: number;
   conclusion: string | null;
   started_at: string | null;
   completed_at: string | null;
@@ -67,27 +70,41 @@ if (repository === undefined || run === undefined) {
 
 const address =
   `https://api.github.com/repos/${repository}` +
-  `/actions/runs/${run}/jobs?per_page=100`;
+  `/actions/runs/${run}/jobs?per_page=100&filter=all`;
 const answer = await fetch(address);
+const requestsLeft = answer.headers.get("x-ratelimit-remaining");
+if (
+  (answer.status === 403 || answer.status === 429) &&
+  requestsLeft === "0"
+) {
+  const reset = Number(answer.headers.get("x-ratelimit-reset")) * 1000;
+  console.error(
+    "This hour's requests without a token are used up. " +
+      `They reset at ${new Date(reset).toLocaleTimeString()}.`,
+  );
+  process.exit(1);
+}
 if (!answer.ok) {
   console.error(`GitHub answered ${answer.status} for ${address}`);
   process.exit(1);
 }
 const { jobs } = (await answer.json()) as { jobs: Job[] };
+const reRun = jobs.some((job) => job.run_attempt > 1);
 
 const rows: string[][] = [["Job", "Time", "Tests", "Billed"]];
 const jobSeconds: number[] = [];
 let allTests = 0;
 for (const job of jobs) {
+  const name = reRun ? `${job.name} (attempt ${job.run_attempt})` : job.name;
   const seconds = secondsBetween(job.started_at, job.completed_at);
   if (job.conclusion === "skipped" || seconds <= 0) {
-    rows.push([job.name, "skipped", "", "0 min"]);
+    rows.push([name, "skipped", "", "0 min"]);
     continue;
   }
   jobSeconds.push(seconds);
   allTests += testSeconds(job);
   rows.push([
-    job.name,
+    name,
     minutesAndSeconds(seconds),
     minutesAndSeconds(testSeconds(job)),
     `${billedMinutes([seconds])} min`,
