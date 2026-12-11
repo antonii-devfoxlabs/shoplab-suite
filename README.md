@@ -94,8 +94,11 @@ These files are in the repository, so every copy has them:
 | `scripts/owners.ts`                        | `npm run owners`: every test file has an owner; `-- Kofi` runs Kofi's tests (2.7.7)                |
 | `config/owners.ts`                         | Who answers for each test file (2.7.7)                                                             |
 | `scripts/minutes.ts`                       | `npm run minutes -- <owner>/<repository> <run>`: what each job of a run bills (2.7.8)              |
+| `scripts/summary.ts`                       | `npm run summary -- . test=failure`: a run's summary page, as the report job writes it (2.8.4)     |
+| `scripts/history.ts`                       | The report job adds each run of main to the branch `history` (2.8.4)                               |
+| `scripts/notify.ts`                        | `npm run notify -- --replay upstream/history`: the notices a history would have sent (2.8.4)       |
 | `docs/speed.md`                            | Speed: profile, processes, shards, shared things, setup, runtime, selection, money (2.7.1–2.7.8)   |
-| `docs/pipeline.md`                         | The pipeline: stages, gates, environments, what a green proves; each run's tools (2.8.1–2.8.3)     |
+| `docs/pipeline.md`                         | The pipeline: stages, gates, environments, what a green proves; tools; the report (2.8.1–2.8.4)    |
 | `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                                            |
 | `docs/level-1-checklist.md`                | The whole suite against Level 1's promise (Module 10)                                              |
 | `pull_request_template.md`                 | What every pull request says before its review (Module 10)                                         |
@@ -250,7 +253,10 @@ like it.
   what one page's navigation waits for and loads (lesson 2.7.6);
   `npm run owners`, to check who answers for each test file, or to run
   one owner's tests (lesson 2.7.7); `npm run minutes`, to see what a
-  run of the workflow bills (lesson 2.7.8).
+  run of the workflow bills (lesson 2.7.8). The pipeline's report job
+  runs `npm run summary`, `npm run history` and `npm run notify`; run
+  `npm run notify -- --replay` to see what a history would have sent
+  (lesson 2.8.4).
 - `pages/`, `components/`, `api/`, `helpers/`, `fixtures/`: the code
   the tests share. No test file goes there, and their code never
   imports a test.

@@ -6,3 +6,5 @@ playwright/.auth/
 run-history/
 blob-report/
 all-blob-reports/
+history/
+results/
