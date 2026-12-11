@@ -5,16 +5,18 @@ import { poolAccounts } from "./account-pool.ts";
 // What the seed did with one account of the pool
 export type SeededAccount = { email: string; signedUp: boolean };
 
-// Makes the pool for this many workers, through the shop's API. It
+// Makes the pool for this many workers of one shard (none when the run
+// is not sharded), through the shop's API. It
 // signs up only the accounts that are missing, so running it again
 // signs nobody up and costs one sign-in per account.
 export async function seedAccountPool(
   request: APIRequestContext,
   workers: number,
+  shard?: number,
 ): Promise<SeededAccount[]> {
   const accountsApi = new AccountsApi(request);
   const seeded: SeededAccount[] = [];
-  for (const account of poolAccounts(workers)) {
+  for (const account of poolAccounts(workers, shard)) {
     const signIn = await accountsApi.signIn(account.email, account.password);
     const signedUp = signIn.status() !== 200;
     if (signedUp) {

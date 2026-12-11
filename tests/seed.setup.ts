@@ -17,8 +17,9 @@ setup("seed the account pool for this run's workers", async ({ request }) => {
   // is seeded once, by hand, with npm run seed-accounts
   skipSignUpOnCiUnlessAllowed();
 
-  const workers = setup.info().config.workers;
-  const seeded = await seedAccountPool(request, workers);
+  // A shard seeds the accounts of its own workers (lesson 2.7.3)
+  const { workers, shard } = setup.info().config;
+  const seeded = await seedAccountPool(request, workers, shard?.current);
   const signedUp = seeded.filter((account) => account.signedUp).length;
   setup.info().annotations.push({
     type: "seeded",

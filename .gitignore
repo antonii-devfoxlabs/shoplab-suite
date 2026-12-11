@@ -4,3 +4,5 @@ playwright-report/
 playwright/.auth/
 .env
 run-history/
+blob-report/
+all-blob-reports/

@@ -1,0 +1,93 @@
+# The suite split over three machines, then one report made of the three.
+# Run by hand from the Actions tab, to measure whether shards pay for
+# this suite before the main workflow uses them (lesson 2.7.3)
+name: Tests in shards
+
+on:
+  workflow_dispatch:
+
+jobs:
+  shard:
+    # One job for each value in the matrix: three jobs, on three machines,
+    # all at once
+    strategy:
+      # Let every shard finish when one goes red: the merged report needs
+      # all three. The default would cancel the others
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    name: Shard ${{ matrix.shard }} of 3
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Get the suite's code
+        uses: actions/checkout@v7
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install the packages
+        run: npm ci
+
+      - name: Install the browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Run this shard's tests
+        # The flags of the main workflow, plus --shard. The blob reporter
+        # writes blob-report/report-<shard>.zip for the merge job
+        run: >-
+          npx playwright test --shard=${{ matrix.shard }}/3
+          --reporter=dot,blob --forbid-only
+          --retries=1 --fail-on-flaky-tests
+          --grep-invert @quarantine
+        env:
+          SHOPLAB_ALLOW_SIGN_UP: ${{ vars.SHOPLAB_ALLOW_SIGN_UP }}
+          SHOPLAB_ACCOUNT_POOL: ${{ vars.SHOPLAB_ACCOUNT_POOL }}
+          SHOPLAB_ACCOUNT_POOL_PASSWORD: ${{ secrets.SHOPLAB_ACCOUNT_POOL_PASSWORD }}
+
+      - name: Keep this shard's blob report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          # A name of its own for each shard: two uploads of one name
+          # in a run fail
+          name: blob-report-${{ matrix.shard }}
+          path: blob-report/
+          retention-days: 1
+
+  merge-reports:
+    # After every shard, also when one of them is red
+    if: ${{ !cancelled() }}
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Get the suite's code
+        uses: actions/checkout@v7
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install the packages
+        run: npm ci
+
+      - name: Get the three blob reports
+        uses: actions/download-artifact@v8
+        with:
+          path: all-blob-reports
+          pattern: blob-report-*
+          merge-multiple: true
+
+      - name: Merge them into one report
+        run: npx playwright merge-reports --reporter=dot,html all-blob-reports
+
+      - name: Keep the report
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 30

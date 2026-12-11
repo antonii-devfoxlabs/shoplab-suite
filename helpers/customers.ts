@@ -92,7 +92,8 @@ export async function signInOwnCustomer(
     const email = await signUpCustomer(request);
     return { email, password: customerPassword };
   }
-  const account = workerAccount(test.info().parallelIndex, role);
+  const { parallelIndex, config } = test.info();
+  const account = workerAccount(parallelIndex, role, config.shard?.current);
   await signInTo(request, account);
   return account;
 }
