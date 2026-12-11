@@ -90,7 +90,8 @@ These files are in the repository, so every copy has them:
 | `scripts/find-polluter.ts`                 | `npm run find-polluter -- <file>:<line>`: what turns it red (2.6.4)                                |
 | `scripts/quarantine.ts`                    | `npm run quarantine`: each quarantined test has an owner, an issue and a date (2.6.8)              |
 | `scripts/profile-reporter.ts`              | `npm run profile`: phases, workers, processes, setup parts, slowest tests (2.7.1, 2.7.2, 2.7.5)    |
-| `docs/speed.md`                            | Speed: profile, baseline (2.7.1); processes (2.7.2); shards (2.7.3); shared (2.7.4); setup (2.7.5) |
+| `scripts/page-requests.ts`                 | `npm run page-requests -- /products/11`: a page's navigation moments and what it loads (2.7.6)     |
+| `docs/speed.md`                            | Speed: profile (2.7.1), processes, shards, what runs share, setup, runtime costs (2.7.2–2.7.6)     |
 | `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                                            |
 | `docs/level-1-checklist.md`                | The whole suite against Level 1's promise (Module 10)                                              |
 | `pull_request_template.md`                 | What every pull request says before its review (Module 10)                                         |
@@ -239,7 +240,8 @@ like it.
   tests (lesson 2.6.1); `npm run find-polluter`, to find the test
   that turns another red (lesson 2.6.4); `npm run quarantine`, to
   check the quarantine (lesson 2.6.8); `npm run profile`, to see where
-  a run's time goes (lesson 2.7.1).
+  a run's time goes (lesson 2.7.1); `npm run page-requests`, to see
+  what one page's navigation waits for and loads (lesson 2.7.6).
 - `pages/`, `components/`, `api/`, `helpers/`, `fixtures/`: the code
   the tests share. No test file goes there, and their code never
   imports a test.

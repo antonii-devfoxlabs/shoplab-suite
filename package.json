@@ -12,6 +12,7 @@
     "find-polluter": "node scripts/find-polluter.ts",
     "quarantine": "node scripts/quarantine.ts",
     "profile": "playwright test --reporter=dot,./scripts/profile-reporter.ts",
+    "page-requests": "node scripts/page-requests.ts",
     "lint": "oxlint",
     "format": "prettier --write .",
     "check:code": "tsc --noEmit && oxlint && prettier --check .",
