@@ -24,6 +24,20 @@ A tool that fails a gate is out before any score is added.
 - **Lifetime.** Its makers have not deprecated it, and it had a stable
   release in the last 12 months.
 
+## Desk evidence
+
+`npm run tool-facts -- <package> ...` reads each package from the npm
+registry and checks the licence and lifetime gates: the licence of its
+latest version, its stable releases in the last 12 months, and whether
+its makers deprecated it. It exits with 1 when a tool is out. The
+registry changes with every release, so run it again on the day you
+decide. The product gates are read in each tool's documentation
+(lesson 2.10.2) and tried in the trial (lesson 2.10.6).
+
+On 13 December 2026, the tool the suite uses, `@playwright/test`, and
+the one Kofi proposed, `selenium-webdriver`, both passed: Apache-2.0,
+17 and 16 stable releases in the last 12 months, neither deprecated.
+
 ## The eight questions
 
 Weights go from 1 (matters a little) to 3 (matters a lot), as in the

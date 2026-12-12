@@ -23,6 +23,7 @@
     "summary": "node scripts/summary.ts",
     "history": "node scripts/history.ts",
     "notify": "node scripts/notify.ts",
+    "tool-facts": "node scripts/tool-facts.ts",
     "lint": "oxlint",
     "format": "prettier --write .",
     "check:code": "tsc --noEmit && oxlint && prettier --check .",
