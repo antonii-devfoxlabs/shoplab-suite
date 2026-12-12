@@ -47,6 +47,16 @@ const visualTests = {
   },
 };
 
+// Accessibility checks (lesson 2.9.3): a scan of each page against the
+// rules of WCAG. A scan reads the page's elements and styles, which every
+// browser builds from the same HTML and CSS, so it runs in Chromium only,
+// like the API tests. As a guest: no setup
+const accessibilityTests = {
+  name: "accessibility",
+  testDir: "./tests/accessibility",
+  use: { ...devices["Desktop Chrome"] },
+};
+
 export default defineConfig({
   testDir: "./tests",
   // Hand the tests to the workers one at a time, not a whole file at a
@@ -110,10 +120,11 @@ export default defineConfig({
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
       dependencies: ["setup"],
-      // The visual tests have a project of their own
-      testIgnore: "**/visual/**",
+      // The visual and accessibility tests have projects of their own
+      testIgnore: ["**/visual/**", "**/accessibility/**"],
     },
     visualTests,
+    accessibilityTests,
     ...(settings.SHOPLAB_BROWSERS === "all" ? browserMatrix : []),
   ],
 });
