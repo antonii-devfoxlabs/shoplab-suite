@@ -44,7 +44,9 @@ export default function () {
   const list = http.get(`${shop}/api/v1/products`, {
     tags: { name: "catalogue" },
   });
-  check(list, { "the catalogue answers 200": (r) => r.status === 200 });
+  check(list, {
+    "the catalogue answers 200": (answer) => answer.status === 200,
+  });
   const { products } = list.json() as unknown as ProductList;
   // A person reads the page before the next click: the think time
   sleep(1);
@@ -53,7 +55,9 @@ export default function () {
   const page = http.get(`${shop}/api/v1/products/${product.id}`, {
     tags: { name: "product" },
   });
-  check(page, { "the product answers 200": (r) => r.status === 200 });
+  check(page, {
+    "the product answers 200": (answer) => answer.status === 200,
+  });
   sleep(1);
 
   const added = http.post(
@@ -64,6 +68,6 @@ export default function () {
       tags: { name: "add to cart" },
     },
   );
-  check(added, { "the cart answers 201": (r) => r.status === 201 });
+  check(added, { "the cart answers 201": (answer) => answer.status === 201 });
   sleep(1);
 }
