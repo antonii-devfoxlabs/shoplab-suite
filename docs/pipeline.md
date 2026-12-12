@@ -20,11 +20,11 @@ Each part comes from a lesson of Module 8. The workflow is
   and whose environment can run it. A later stage runs what an
   earlier one cannot afford or cannot see.
 
-| Stage        | Starts on                                         | Runs                                                                               | Against                                                         | Its red                                        | A green run proves                                        |
-| ------------ | ------------------------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------- | --------------------------------------------------------- |
-| Pull request | Every push to a pull request                      | `test`, `services`, then `burn-in`, `report`; `browsers` with the label `browsers` | The services, started in the job; the deployed shop, as a guest | Stops the merge, once the checks are required  | The change works with main as it was when the run started |
-| Merge        | A push to `main` (`my-suite` in a learner's copy) | `test`, `services`, `quarantine`, then `report`                                    | The services, started in the job; the deployed shop, as a guest | Holds new work until main is green again       | Main works, with every change merged so far               |
-| Night        | 02:30 UTC, often hours late                       | `test`, `quarantine`, then `browsers`, `report`                                    | The deployed shop, as a guest                                   | The person on triage duty looks; nothing waits | Main still works with the shop as it is that day          |
+| Stage        | Starts on                                         | Runs                                                                                       | Against                                                         | Its red                                        | A green run proves                                        |
+| ------------ | ------------------------------------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------- | ---------------------------------------------- | --------------------------------------------------------- |
+| Pull request | Every push to a pull request                      | `test`, `services`, `load`, then `burn-in`, `report`; `browsers` with the label `browsers` | The services, started in the job; the deployed shop, as a guest | Stops the merge, once the checks are required  | The change works with main as it was when the run started |
+| Merge        | A push to `main` (`my-suite` in a learner's copy) | `test`, `services`, `load`, `quarantine`, then `report`                                    | The services, started in the job; the deployed shop, as a guest | Holds new work until main is green again       | Main works, with every change merged so far               |
+| Night        | 02:30 UTC, often hours late                       | `test`, `quarantine`, then `browsers`, `report`                                            | The deployed shop, as a guest                                   | The person on triage duty looks; nothing waits | Main still works with the shop as it is that day          |
 
 ### Why each stage is there
 
@@ -53,7 +53,7 @@ The workflow cannot stop a merge by itself. The repository's rules
 do, with a ruleset: on GitHub, **Settings**, then **Rulesets** in the
 sidebar, **New ruleset**, **New branch ruleset**. Target the default
 branch, turn on the rule that requires status checks to pass before
-merging, and add `test`, `services` and `burn-in`. GitHub's page "Creating
+merging, and add `test`, `services`, `load` and `burn-in`. GitHub's page "Creating
 rulesets for a repository" has the steps; its screens change. Without
 that rule a red pull request can still be merged, and its red stops
 nothing.
@@ -76,6 +76,9 @@ proves only what that environment holds.
 | Ephemeral: the `services` job | The services at one pinned commit    | Fresh in every run, nobody else's | One job; gone with the machine | The tests pass against that commit, with clean data and its test doors | Pages, real email, the deployed setup               |
 | Staging: the deployed shop    | Build 1.0, as deployed               | Shared with every other learner   | Always                         | The tests pass against the shop as it is deployed, at that moment      | Which change of the shop or its data made a red     |
 
+- **The `load` job** starts the same services the same way and runs
+  the load test against them with k6 (2.9.5, `docs/load.md`). A load
+  test runs only against a shop the run owns, never the deployed one.
 - **The `services` job** checks out `shoplab-services` at one commit,
   starts it with `docker compose up --build --wait`, and runs
   `tests/api` against it in the suite's image. The machine is thrown
