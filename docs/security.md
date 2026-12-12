@@ -115,8 +115,10 @@ Two more checks need a shop that answers (lesson 2.9.8).
 (`zaproxy/zap-stable:2.17.1`, pinned by digest). ZAP visits the shop's
 pages for a minute, reads every answer for known weak spots, such as a
 missing header, and attacks nothing. It runs only against a shop on
-this machine, the local ShopLab by default, and refuses any other host
-with exit code 3. A scan of a site you do not own is an attack on it,
+this machine, and refuses any other host with exit code 3. By default
+it scans the services (`docker compose up --build --wait` in
+`shoplab-services`, as for the load test); `-t` names another local
+address: `npm run scan -- -t http://host.docker.internal:3561`. A scan of a site you do not own is an attack on it,
 whatever the scanner calls itself: never point it at the deployed shop,
 a preview or anyone else's site.
 
@@ -155,9 +157,14 @@ not assert which status code a refusal carries.
 
 ### What it measured
 
-On 12 December 2026, against the local ShopLab, on the same Mac:
+On 12 December 2026, on the same Mac:
 
-- The scan: 6 warnings (missing headers), 2 ignored, 60 rules passed,
-  exit code 2. A run took between 30 seconds and 3 minutes 21 seconds.
-- With 10037 set to `FAIL`: exit code 1, in 106 seconds.
-- The access matrix: 9 tests, all green, in about 3 seconds.
+- The services at `l2-m06`: 2 warnings (10021 and 90004, missing
+  headers), 1 ignored, 65 rules passed, exit code 2. Two runs took 51
+  and 58 seconds.
+- A local copy of the web shop: 6 warnings (missing headers), 2
+  ignored, 60 rules passed, exit code 2. A run took between 30 seconds
+  and 3 minutes 21 seconds.
+- The web shop with 10037 set to `FAIL`: exit code 1, in 106 seconds.
+- The access matrix, against the web shop: 9 tests, all green, in
+  about 3 seconds. The services have no accounts, so there it skips.
