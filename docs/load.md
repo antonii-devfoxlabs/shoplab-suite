@@ -36,12 +36,15 @@ agrees first, then the thresholds change in the same pull request.
   step. Each virtual user runs it again and again, with a new cart
   every time.
 - **The profile**: up to 20 virtual users in 20 seconds, 20 for 40
-  seconds, down to none in 10. About 15 requests a second at the top.
+  seconds, down to none in 10. About 20 requests a second at the top,
+  15 on average over the run.
 - **The pipeline runs this short one** on every pull request and
-  merge, in the `load` job. A stress test (more visitors than
-  expected, until something breaks) and a soak test (hours at the
-  usual load) take longer than any stage can wait: run them by hand,
-  on the services on your computer, before a sale.
+  merge, in the `load` job. A stress test (well above the expected
+  visitors), a breakpoint test (more and more, until something breaks)
+  and a soak test (hours at the usual load) take longer than any stage
+  can wait: run them by hand, on the services on your computer, before
+  a sale. Point a run at another local address with
+  `npm run load -- -e SHOPLAB_LOAD_URL=http://localhost:3570`.
 
 ## What it measured
 
