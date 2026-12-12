@@ -53,7 +53,8 @@ function writesFrom(lines: string[], start: number, indent: number) {
 
 function readWorkflow(file: string, problems: string[]): Job[] {
   const lines = readFileSync(`${folder}/${file}`, "utf8")
-    .split("\n")
+    // A checkout on Windows may end its lines with \r\n (lesson 2.4.8)
+    .split(/\r?\n/)
     .map(code);
   const top = lines.findIndex((line) => line.startsWith("permissions:"));
   if (top === -1) {
