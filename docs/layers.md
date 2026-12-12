@@ -7,14 +7,14 @@ change in the shop is made in one layer only.
 Why the suite is built this way, and the architectures it rejected:
 `docs/decisions/0001-test-architecture.md` (lesson 2.2.11).
 
-| Layer               | Its job                                                            | Here                                    |
-| ------------------- | ------------------------------------------------------------------ | --------------------------------------- |
-| Tests               | What is checked, in the shop's words                               | `tests/`, and `fixtures/` that serve it |
-| Domain              | The shop's words: customers, addresses, orders, products, journeys | `domain/`                               |
-| Page and API client | How to reach the shop: its pages, its API                          | `pages/`, `components/`, `api/`         |
-| Core                | What every test runs on: runner, browser, requests                 | `@playwright/test`                      |
-| Configuration       | Where and how: the shop's address, time limits                     | `config/`, `playwright.config.ts`       |
-| Reporting           | What a run tells people: reports, traces                           | `reporter` in `playwright.config.ts`    |
+| Layer               | Its job                                                            | Here                                         |
+| ------------------- | ------------------------------------------------------------------ | -------------------------------------------- |
+| Tests               | What is checked, in the shop's words                               | `tests/`, and `fixtures/` that serve it      |
+| Domain              | The shop's words: customers, addresses, orders, products, journeys | `domain/`                                    |
+| Page and API client | How to reach the shop: its pages, its API, its database            | `pages/`, `components/`, `api/`, `database/` |
+| Core                | What every test runs on: runner, browser, requests                 | `@playwright/test`                           |
+| Configuration       | Where and how: the shop's address, time limits                     | `config/`, `playwright.config.ts`            |
+| Reporting           | What a run tells people: reports, traces                           | `reporter` in `playwright.config.ts`         |
 
 The fixtures belong to the tests: they hand each test the clients and
 the data it asks for, so they may use every layer under the tests.
@@ -24,8 +24,8 @@ reads the settings and writes the reports, so a test never reads a
 setting itself.
 
 `npm run lint` checks one rule of it: a file in `pages/`,
-`components/` or `api/` imports nothing from `tests/`, `fixtures/`,
-`domain/` or `helpers/` (lessons 2.2.1, 2.2.9).
+`components/`, `api/` or `database/` imports nothing from `tests/`, `fixtures/`,
+`domain/` or `helpers/` (lessons 2.2.1, 2.2.9, 2.9.12).
 
 ## The kind of framework it is
 
