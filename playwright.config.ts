@@ -29,6 +29,24 @@ const browserMatrix = [
   },
 ];
 
+// Visual tests (lesson 2.9.1): each compares a screenshot with its
+// baseline, a picture kept beside the test. The browser server's Linux
+// browser draws both, whatever system runs the tests, so one baseline
+// per screenshot is enough: the name has no system in it
+const visualTests = {
+  name: "visual",
+  testDir: "./tests/visual",
+  use: { ...devices["Desktop Chrome"] },
+  dependencies: ["setup"],
+  snapshotPathTemplate: "{testDir}/{testFilePath}-snapshots/{arg}{ext}",
+  expect: {
+    // A pixel counts as different past this colour distance. The
+    // default, 0.2, let a paler grey text through; 0.1 catches it, and
+    // ten runs in one image differed by no pixel (docs/visual.md)
+    toHaveScreenshot: { threshold: 0.1 },
+  },
+};
+
 export default defineConfig({
   testDir: "./tests",
   // Hand the tests to the workers one at a time, not a whole file at a
@@ -92,7 +110,10 @@ export default defineConfig({
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
       dependencies: ["setup"],
+      // The visual tests have a project of their own
+      testIgnore: "**/visual/**",
     },
+    visualTests,
     ...(settings.SHOPLAB_BROWSERS === "all" ? browserMatrix : []),
   ],
 });
