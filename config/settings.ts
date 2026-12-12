@@ -62,6 +62,15 @@ const settingsSchema = z.strictObject({
       error: "Give the feed's whole address, with ws:// or wss://",
     })
     .optional(),
+  // The shop's database, read as a role that changes nothing (lesson
+  // 2.9.12). Only the services give the suite one, as
+  // postgres://user:password@host:port/database
+  SHOPLAB_DATABASE_URL: z
+    .url({
+      protocol: /^postgres(ql)?$/,
+      error: "Give the database's whole address, with postgres://",
+    })
+    .optional(),
   // The inbox of a mail server for tests, where the shop's emails land.
   // Only a test environment has one (lesson 2.4.7).
   SHOPLAB_MAILBOX_URL: z

@@ -19,6 +19,7 @@ export const owners: Record<string, string[]> = {
     "tests/api/access.spec.ts",
     "tests/api/delivery-names.spec.ts",
     "tests/api/order-events.spec.ts",
+    "tests/api/order-rows.spec.ts",
     "tests/api/orders.spec.ts",
     "tests/ui/checkout.spec.ts",
     "tests/ui/healing.spec.ts",
