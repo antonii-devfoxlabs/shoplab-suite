@@ -16,14 +16,22 @@ const orderPlacedSchema = z.object({
 export type OrderPlaced = z.infer<typeof orderPlacedSchema>;
 
 // Everything one listener has heard, in the order it arrived. A message
-// arrives outside any test step, where a thrown error would stop the
-// whole run, so one that is not an order event is kept as a problem
+// arrives outside any test step, and an error thrown there stops the
+// whole run. So a message that is not an order event, or not JSON at
+// all, is kept as a problem instead.
 export class Heard {
   readonly events: OrderPlaced[] = [];
   readonly problems: string[] = [];
 
   hear(text: string) {
-    const read = orderPlacedSchema.safeParse(JSON.parse(text));
+    let value: unknown;
+    try {
+      value = JSON.parse(text);
+    } catch {
+      this.problems.push(text);
+      return;
+    }
+    const read = orderPlacedSchema.safeParse(value);
     if (read.success) {
       this.events.push(read.data);
     } else {

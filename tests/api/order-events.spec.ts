@@ -12,7 +12,7 @@ import { addToCart } from "../../helpers/cart.ts";
 test.describe("the order.placed event", { tag: "@SV-14" }, () => {
   test.skip(
     settings.SHOPLAB_EVENTS_URL === undefined,
-    "needs the services' broker and order feed: run with SHOPLAB_ENV=services",
+    "needs the services' broker and feed: run with SHOPLAB_ENV=services",
   );
 
   test("the order feed shows a new order", async ({ orderFeed, request }) => {
