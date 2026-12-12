@@ -14,6 +14,8 @@ checks how it looks: it takes a screenshot and compares it with its
 - The tests run in the project `visual`, and only in the browser
   server's browser (`npm run browser-server`, lesson 2.8.8). Without
   `SHOPLAB_BROWSER_SERVER` they are skipped with the reason.
+- A masked part is checked by a functional test instead: the email by
+  `tests/ui/account.spec.ts` (lesson 2.9.2).
 - One baseline per screenshot, in `tests/visual/<file>-snapshots/`.
   The name has no system in it: the same Linux browser draws every
   picture, whatever system runs the tests.
