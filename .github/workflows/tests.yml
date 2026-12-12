@@ -193,6 +193,40 @@ jobs:
           if-no-files-found: ignore
           retention-days: 1
 
+  load:
+    # The load test (lesson 2.9.5, docs/load.md): 20 visitors at once
+    # against the services, started inside this job from the same pinned
+    # commit as the services job. Never against the deployed shop: a load
+    # test against a shop you do not own is an attack on it. A crossed
+    # threshold makes k6 exit with the code 99, and the job turns red.
+    # Not at night: the pinned shop does not change at night
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Get the suite's code
+        uses: actions/checkout@v7
+
+      - name: Get the services' code, at a pinned commit
+        uses: actions/checkout@v7
+        with:
+          repository: antonii-devfoxlabs/shoplab-services
+          # The same commit as the services job
+          ref: 12003203f88c4bf6c357f0f724cbe02e20cffc37
+          path: shop
+
+      - name: Start the shop
+        working-directory: shop
+        run: docker compose up --build --wait
+
+      - name: Run the load test
+        # What npm run load runs, without Node.js: the same image as
+        # scripts/load.ts. Upgrade both, and @types/k6, in one pull request
+        run: >-
+          docker run --rm --add-host host.docker.internal:host-gateway
+          --volume "$PWD/load:/load" grafana/k6:2.4.0
+          run --quiet /load/browse.ts
+
   browsers:
     # The browser matrix (2.8.7): the UI tests in Firefox, WebKit and an
     # emulated phone, in one Playwright run on one machine. At night, by
@@ -264,7 +298,7 @@ jobs:
     # a merge and at night, the run also goes into the history, kept on
     # the branch "history", and a notice tells people when main turns
     # red and when it is green again
-    needs: [test, services, browsers]
+    needs: [test, services, load, browsers]
     # Also after a red job: a red run is when people need it most
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
@@ -303,6 +337,7 @@ jobs:
           npm run --silent summary -- results
           test=${{ needs.test.result }}
           services=${{ needs.services.result }}
+          load=${{ needs.load.result }}
           browsers=${{ needs.browsers.result }}
           >> "$GITHUB_STEP_SUMMARY"
 
@@ -312,6 +347,7 @@ jobs:
           npm run history -- add results
           test=${{ needs.test.result }}
           services=${{ needs.services.result }}
+          load=${{ needs.load.result }}
           browsers=${{ needs.browsers.result }}
 
       - name: Tell people when main changes colour
