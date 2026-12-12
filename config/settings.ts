@@ -46,6 +46,22 @@ const settingsSchema = z.strictObject({
     .string()
     .regex(/^[a-z0-9.-]+:[0-9]+$/, "Give host:port, as localhost:3577")
     .optional(),
+  // The shop's message broker, where its events go (lesson 2.9.11). Only
+  // the services have one, as amqp://user:password@host:port
+  SHOPLAB_EVENTS_URL: z
+    .url({
+      protocol: /^amqps?$/,
+      error: "Give the broker's whole address, with amqp:// or amqps://",
+    })
+    .optional(),
+  // The order feed, a WebSocket that sends each new order (lesson
+  // 2.9.11). Only the services have one
+  SHOPLAB_ORDER_FEED_URL: z
+    .url({
+      protocol: /^wss?$/,
+      error: "Give the feed's whole address, with ws:// or wss://",
+    })
+    .optional(),
   // The inbox of a mail server for tests, where the shop's emails land.
   // Only a test environment has one (lesson 2.4.7).
   SHOPLAB_MAILBOX_URL: z
