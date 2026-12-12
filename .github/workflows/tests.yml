@@ -219,6 +219,10 @@ jobs:
         working-directory: shop
         run: docker compose up --build --wait
 
+      - name: Hold the cart to 5 % of one CPU
+        # Lesson 2.9.5's Break it, in the pipeline: a demo, never merged
+        run: docker update --cpus 0.05 shop-cart-1
+
       - name: Run the load test
         # What npm run load runs, without Node.js: the same image as
         # scripts/load.ts. Upgrade both, and @types/k6, in one pull request
