@@ -1,6 +1,6 @@
 # Choosing a tool
 
-The questions a choice of test tool turns on for this suite, where the
+The questions a test-tool choice depends on for this suite, where the
 evidence for each comes from, what knocks a tool out, and how much each
 question weighs (lesson 2.10.1). This file was written and committed
 before anyone looked at a candidate's evidence, so the weights cannot be
@@ -17,10 +17,8 @@ A tool that fails a gate is out before any score is added.
 - **Product.** It runs headless on GitHub Actions' Linux runners, with
   no account, licence key or paid plan (`docs/pipeline.md`).
 - **Licence.** The licence of its package is one the owner allows: MIT,
-  Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC or MPL-2.0. MPL-2.0 asks
-  that changes to its own files are shared under the same licence; the
-  suite uses such packages unchanged, as it uses the accessibility scan
-  (`@axe-core/playwright`).
+  Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC or MPL-2.0 (the
+  accessibility scan, `@axe-core/playwright`, is MPL-2.0).
 - **Lifetime.** Its makers have not deprecated it, and it had a stable
   release in the last 12 months.
 
@@ -46,7 +44,7 @@ column says where it comes from.
 
 | Criterion | The question for ShopLab                                             | Weight     | Evidence from                  |
 | --------- | -------------------------------------------------------------------- | ---------- | ------------------------------ |
-| Product   | Beyond the gates, how well does it reach the shop's risks?           | 3          | Documentation, then the trial  |
+| Product   | Beyond the gates, how well does it test the shop's risks?            | 3          | Documentation, then the trial  |
 | Team      | Can Lena, Kofi, Marta and Omar write and fix tests in it in a week?  | 2          | The team: what each has used   |
 | Language  | Do the tests stay TypeScript, the language of the shop and services? | 2          | The documentation              |
 | Ecosystem | Does it bring, or plug into, what the suite uses?                    | 1          | Documentation, then the trial  |
@@ -57,14 +55,16 @@ column says where it comes from.
 
 ## Why these weights
 
-- **Product and Debugging weigh 3.** The suite exists to reach the
-  shop's risks. And every red run of `main` is triaged by a deadline
-  (`docs/triage.md`): the minutes from a red to its cause are paid on
-  every red, for as long as the suite lives.
+- **Product and Debugging weigh 3.** The suite exists to test the
+  shop's risks. And every failed run of `main` is triaged by a deadline
+  (`docs/triage.md`): the minutes from a failure to its cause are spent
+  on every one, for as long as the suite lives.
 - **Team, Language, Speed and Lifetime weigh 2.** The four of us can
   learn a tool, but the weeks it takes are real. The shop's developers
   review tests in TypeScript. The pipeline has a time budget
-  (`docs/speed.md`). The suite will outlive any one version of a tool.
+  (`docs/speed.md`). The suite will outlive any one version of a tool:
+  the lifetime gate throws out a tool that is already dead, and the
+  weight scores how likely it is to last as long as the suite.
 - **Ecosystem weighs 1.** The suite uses one add-on to the test tool,
   the accessibility scan (`@axe-core/playwright`). Load and security
   tools run beside it in Docker, whatever the test tool is.
