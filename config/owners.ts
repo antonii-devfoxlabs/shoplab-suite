@@ -30,10 +30,12 @@ export const owners: Record<string, string[]> = {
     "tests/ui/catalogue.spec.ts",
     "tests/ui/header.spec.ts",
     "tests/ui/home.spec.ts",
+    "tests/visual/home.spec.ts",
   ],
   Omar: [
     "tests/api/sign-in-code.spec.ts",
     "tests/ui/account.spec.ts",
     "tests/ui/sign-up.spec.ts",
+    "tests/visual/account.spec.ts",
   ],
 };
