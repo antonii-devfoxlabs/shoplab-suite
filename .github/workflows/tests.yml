@@ -227,6 +227,40 @@ jobs:
           --volume "$PWD/load:/load" grafana/k6:2.4.0
           run --quiet /load/browse.ts
 
+  security:
+    # The suite's own security checks (lesson 2.9.7, docs/security.md):
+    # the packages it depends on, and every commit it has, for secrets.
+    # Neither needs a shop. In every stage, the night too: a new advisory
+    # can turn a package red with no change to the code
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # gitleaks, pinned by its digest: the tag names the version, the
+      # digest makes sure no one can swap the image behind it (2.8.2)
+      GITLEAKS: "zricethezav/gitleaks:v8.30.1@sha256:\
+        c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f"
+    steps:
+      - name: Get the suite's code, with its whole history
+        uses: actions/checkout@v7
+        with:
+          # Every commit, not only the newest: a secret deleted in a
+          # later commit is still in the one that added it
+          fetch-depth: 0
+
+      - name: Check the packages against the advisories
+        # npm audit reads package-lock.json and asks the npm registry
+        # which advisories name its packages. It needs no install, so no
+        # package's code runs here. A finding of high or critical turns
+        # the job red; lower ones are listed in the log for a person
+        run: npm audit --audit-level=high
+
+      - name: Look for secrets in every commit
+        # --redact keeps a found secret out of the log, which anyone can
+        # read on a public repository (2.8.6). A finding exits with 1
+        run: >-
+          docker run --rm --volume "$PWD:/repo" "$GITLEAKS"
+          git /repo --redact --no-banner
+
   browsers:
     # The browser matrix (2.8.7): the UI tests in Firefox, WebKit and an
     # emulated phone, in one Playwright run on one machine. At night, by
@@ -298,7 +332,7 @@ jobs:
     # a merge and at night, the run also goes into the history, kept on
     # the branch "history", and a notice tells people when main turns
     # red and when it is green again
-    needs: [test, services, load, browsers]
+    needs: [test, services, load, security, browsers]
     # Also after a red job: a red run is when people need it most
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
@@ -338,6 +372,7 @@ jobs:
           test=${{ needs.test.result }}
           services=${{ needs.services.result }}
           load=${{ needs.load.result }}
+          security=${{ needs.security.result }}
           browsers=${{ needs.browsers.result }}
           >> "$GITHUB_STEP_SUMMARY"
 
@@ -348,6 +383,7 @@ jobs:
           test=${{ needs.test.result }}
           services=${{ needs.services.result }}
           load=${{ needs.load.result }}
+          security=${{ needs.security.result }}
           browsers=${{ needs.browsers.result }}
 
       - name: Tell people when main changes colour
