@@ -2,13 +2,14 @@ import { spawn } from "node:child_process";
 import { resolve } from "node:path";
 
 // Runs ZAP's baseline scan (lesson 2.9.8, docs/security.md) in Docker
-// against a shop on this machine: the local ShopLab by default. ZAP
+// against a shop on this machine: by default the services of
+// shoplab-services, started with docker compose up --build --wait. ZAP
 // visits the shop's pages and reads every answer for known weak spots;
 // it attacks nothing. Its rules are in scan/rules.tsv, and its report
 // goes to scan/report.html. Anything after -- goes to ZAP:
 //
 //   npm run scan
-//   npm run scan -- -t http://host.docker.internal:3570
+//   npm run scan -- -t http://host.docker.internal:3561
 //
 // In a container, localhost is the container itself, so ZAP reaches
 // the shop as host.docker.internal; --add-host gives that name on Linux
@@ -17,7 +18,7 @@ import { resolve } from "node:path";
 // Pinned by digest, as the CI images are (lesson 2.8.2)
 const image =
   "zaproxy/zap-stable:2.17.1@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c";
-const localShop = "http://host.docker.internal:3561";
+const localShop = "http://host.docker.internal:3570/api/v1/products";
 
 const extra = process.argv.slice(2);
 const targetAt = extra.indexOf("-t");
