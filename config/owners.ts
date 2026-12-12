@@ -24,6 +24,8 @@ export const owners: Record<string, string[]> = {
     "tests/ui/journey.spec.ts",
   ],
   Marta: [
+    "tests/api/catalogue-graphql.spec.ts",
+    "tests/api/catalogue-grpc.spec.ts",
     "tests/api/catalogue-pages.spec.ts",
     "tests/api/catalogue.spec.ts",
     "tests/api/garden.spec.ts",

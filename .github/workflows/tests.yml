@@ -149,9 +149,9 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: antonii-devfoxlabs/shoplab-services
-          # The services at the git tag l2-m06, named by the commit: a
+          # The services at the git tag l2-m09, named by the commit: a
           # tag can be moved, and a branch moves with every push
-          ref: 12003203f88c4bf6c357f0f724cbe02e20cffc37
+          ref: 06a8928dba21d9efe837228e45163d6085c77d3b
           path: shop
 
       - name: Start the shop
@@ -212,7 +212,7 @@ jobs:
         with:
           repository: antonii-devfoxlabs/shoplab-services
           # The same commit as the services job
-          ref: 12003203f88c4bf6c357f0f724cbe02e20cffc37
+          ref: 06a8928dba21d9efe837228e45163d6085c77d3b
           path: shop
 
       - name: Start the shop

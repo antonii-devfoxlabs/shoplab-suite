@@ -30,6 +30,8 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
+    "@grpc/grpc-js": "1.14.7",
+    "@grpc/proto-loader": "0.8.1",
     "@playwright/test": "1.65.1",
     "@types/k6": "2.4.1",
     "@types/node": "24.10.1",
