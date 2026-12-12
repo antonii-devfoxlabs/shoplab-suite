@@ -73,8 +73,8 @@ export async function listenToOrderEvents(url: string): Promise<Listener> {
 }
 
 // Waits until the event of this order has arrived, and hands it back.
-// SV-14 promises it within 5 seconds of the order's answer, so that is
-// how long it waits: no longer, and never a fixed time.
+// SV-14 promises it within 5 seconds of the order, so that is how
+// long it waits: no longer, and never a fixed time.
 export async function eventOfOrder(
   heard: Heard,
   orderId: number,
