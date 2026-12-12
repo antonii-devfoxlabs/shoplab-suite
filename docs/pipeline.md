@@ -245,17 +245,26 @@ A **remote browser** runs on another machine than the tests. The
 tests send it every command over one connection, a WebSocket, and it
 sends every answer back. A **grid** is a service of many remote
 browsers that hands each test run one of them: Selenium Grid in a
-company's own network, or a cloud that rents browsers.
+company's own network, or a cloud that rents browsers. Playwright
+reaches a Selenium Grid only experimentally, for Chrome and Edge,
+through another setting (`SELENIUM_REMOTE_URL`), not through
+`SHOPLAB_BROWSER_SERVER`.
 
 - **The suite uses its own browsers.** Every engine SL-9 needs runs on
   GitHub's Linux machines, in the suite's image (`docs/pipeline.md`,
   "The browser matrix"). A grid would add the costs below and buy
   nothing.
 - **When a grid pays.** When a browser cannot run on the pipeline's
-  own machines: real Safari needs macOS, Edge on Windows needs Windows,
-  an old browser version, a real phone (lesson 2.9.6). When the shop is
-  reachable only from inside a company's network. When a run needs more
-  browsers at once than its machines hold.
+  own Linux machines: WebKit on macOS, the nearest Playwright gets to
+  Safari (it cannot drive branded Safari at all), or an old browser
+  version. When the shop is reachable only from inside a company's
+  network. When a run needs more browsers at once than its machines
+  hold. GitHub also rents macOS and Windows runners, at a higher price
+  per minute (checked 12 December 2026; prices may change): another
+  way to WebKit on macOS, without a grid.
+- **A real phone is not a grid's browser.** Safari on a real iPhone
+  needs other tools than Playwright, such as Appium with a device
+  cloud or a phone of your own (lesson 2.9.6).
 - **Try it on your computer.** `npm run browser-server` starts
   Playwright's own browser server in Docker, on port 3000, with the
   same Playwright version as the tests (the tests refuse any other).
@@ -271,7 +280,7 @@ company's own network, or a cloud that rents browsers.
 The 44 UI tests with their seed and setup, in `chromium`, 6 workers,
 against ShopLab 1.0 on the same computer (MacBook Pro, Apple M2 Pro,
 12 cores, 16 GB, macOS 26.5.2; Docker with 12 CPUs and 4 GB), 12
-December 2026. A small proxy held every packet for 10 or 25 ms in each
+December 2026. A small proxy held every message for 10 or 25 ms in each
 direction, to put the browser that far away:
 
 | Where the browser ran       | Wall time, 3 runs | Red runs |
