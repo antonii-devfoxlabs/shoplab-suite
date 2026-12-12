@@ -10,7 +10,9 @@ stored reads the row (lesson 2.9.12).
 | ------------ | ---------------------- | ----------------------------------------------------------------- |
 | The database | `SHOPLAB_DATABASE_URL` | `postgres://shoplab_reader:shoplab_reader@localhost:3580/shoplab` |
 
-The test is in `tests/api/order-rows.spec.ts`; the queries in
+The tests are in `tests/api/order-rows.spec.ts`: one checks the row
+against the answer, one checks the order's event and its row against
+each other. The queries are in
 `database/order-rows.ts`; the fixture that opens and closes the
 connection in `fixtures/order-rows.ts`. Build 1.0 on the web gives the
 suite no database address, so the test runs only with

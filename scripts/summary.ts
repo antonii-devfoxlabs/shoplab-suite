@@ -18,6 +18,7 @@ if (folder === undefined || outcomes.length === 0) {
 const reportOf: Record<string, string> = {
   test: "playwright-report",
   services: "services-report",
+  visual: "visual-report",
   browsers: "browsers-report",
 };
 
