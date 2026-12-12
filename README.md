@@ -37,6 +37,8 @@ These files are in the repository, so every copy has them:
 | `tests/ui/checkout.spec.ts`                | The checkout form, every required field; an order: cancel it, list it (7, 8, 2.2.3, 2.3.5)         |
 | `tests/ui/journey.spec.ts`                 | One journey: a customer buys a Desk Mat and finds the order; checks only the hand-offs (2.5.6)     |
 | `tests/ui/healing.spec.ts`                 | The suite's own healers: each finds Add to Cart again and proposes the change, or refuses (2.5.10) |
+| `tests/visual/home.spec.ts`                | How the home page looks, against its baseline picture (2.9.1)                                      |
+| `tests/visual/account.spec.ts`             | How the account page looks, the email masked (2.9.1)                                               |
 | `pages/catalogue-page.ts`                  | The catalogue page object: its parts and actions (Module 8)                                        |
 | `pages/product-page.ts`                    | The product page object: its parts and actions (Module 8)                                          |
 | `pages/checkout-page.ts`                   | The checkout page: its form and Place Order (lesson 2.2.1)                                         |
@@ -65,6 +67,7 @@ These files are in the repository, so every copy has them:
 | `helpers/random.ts`                        | Random numbers from a seed: the same seed gives the same numbers (lesson 2.5.4)                    |
 | `helpers/money.ts`                         | Money as the shop writes it, the same on every machine: `euros(5000)` is €50.00 (lesson 2.5.5)     |
 | `helpers/healing.ts`                       | Healing by rule: a fallback, matching by five facts; every heal is a proposal (2.5.9, 2.5.10)      |
+| `helpers/visual.ts`                        | Visual tests run only in the browser server's browser, or are skipped (2.9.1)                      |
 | `fixtures/shop.ts`                         | Fixtures of the UI tests: the pages and customers files, merged (2.2.6)                            |
 | `fixtures/pages.ts`                        | Fixtures: the open catalogue, the pages, the header (Module 8, 2.2.1)                              |
 | `fixtures/customers.ts`                    | Fixtures: a new customer, signed in, on any request (2.2.6); the worker's kept cart (2.7.5)        |
@@ -101,6 +104,7 @@ These files are in the repository, so every copy has them:
 | `docs/speed.md`                            | Speed: profile, processes, shards, shared things, setup, runtime, selection, money (2.7.1–2.7.8)   |
 | `docs/pipeline.md`                         | The pipeline: stages, gates, environments, proofs; tools; the report; access (2.8.1–2.8.6)         |
 | `docs/triage.md`                           | Who triages a red run of main, by when, and the record it gets (2.8.5)                             |
+| `docs/visual.md`                           | Visual tests: baselines, noise measured, the threshold, review (2.9.1)                             |
 | `config/triage.ts`                         | The triage rota, the working day, `triageBy` and `onDuty` (2.8.5)                                  |
 | `scripts/permissions.ts`                   | `npm run permissions`: what each workflow's token may do, what runs beside it (2.8.6)              |
 | `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                                            |
@@ -227,6 +231,9 @@ on port 3000, and `SHOPLAB_BROWSER_SERVER=ws://127.0.0.1:3000/` makes a
 run use it instead of its own browsers: a remote browser, and what it
 costs in speed and stability (lesson 2.8.8, `docs/pipeline.md`,
 "Remote browsers").
+The visual tests run only in that server's browser, in the project
+`visual`: `npx playwright test --project=visual` with the setting
+(lesson 2.9.1, `docs/visual.md`). Without it they are skipped.
 The workers take the tests one at a time, not a file at a time
 (`fullyParallel`, lesson 10.5), so every test must pass alone and in
 any order.
