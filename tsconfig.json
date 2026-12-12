@@ -17,6 +17,7 @@
     "helpers",
     "fixtures",
     "domain",
-    "scripts"
+    "scripts",
+    "load"
   ]
 }

@@ -16,6 +16,7 @@
     "profile": "playwright test --reporter=dot,./scripts/profile-reporter.ts",
     "page-requests": "node scripts/page-requests.ts",
     "browser-server": "node scripts/browser-server.ts",
+    "load": "node scripts/load.ts",
     "minutes": "node scripts/minutes.ts",
     "summary": "node scripts/summary.ts",
     "history": "node scripts/history.ts",
@@ -28,6 +29,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.65.1",
+    "@types/k6": "2.4.1",
     "@types/node": "24.10.1",
     "oxlint": "1.96.0",
     "oxlint-tsgolint": "7.0.2009",
