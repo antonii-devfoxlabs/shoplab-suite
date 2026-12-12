@@ -28,6 +28,9 @@ const settingsSchema = z.strictObject({
     .min(0)
     .max(2 ** 32 - 1, "Give a seed the run printed, a whole number")
     .optional(),
+  // The browser matrix (lesson 2.8.7): all adds Firefox, WebKit and a
+  // phone to Chromium. Unset, a run uses Chromium alone
+  SHOPLAB_BROWSERS: z.enum(["chromium", "all"]).optional(),
   // The inbox of a mail server for tests, where the shop's emails land.
   // Only a test environment has one (lesson 2.4.7).
   SHOPLAB_MAILBOX_URL: z

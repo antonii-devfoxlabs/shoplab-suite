@@ -193,13 +193,78 @@ jobs:
           if-no-files-found: ignore
           retention-days: 1
 
+  browsers:
+    # The browser matrix (2.8.7): the UI tests in Firefox, WebKit and an
+    # emulated phone, in one Playwright run on one machine. At night, by
+    # the button, and on a pull request labelled browsers: one that
+    # changes what the browsers see, such as a Playwright upgrade. Every
+    # other pull request and merge runs Chromium alone (docs/pipeline.md)
+    if: >-
+      !cancelled() && (
+      github.event_name == 'schedule' ||
+      github.event_name == 'workflow_dispatch' ||
+      contains(github.event.pull_request.labels.*.name, 'browsers'))
+    # After the test job, green or red: both sign in to the pool's
+    # accounts, and two machines must never share one (2.7.3)
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      # The same recipe, built with every browser (ci/Dockerfile, 2.8.7)
+      image: "ghcr.io/antonii-devfoxlabs/shoplab-suite-ci-browsers@sha256:\
+        e1057b41b84b369e6c531978e54b7bb9242d36b23bd71c7f1aa8bcf231d7311f"
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+      # The browsers need more shared memory than Docker gives by default
+      options: --ipc=host
+    steps:
+      - name: Get the suite's code
+        uses: actions/checkout@v7
+
+      - name: Install the packages
+        run: npm ci
+
+      - name: Run the UI tests in every browser
+        run: >-
+          npx playwright test
+          --project=firefox --project=webkit --project=phone
+          --forbid-only --retries=1 --fail-on-flaky-tests
+          --grep-invert @quarantine
+        env:
+          # Adds the three projects to the config (playwright.config.ts)
+          SHOPLAB_BROWSERS: all
+          # Firefox will not start as root in a home folder that belongs
+          # to another user, the runner's. Its own error names this fix
+          HOME: /root
+          SHOPLAB_ALLOW_SIGN_UP: ${{ vars.SHOPLAB_ALLOW_SIGN_UP }}
+          SHOPLAB_ACCOUNT_POOL: ${{ vars.SHOPLAB_ACCOUNT_POOL }}
+          SHOPLAB_ACCOUNT_POOL_PASSWORD: ${{ secrets.SHOPLAB_ACCOUNT_POOL_PASSWORD }}
+
+      - name: Keep the report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: browsers-report
+          path: playwright-report/
+          retention-days: 30
+
+      - name: Keep the results for the report job
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: browsers-results
+          path: test-results/results.json
+          if-no-files-found: ignore
+          retention-days: 1
+
   report:
     # The run, told to people (2.8.4). After every stage, a summary on
     # the run's page: what failed, why, and which report holds it. After
     # a merge and at night, the run also goes into the history, kept on
     # the branch "history", and a notice tells people when main turns
     # red and when it is green again
-    needs: [test, services]
+    needs: [test, services, browsers]
     # Also after a red job: a red run is when people need it most
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
@@ -238,6 +303,7 @@ jobs:
           npm run --silent summary -- results
           test=${{ needs.test.result }}
           services=${{ needs.services.result }}
+          browsers=${{ needs.browsers.result }}
           >> "$GITHUB_STEP_SUMMARY"
 
       - name: Add the run to the history
@@ -246,6 +312,7 @@ jobs:
           npm run history -- add results
           test=${{ needs.test.result }}
           services=${{ needs.services.result }}
+          browsers=${{ needs.browsers.result }}
 
       - name: Tell people when main changes colour
         if: github.event_name == 'push' || github.event_name == 'schedule'

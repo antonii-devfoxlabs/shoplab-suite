@@ -10,6 +10,7 @@ import type { JSONReport, JSONReportSuite } from "@playwright/test/reporter";
 //
 //   results/test-results/results.json
 //   results/services-results/results.json
+//   results/browsers-results/results.json
 
 // A test that was not green, and what went wrong, in one line
 export type NotGreen = {
@@ -78,8 +79,13 @@ function notGreenTests(report: JSONReport): NotGreen[] {
         }
         const file = `tests/${spec.file.replaceAll("\\", "/")}`;
         const message = test.results[0]?.error?.message ?? "";
+        // The browser matrix runs one test in three projects: the name
+        // says which one went red. Chromium's tests keep their old names,
+        // so the history still finds them (lesson 2.8.7)
+        const project =
+          test.projectName === "chromium" ? "" : ` [${test.projectName}]`;
         found.push({
-          name: [file, ...titles, spec.title].join(" › "),
+          name: [file, ...titles, spec.title].join(" › ") + project,
           verdict: test.status === "flaky" ? "flaky" : "failed",
           where: `${file}:${spec.line}`,
           error: whatWentWrong(message),

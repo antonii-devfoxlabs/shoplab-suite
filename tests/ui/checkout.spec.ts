@@ -136,9 +136,12 @@ test.describe("an order", { tag: "@SL-8" }, () => {
     // Act
     await page.goto("/orders");
 
-    // Assert
-    await expect(page.getByTestId(`orders-order-${order.id}`)).toContainText(
-      "1 Dec 2026, 01:00",
-    );
+    // Assert: the day and the time, each on its own. The browser writes
+    // what stands between them: "1 Dec 2026, 01:00" in Chromium and
+    // Firefox, "1 Dec 2026 at 01:00" in WebKit. SL-8 promises the time,
+    // not how it is written (lesson 2.8.7)
+    const listed = page.getByTestId(`orders-order-${order.id}`);
+    await expect(listed).toContainText("1 Dec 2026");
+    await expect(listed).toContainText("01:00");
   });
 });
