@@ -10,6 +10,7 @@ import type { JSONReport, JSONReportSuite } from "@playwright/test/reporter";
 //
 //   results/test-results/results.json
 //   results/services-results/results.json
+//   results/visual-results/results.json
 //   results/browsers-results/results.json
 
 // A test that was not green, and what went wrong, in one line
