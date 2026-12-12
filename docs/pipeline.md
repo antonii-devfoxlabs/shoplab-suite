@@ -20,11 +20,11 @@ Each part comes from a lesson of Module 8. The workflow is
   and whose environment can run it. A later stage runs what an
   earlier one cannot afford or cannot see.
 
-| Stage        | Starts on                                         | Runs                                            | Against                                                         | Its red                                        | A green run proves                                        |
-| ------------ | ------------------------------------------------- | ----------------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------- | --------------------------------------------------------- |
-| Pull request | Every push to a pull request                      | `test`, `services`, then `burn-in`, `report`    | The services, started in the job; the deployed shop, as a guest | Stops the merge, once the checks are required  | The change works with main as it was when the run started |
-| Merge        | A push to `main` (`my-suite` in a learner's copy) | `test`, `services`, `quarantine`, then `report` | The services, started in the job; the deployed shop, as a guest | Holds new work until main is green again       | Main works, with every change merged so far               |
-| Night        | 02:30 UTC, often hours late                       | `test`, `quarantine`, then `report`             | The deployed shop, as a guest                                   | The person on triage duty looks; nothing waits | Main still works with the shop as it is that day          |
+| Stage        | Starts on                                         | Runs                                                                               | Against                                                         | Its red                                        | A green run proves                                        |
+| ------------ | ------------------------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------- | --------------------------------------------------------- |
+| Pull request | Every push to a pull request                      | `test`, `services`, then `burn-in`, `report`; `browsers` with the label `browsers` | The services, started in the job; the deployed shop, as a guest | Stops the merge, once the checks are required  | The change works with main as it was when the run started |
+| Merge        | A push to `main` (`my-suite` in a learner's copy) | `test`, `services`, `quarantine`, then `report`                                    | The services, started in the job; the deployed shop, as a guest | Holds new work until main is green again       | Main works, with every change merged so far               |
+| Night        | 02:30 UTC, often hours late                       | `test`, `quarantine`, then `browsers`, `report`                                    | The deployed shop, as a guest                                   | The person on triage duty looks; nothing waits | Main still works with the shop as it is that day          |
 
 ### Why each stage is there
 
@@ -238,3 +238,61 @@ covers both:
   `npx playwright install firefox webkit` (on Linux with
   `--with-deps`). Then `SHOPLAB_BROWSERS=all` adds the three projects
   to a run: `SHOPLAB_BROWSERS=all npx playwright test --project=webkit`.
+
+## Remote browsers
+
+A **remote browser** runs on another machine than the tests. The
+tests send it every command over one connection, a WebSocket, and it
+sends every answer back. A **grid** is a service of many remote
+browsers that hands each test run one of them: Selenium Grid in a
+company's own network, or a cloud that rents browsers.
+
+- **The suite uses its own browsers.** Every engine SL-9 needs runs on
+  GitHub's Linux machines, in the suite's image (`docs/pipeline.md`,
+  "The browser matrix"). A grid would add the costs below and buy
+  nothing.
+- **When a grid pays.** When a browser cannot run on the pipeline's
+  own machines: real Safari needs macOS, Edge on Windows needs Windows,
+  an old browser version, a real phone (lesson 2.9.6). When the shop is
+  reachable only from inside a company's network. When a run needs more
+  browsers at once than its machines hold.
+- **Try it on your computer.** `npm run browser-server` starts
+  Playwright's own browser server in Docker, on port 3000, with the
+  same Playwright version as the tests (the tests refuse any other).
+  Then `SHOPLAB_BROWSER_SERVER=ws://127.0.0.1:3000/` makes every worker
+  connect to it instead of starting a browser.
+- **`localhost` is the browser's own machine.** A browser in a
+  container or a cloud cannot open `http://localhost:3561` on yours.
+  The config's `exposeNetwork: "<loopback>"` sends those requests back
+  through the connection. A shop on the web needs nothing.
+
+### What it cost, measured
+
+The 44 UI tests with their seed and setup, in `chromium`, 6 workers,
+against ShopLab 1.0 on the same computer (MacBook Pro, Apple M2 Pro,
+12 cores, 16 GB, macOS 26.5.2; Docker with 12 CPUs and 4 GB), 12
+December 2026. A small proxy held every packet for 10 or 25 ms in each
+direction, to put the browser that far away:
+
+| Where the browser ran       | Wall time, 3 runs | Red runs |
+| --------------------------- | ----------------- | -------- |
+| On the computer, as usual   | 8.1–9.2 s         | 0 of 13  |
+| In Docker, on the computer  | 8.8–9.0 s         | 0 of 3   |
+| 20 ms away (there and back) | 12.8–14.8 s       | 1 of 3   |
+| 50 ms away (there and back) | 19.6–19.9 s       | 3 of 13  |
+
+- **Distance multiplies.** Every command waits for its answer, and a
+  test sends many, so each millisecond of distance is paid many times
+  in every test. 50 ms more than doubled the run.
+- **Each red was a different test**, waiting for a page or an element
+  that did not come in time. The same tests on the computer were green
+  in every run. Distance is one more hidden input (lesson 2.5.1): a
+  test that has room on a near browser can run out of time on a far
+  one.
+- **A server that is down turns the whole run red** in seconds: 44
+  failed with `connect ECONNREFUSED` before any page opened. Triage it
+  as an environment red (`docs/triage.md`), not as 44 broken tests.
+- **A version apart refuses to connect**: `428 Precondition Required`
+  and "Playwright version mismatch". Upgrade the tests and the server
+  in the same pull request (`docs/pipeline.md`, "The tools every run
+  gets").

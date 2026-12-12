@@ -15,6 +15,7 @@
     "permissions": "node scripts/permissions.ts",
     "profile": "playwright test --reporter=dot,./scripts/profile-reporter.ts",
     "page-requests": "node scripts/page-requests.ts",
+    "browser-server": "node scripts/browser-server.ts",
     "minutes": "node scripts/minutes.ts",
     "summary": "node scripts/summary.ts",
     "history": "node scripts/history.ts",
