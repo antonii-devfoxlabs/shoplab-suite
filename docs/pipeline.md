@@ -181,7 +181,7 @@ it do, where can its value end up, and whose code runs beside it?
   of this section on every run.
 - **The log masks a secret; nothing else does.** GitHub blanks out a
   secret's exact value in the log. A value made from it, such as the
-  same text in base64, is shown unless the step masks it first with
+  same text in hex, is shown unless the step masks it first with
   `::add-mask::`. A file a job uploads is not masked at all: a report
   is as public as the repository. In a public copy, anyone signed in to
   GitHub can download a run's `playwright-report` and read the pool's
@@ -197,4 +197,4 @@ it do, where can its value end up, and whose code runs beside it?
   tests that need a customer skip, and the merge runs them. A first-time
   contributor's run waits until someone with write access approves it.
   No workflow here runs on `pull_request_target`, which would give that
-  code the secrets and a token that can write.
+  code the secrets and the repository's own token.
