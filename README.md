@@ -20,6 +20,7 @@ These files are in the repository, so every copy has them:
 | `tests/api/catalogue.spec.ts`              | The products API: search, its order, a category with products the test made (6, 8, 2.5.7, 2.5.8)   |
 | `tests/api/catalogue-graphql.spec.ts`      | The catalogue in GraphQL: the fields a query names, a refusal in errors (2.9.10)                   |
 | `tests/api/catalogue-grpc.spec.ts`         | The catalogue over gRPC: a product in cents, INVALID_ARGUMENT (2.9.10)                             |
+| `tests/api/order-events.spec.ts`           | A new order's event, on the feed and on a queue of our own; none for a refusal (2.9.11)            |
 | `tests/api/cart.spec.ts`                   | The cart API: add, change, remove; out of stock (Modules 6, 8)                                     |
 | `tests/api/orders.spec.ts`                 | Orders API: place, read, cancel; the phone rule (Modules 6 to 8)                                   |
 | `tests/api/access.spec.ts`                 | Who may read, list and cancel an order: owner, another customer, guest (2.9.8)                     |
@@ -61,6 +62,7 @@ These files are in the repository, so every copy has them:
 | `api/catalogue-graphql.ts`                 | The catalogue's GraphQL door: ask, readData, readErrors (2.9.10)                                   |
 | `api/catalogue-grpc.ts`                    | The catalogue's gRPC door, a client built from the schema, with a deadline (2.9.10)                |
 | `contracts/catalogue.proto`                | Our copy of the catalogue's gRPC schema, from shoplab-services (2.9.10)                            |
+| `api/order-events.ts`                      | Listen to the order feed or a queue of our own; wait for one order's event (2.9.11)                |
 | `api/sign-in-codes-api.ts`                 | The services' sign-in codes API: send a code, sign in with it (2.4.7)                              |
 | `api/mailbox-api.ts`                       | The inbox of a mail server for tests, and the code in an email (2.4.7)                             |
 | `api/quote-email-job.ts`                   | A quote email's job, and a wait until it has finished (lesson 2.5.3)                               |
@@ -85,6 +87,7 @@ These files are in the repository, so every copy has them:
 | `fixtures/pages.ts`                        | Fixtures: the open catalogue, the pages, the header (Module 8, 2.2.1)                              |
 | `fixtures/customers.ts`                    | Fixtures: a new customer, signed in, on any request (2.2.6); the worker's kept cart (2.7.5)        |
 | `fixtures/random.ts`                       | Fixture: a test's random numbers, its seed attached to the report (lesson 2.5.4)                   |
+| `fixtures/order-events.ts`                 | A listener that starts before the test acts and closes after it (2.9.11)                           |
 | `domain/checkout.ts`                       | The shop's words for a checkout: an address, an order builder (2.2.1, 2.3.2)                       |
 | `domain/products.ts`                       | The products the tests use, each by name (lesson 2.3.2)                                            |
 | `domain/orders.ts`                         | Domain actions: placing an order in one call, a named step (2.3.3, 2.3.8)                          |
@@ -128,6 +131,7 @@ These files are in the repository, so every copy has them:
 | `docs/security.md`                         | Security: what the security job checks, what fails it, what a person reviews, exceptions (2.9.7)   |
 | `docs/mobile.md`                           | Mobile: a website on a phone, where each mobile risk is checked (2.9.9)                            |
 | `docs/other-apis.md`                       | GraphQL and gRPC: what changes in the client, the schema and the checks (2.9.10)                   |
+| `docs/messages.md`                         | Messages that arrive later: listen first, match by id, the promise, a marker (2.9.11)              |
 | `config/triage.ts`                         | The triage rota, the working day, `triageBy` and `onDuty` (2.8.5)                                  |
 | `scripts/permissions.ts`                   | `npm run permissions`: what each workflow's token may do, what runs beside it (2.8.6)              |
 | `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                                            |
