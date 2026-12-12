@@ -40,7 +40,7 @@ These files are in the repository, so every copy has them:
 | `tests/visual/home.spec.ts`                | How the home page looks, against its baseline picture (2.9.1)                                      |
 | `tests/visual/account.spec.ts`             | How the account page looks, the email masked (2.9.1)                                               |
 | `tests/accessibility/pages.spec.ts`        | Four pages scanned against WCAG's rules; the cart's one reported finding (2.9.3)                   |
-| `tests/accessibility/keyboard.spec.ts`     | The sign-in form with the keyboard alone: Tab order and Enter (2.9.3)                              |
+| `tests/accessibility/keyboard.spec.ts`     | The sign-in form with the keyboard alone: Tab order and Enter (2.9.4)                              |
 | `pages/catalogue-page.ts`                  | The catalogue page object: its parts and actions (Module 8)                                        |
 | `pages/product-page.ts`                    | The product page object: its parts and actions (Module 8)                                          |
 | `pages/checkout-page.ts`                   | The checkout page: its form and Place Order (lesson 2.2.1)                                         |
@@ -241,7 +241,8 @@ The visual tests run only in that server's browser, in the project
 
 The accessibility tests run in the project `accessibility`, in every
 run: an axe scan of four pages against WCAG's rules, and the sign-in
-form with the keyboard alone (lesson 2.9.3, `docs/accessibility.md`).
+form with the keyboard alone (lessons 2.9.3 and 2.9.4,
+`docs/accessibility.md`).
 The workers take the tests one at a time, not a file at a time
 (`fullyParallel`, lesson 10.5), so every test must pass alone and in
 any order.
