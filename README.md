@@ -38,6 +38,7 @@ These files are in the repository, so every copy has them:
 | `tests/ui/checkout.spec.ts`                | The checkout form, every required field; an order: cancel it, list it (7, 8, 2.2.3, 2.3.5)         |
 | `tests/ui/journey.spec.ts`                 | One journey: a customer buys a Desk Mat and finds the order; checks only the hand-offs (2.5.6)     |
 | `tests/ui/healing.spec.ts`                 | The suite's own healers: each finds Add to Cart again and proposes the change, or refuses (2.5.10) |
+| `tests/ui/phone-width.spec.ts`             | Four pages fit a phone screen 375 px wide without scrolling sideways (2.9.9)                       |
 | `tests/visual/home.spec.ts`                | How the home page looks, against its baseline picture (2.9.1)                                      |
 | `tests/visual/account.spec.ts`             | How the account page looks, the email masked (2.9.1)                                               |
 | `tests/accessibility/pages.spec.ts`        | Four pages scanned against WCAG's rules; the cart's one reported finding (2.9.3)                   |
@@ -120,6 +121,7 @@ These files are in the repository, so every copy has them:
 | `docs/load.md`                             | Load: only against a shop you own, the target, the scenario and profile, what it measured (2.9.5)  |
 | `docs/performance.md`                      | Page performance: the measures, the budgets, the noise from run to run (2.9.6)                     |
 | `docs/security.md`                         | Security: what the security job checks, what fails it, what a person reviews, exceptions (2.9.7)   |
+| `docs/mobile.md`                           | Mobile: a website on a phone, where each mobile risk is checked (2.9.9)                            |
 | `config/triage.ts`                         | The triage rota, the working day, `triageBy` and `onDuty` (2.8.5)                                  |
 | `scripts/permissions.ts`                   | `npm run permissions`: what each workflow's token may do, what runs beside it (2.8.6)              |
 | `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                                            |
