@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { skipSignUpOnCiUnlessAllowed } from "../../helpers/customers.ts";
+import { sharedAccount } from "../../helpers/account-pool.ts";
 import { startAsTheSharedCustomer } from "../../helpers/shared-customer.ts";
 import {
   aNewCustomer,
@@ -35,6 +36,28 @@ test.describe("pages of a signed-in customer", () => {
 
       // Assert
       await expect(page.getByTestId("account-name")).toHaveText("Ana Lopez");
+    },
+  );
+
+  test(
+    "the account page shows the customer's email",
+    { tag: "@SL-2" },
+    async ({ page }) => {
+      // Only the pool's shared account has an email known in advance: a
+      // new customer gets a new one on every run. The visual test of
+      // this page masks the email, so this test is what checks it
+      test.skip(
+        way !== thePoolsSharedAccount,
+        "the email is known only for the pool's shared account",
+      );
+
+      // Act
+      await page.goto("/account");
+
+      // Assert
+      await expect(page.getByTestId("account-email")).toHaveText(
+        sharedAccount().email,
+      );
     },
   );
 
