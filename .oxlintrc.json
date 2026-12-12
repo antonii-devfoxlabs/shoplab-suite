@@ -79,6 +79,27 @@
       }
     },
     {
+      "files": ["database/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "**/tests/**",
+                  "**/fixtures/**",
+                  "**/domain/**",
+                  "**/helpers/**"
+                ],
+                "message": "A database client knows its tables; pass values in."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "files": ["config/settings.ts", "config/github.ts"],
       "rules": { "node/no-process-env": "off" }
     }
