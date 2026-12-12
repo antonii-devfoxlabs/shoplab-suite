@@ -33,7 +33,7 @@ These files are in the repository, so every copy has them:
 | `tests/ui/header.spec.ts`                  | The header on the empty cart page (Module 8)                                                       |
 | `tests/ui/home.spec.ts`                    | The home page: the free-delivery line, written the same on any machine (2.5.5)                     |
 | `tests/ui/sign-up.spec.ts`                 | Signing up a new customer with unique data (Modules 7, 8, 2.2.3)                                   |
-| `tests/ui/account.spec.ts`                 | Pages of the shared customer, who only reads (Modules 7, 8, 2.3.5)                                 |
+| `tests/ui/account.spec.ts`                 | Pages of the shared customer, who only reads (Modules 7, 8, 2.3.5, 2.9.2)                          |
 | `tests/ui/checkout.spec.ts`                | The checkout form, every required field; an order: cancel it, list it (7, 8, 2.2.3, 2.3.5)         |
 | `tests/ui/journey.spec.ts`                 | One journey: a customer buys a Desk Mat and finds the order; checks only the hand-offs (2.5.6)     |
 | `tests/ui/healing.spec.ts`                 | The suite's own healers: each finds Add to Cart again and proposes the change, or refuses (2.5.10) |
