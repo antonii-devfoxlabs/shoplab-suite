@@ -64,6 +64,17 @@ export default defineConfig({
     // and a trace of every step. A test that passes leaves nothing.
     screenshot: "only-on-failure",
     trace: "retain-on-failure",
+    // A remote browser (lesson 2.8.8). With SHOPLAB_BROWSER_SERVER set,
+    // each worker connects to that browser server instead of starting a
+    // browser here. exposeNetwork sends the browser's requests for
+    // localhost back through the connection, so a browser in a container
+    // or far away still reaches a shop on this machine
+    connectOptions: settings.SHOPLAB_BROWSER_SERVER
+      ? {
+          wsEndpoint: settings.SHOPLAB_BROWSER_SERVER,
+          exposeNetwork: "<loopback>",
+        }
+      : undefined,
   },
   projects: [
     // First the account pool for this run's workers, then the shared
