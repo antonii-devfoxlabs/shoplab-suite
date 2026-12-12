@@ -49,19 +49,27 @@ npx playwright test --project=performance --repeat-each=10
 npm run page-metrics
 ```
 
-On a MacBook Pro (Apple M2 Pro, 12 cores, 16 GB, macOS 26.5.2), against
-ShopLab 1.0 on the same machine, on 12 December 2026:
+The home page's LCP, ten runs each, on 12 December 2026. The Mac is a
+MacBook Pro (Apple M2 Pro, 12 cores, 16 GB, macOS 26.5.2) against
+ShopLab 1.0 on the same machine; GitHub's runner is the burn-in job of
+pull request #37, against the deployed shop:
 
-| Run                                 | Home LCP, median | Home LCP, spread |
-| ----------------------------------- | ---------------- | ---------------- |
-| The project alone                   | 32 ms            | 32 to 68 ms      |
-| Beside 12 workers of the full suite | 34 ms            | 28 to 144 ms     |
+| Where                               | Median | Fastest to slowest |
+| ----------------------------------- | ------ | ------------------ |
+| The Mac, the project alone          | 32 ms  | 28 to 68 ms        |
+| The Mac, beside 12 workers of a run | 54 ms  | 32 to 108 ms       |
+| GitHub's runner, the deployed shop  | 184 ms | 144 to 248 ms      |
 
-The median hardly moved; the slowest run doubled. Layout shift did not
+Beside the other tests, three runs of ten had medians of 54, 54 and
+74 ms, and their slowest runs took 88, 108 and 132 ms. The slowest
+run of a fresh browser is often its first page. Layout shift did not
 move at all: it measures how far things moved, not how long anything
 took. So:
 
 - One worker for the project: two measured pages never load at once.
-- A budget far above a healthy run: noise must not reach it.
+- A budget far above a healthy run: noise must not reach it. A budget
+  of 50 ms, taken from the Mac's fastest runs, failed 1 of 20 page
+  tests alone and 9 of 20 beside the other tests; every one of the
+  runner's 20 measures was over 100 ms.
 - To compare two versions of a page, compare medians of ten runs each,
   on one machine; never two single runs.
