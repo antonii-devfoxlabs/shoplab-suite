@@ -73,3 +73,13 @@ took. So:
   runner's 20 measures was over 100 ms.
 - To compare two versions of a page, compare medians of ten runs each,
   on one machine; never two single runs.
+
+## Known findings
+
+- **The catalogue jumps.** Its footer is drawn first, then pushed down
+  when the products arrive: a layout shift of 0.12 to 0.13 at the
+  desktop size (1280 × 720), over the budget of 0.1. Measured on 12
+  December 2026, on the local shop and the deployed one; reported to
+  the shop's developers. No test checks the catalogue's layout shift
+  until it is fixed: a test that is always red teaches people to
+  ignore red.
