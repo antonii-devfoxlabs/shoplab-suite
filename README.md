@@ -97,6 +97,7 @@ These files are in the repository, so every copy has them:
 | `scripts/summary.ts`                       | `npm run summary -- . test=failure`: a run's summary page, as the report job writes it (2.8.4)     |
 | `scripts/history.ts`                       | The report job adds each run of main to the branch `history` (2.8.4)                               |
 | `scripts/notify.ts`                        | `npm run notify -- --replay upstream/history`: the notices a history would have sent (2.8.4)       |
+| `scripts/browser-server.ts`                | `npm run browser-server`: Playwright's browser server in Docker, the tests' own version (2.8.8)    |
 | `docs/speed.md`                            | Speed: profile, processes, shards, shared things, setup, runtime, selection, money (2.7.1–2.7.8)   |
 | `docs/pipeline.md`                         | The pipeline: stages, gates, environments, proofs; tools; the report; access (2.8.1–2.8.6)         |
 | `docs/triage.md`                           | Who triages a red run of main, by when, and the record it gets (2.8.5)                             |
@@ -221,6 +222,11 @@ matrix: the UI tests in Firefox, WebKit and an emulated phone, after
 `npx playwright install firefox webkit` (lesson 2.8.7,
 `docs/pipeline.md`, "The browser matrix"). The pipeline runs it at
 night.
+`npm run browser-server` starts Playwright's browser server in Docker
+on port 3000, and `SHOPLAB_BROWSER_SERVER=ws://127.0.0.1:3000/` makes a
+run use it instead of its own browsers: a remote browser, and what it
+costs in speed and stability (lesson 2.8.8, `docs/pipeline.md`,
+"Remote browsers").
 The workers take the tests one at a time, not a file at a time
 (`fullyParallel`, lesson 10.5), so every test must pass alone and in
 any order.
@@ -261,10 +267,11 @@ like it.
   what one page's navigation waits for and loads (lesson 2.7.6);
   `npm run owners`, to check who answers for each test file, or to run
   one owner's tests (lesson 2.7.7); `npm run minutes`, to see what a
-  run of the workflow bills (lesson 2.7.8). The pipeline's report job
-  runs `npm run summary`, `npm run history` and `npm run notify`; run
-  `npm run notify -- --replay` to see what a history would have sent
-  (lesson 2.8.4).
+  run of the workflow bills (lesson 2.7.8); `npm run browser-server`,
+  to run the tests in a remote browser (lesson 2.8.8). The pipeline's
+  report job runs `npm run summary`, `npm run history` and
+  `npm run notify`; run `npm run notify -- --replay` to see what a
+  history would have sent (lesson 2.8.4).
 - `pages/`, `components/`, `api/`, `helpers/`, `fixtures/`: the code
   the tests share. No test file goes there, and their code never
   imports a test.

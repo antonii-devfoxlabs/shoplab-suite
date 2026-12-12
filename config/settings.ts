@@ -31,6 +31,15 @@ const settingsSchema = z.strictObject({
   // The browser matrix (lesson 2.8.7): all adds Firefox, WebKit and a
   // phone to Chromium. Unset, a run uses Chromium alone
   SHOPLAB_BROWSERS: z.enum(["chromium", "all"]).optional(),
+  // A remote browser (lesson 2.8.8): the address of a browser server,
+  // such as ws://127.0.0.1:3000/ from npm run browser-server. Unset,
+  // each worker starts its own browser on this machine
+  SHOPLAB_BROWSER_SERVER: z
+    .url({
+      protocol: /^wss?$/,
+      error: "Give the server's whole address, with ws:// or wss://",
+    })
+    .optional(),
   // The inbox of a mail server for tests, where the shop's emails land.
   // Only a test environment has one (lesson 2.4.7).
   SHOPLAB_MAILBOX_URL: z
