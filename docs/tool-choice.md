@@ -36,6 +36,29 @@ On 13 December 2026, the tool the suite uses, `@playwright/test`, and
 the one Kofi proposed, `selenium-webdriver`, both passed: Apache-2.0,
 17 and 16 stable releases in the last 12 months, neither deprecated.
 
+## Product, by architecture
+
+How each candidate drives a browser decides what it can test at all
+(lesson 2.10.2). The rows are the suite's own needs; the cells come from
+each tool's documentation, read on 13 December 2026, and from a probe
+that listened for the shop's answer to Add to Cart. Tools change, so
+read their pages again on the day you decide.
+
+| What the suite needs                        | Playwright                  | Selenium WebDriver                    |
+| ------------------------------------------- | --------------------------- | ------------------------------------- |
+| Chromium, Firefox and WebKit                | Its own builds of all three | Chrome and Firefox; WebKit as Safari  |
+| WebKit on a Linux runner                    | Yes                         | No: Safari runs only on a Mac         |
+| Safari as Apple ships it (lesson 2.9.9)     | No: its WebKit is patched   | Yes, one session at a time on a Mac   |
+| See and change requests (`page.route`)      | Built in                    | Only in a session that asks for BiDi  |
+| A fresh context for each test, side by side | Built in                    | A browser per session; BiDi adds more |
+| API requests beside the pages (`api/`)      | Built in (`request`)        | Not in the tool: another library      |
+
+Both pass the product gates, at different costs. Selenium's WebKit is
+Safari, so its WebKit tests would move to a macOS runner and run one at
+a time. Playwright's WebKit runs on Linux, but it is never Safari as Apple
+ships it. These are facts, not scores: the trial (lesson 2.10.6)
+scores Product on the suite's own tests.
+
 ## The eight questions
 
 Weights go from 1 (matters a little) to 3 (matters a lot), as in the
