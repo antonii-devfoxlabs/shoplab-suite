@@ -198,3 +198,43 @@ it do, where can its value end up, and whose code runs beside it?
   contributor's run waits until someone with write access approves it.
   No workflow here runs on `pull_request_target`, which would give that
   code the secrets and the repository's own token.
+
+## The browser matrix
+
+ShopLab promises the current Chrome, Edge, Firefox and Safari, and
+every page on a phone screen 375 px wide (SL-9). The suite's projects
+cover them. Chrome and Edge are both built on Chromium, so one project
+covers both:
+
+| Project    | Engine   | Screen                                  | Tests           | When                                      |
+| ---------- | -------- | --------------------------------------- | --------------- | ----------------------------------------- |
+| `chromium` | Chromium | Desktop, 1280 × 720                     | All: API and UI | Every stage                               |
+| `firefox`  | Gecko    | Desktop, 1280 × 720                     | UI              | Night; a pull request labelled `browsers` |
+| `webkit`   | WebKit   | Desktop, 1280 × 720                     | UI              | Night; a pull request labelled `browsers` |
+| `phone`    | WebKit   | An emulated iPhone SE: 375 × 667, touch | UI              | Night; a pull request labelled `browsers` |
+
+- **A test goes into the matrix when its verdict can change with the
+  browser.** The UI tests drive a browser and check what it shows. The
+  API tests send requests from Node.js and drive no browser, so they
+  run once, in `chromium`.
+- **An emulated phone is not a phone.** `phone` is WebKit on a Linux or
+  Mac machine with a phone's screen size, pixel density, touch events
+  and user agent. It finds what a narrow screen and touch change. It
+  does not find what only a real iPhone, its Safari or its keyboard
+  does.
+- **How often follows what changes.** The browsers change only when
+  Playwright is upgraded (they are pinned with it, "The tools every run
+  gets"). That pull request gets the label `browsers`, and the matrix
+  runs on it. The deployed shop changes any day, so the matrix runs
+  every night. Every other pull request and merge runs Chromium alone:
+  a red that only one engine shows is rare, and a day's wait for it is
+  cheap.
+- **One machine, after the test job.** The job `browsers` runs the
+  three projects in one Playwright run, in the image with every browser
+  (`shoplab-suite-ci-browsers`, built from the same `ci/Dockerfile`).
+  It waits for the job `test`, because both sign in to the pool's
+  accounts, and two machines must never share one.
+- **On your computer**, install the two browsers once with
+  `npx playwright install firefox webkit` (on Linux with
+  `--with-deps`). Then `SHOPLAB_BROWSERS=all` adds the three projects
+  to a run: `SHOPLAB_BROWSERS=all npx playwright test --project=webkit`.

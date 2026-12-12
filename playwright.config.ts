@@ -1,6 +1,34 @@
 import { defineConfig, devices } from "@playwright/test";
 import { settings } from "./config/settings.ts";
 
+// The browser matrix (lesson 2.8.7): the UI tests again in the two
+// other engines the shop promises (SL-9: Chrome and Edge are Chromium,
+// Firefox is Gecko, Safari is WebKit), and on a phone 375 pixels wide,
+// the width SL-9 names. The API tests drive no browser, so they run
+// once, in the chromium project. Only when SHOPLAB_BROWSERS is all
+const browserMatrix = [
+  {
+    name: "firefox",
+    testDir: "./tests/ui",
+    use: { ...devices["Desktop Firefox"] },
+    dependencies: ["setup"],
+  },
+  {
+    name: "webkit",
+    testDir: "./tests/ui",
+    use: { ...devices["Desktop Safari"] },
+    dependencies: ["setup"],
+  },
+  {
+    // An iPhone, emulated: WebKit with a phone's screen, touch and user
+    // agent. A desktop engine, not a phone (lesson 2.8.7)
+    name: "phone",
+    testDir: "./tests/ui",
+    use: { ...devices["iPhone SE (3rd gen)"] },
+    dependencies: ["setup"],
+  },
+];
+
 export default defineConfig({
   testDir: "./tests",
   // Hand the tests to the workers one at a time, not a whole file at a
@@ -54,5 +82,6 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"] },
       dependencies: ["setup"],
     },
+    ...(settings.SHOPLAB_BROWSERS === "all" ? browserMatrix : []),
   ],
 });

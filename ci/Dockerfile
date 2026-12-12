@@ -1,5 +1,6 @@
 # The suite's CI image (2.8.2): the operating system, Node.js and
 # Chromium with the system libraries it needs, the same in every run.
+# Built a second time with every browser, for the browser matrix (2.8.7).
 # The packages are not in it: each run installs them with npm ci, from
 # package-lock.json
 
@@ -26,12 +27,17 @@ RUN apt-get update \
 # git to trust every folder in this image
 RUN git config --system --add safe.directory '*'
 
-# Chromium for the Playwright version in package-lock.json, with its
-# system libraries. The lock file names the version, so an upgrade
+# The browsers to put in the image. Every job but one needs Chromium
+# alone. The browser matrix gets its own image, built with
+# --build-arg BROWSERS="chromium firefox webkit" (2.8.7)
+ARG BROWSERS=chromium
+
+# The browsers for the Playwright version in package-lock.json, with
+# their system libraries. The lock file names the version, so an upgrade
 # changes one file, and the image is built again from it
 WORKDIR /tmp/suite
 COPY package.json package-lock.json ./
 RUN npm ci \
-  && npx playwright install --with-deps chromium \
+  && npx playwright install --with-deps $BROWSERS \
   && rm -rf /tmp/suite /root/.npm /var/lib/apt/lists/*
 WORKDIR /

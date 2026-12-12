@@ -216,6 +216,11 @@ Every run writes an HTML report to `playwright-report/`, and
 `npx playwright show-report` opens it. On GitHub the run keeps that
 report as an artifact called `playwright-report`, which you download
 from the run's page (lesson 10.4).
+A run uses Chromium alone. `SHOPLAB_BROWSERS=all` adds the browser
+matrix: the UI tests in Firefox, WebKit and an emulated phone, after
+`npx playwright install firefox webkit` (lesson 2.8.7,
+`docs/pipeline.md`, "The browser matrix"). The pipeline runs it at
+night.
 The workers take the tests one at a time, not a file at a time
 (`fullyParallel`, lesson 10.5), so every test must pass alone and in
 any order.

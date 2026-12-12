@@ -1,8 +1,9 @@
-# Builds the suite's CI image from ci/Dockerfile and publishes it to the
-# repository's own packages on GitHub (2.8.2). It runs on a pull request
-# that changes what goes into the image, or by the button. No test uses
-# the new image until its digest is written into tests.yml, in that same
-# pull request
+# Builds the suite's CI images from ci/Dockerfile and publishes them to
+# the repository's own packages on GitHub: the image every job runs in
+# (2.8.2), and the same with every browser, for the browser matrix
+# (2.8.7). It runs on a pull request that changes what goes into the
+# images, or by the button. No test uses a new image until its digest is
+# written into tests.yml, in that same pull request
 name: CI image
 
 on:
@@ -43,6 +44,19 @@ jobs:
           image="ghcr.io/${GITHUB_REPOSITORY,,}-ci:${GITHUB_SHA}"
           source="https://github.com/${GITHUB_REPOSITORY}"
           docker build --file ci/Dockerfile --tag "$image" \
+            --label "org.opencontainers.image.source=$source" \
+            --provenance=false .
+          docker push "$image"
+
+      - name: Build the image with every browser and publish it
+        # The same recipe with Firefox and WebKit too, for the browser
+        # matrix (2.8.7). A name of its own, so only that job pulls the
+        # bigger image. Its digest is pinned in the job browsers
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}-ci-browsers:${GITHUB_SHA}"
+          source="https://github.com/${GITHUB_REPOSITORY}"
+          docker build --file ci/Dockerfile --tag "$image" \
+            --build-arg BROWSERS="chromium firefox webkit" \
             --label "org.opencontainers.image.source=$source" \
             --provenance=false .
           docker push "$image"
