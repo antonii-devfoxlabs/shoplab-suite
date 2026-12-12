@@ -40,6 +40,12 @@ const settingsSchema = z.strictObject({
       error: "Give the server's whole address, with ws:// or wss://",
     })
     .optional(),
+  // The catalogue's gRPC door, as host:port (lesson 2.9.10). Only the
+  // services have one; build 1.0 on the web speaks HTTP alone
+  SHOPLAB_GRPC_ADDRESS: z
+    .string()
+    .regex(/^[a-z0-9.-]+:[0-9]+$/, "Give host:port, as localhost:3577")
+    .optional(),
   // The inbox of a mail server for tests, where the shop's emails land.
   // Only a test environment has one (lesson 2.4.7).
   SHOPLAB_MAILBOX_URL: z
