@@ -57,6 +57,18 @@ const accessibilityTests = {
   use: { ...devices["Desktop Chrome"] },
 };
 
+// Page performance (lesson 2.9.6): how fast a page loads and answers a
+// click, in the browser's own measures, against the budgets in
+// docs/performance.md. Chromium only: it is the one engine that reports
+// layout shifts. One worker: two measured pages never load at once and
+// slow each other down. As a guest: no setup
+const performanceTests = {
+  name: "performance",
+  testDir: "./tests/performance",
+  use: { ...devices["Desktop Chrome"] },
+  workers: 1,
+};
+
 export default defineConfig({
   testDir: "./tests",
   // Hand the tests to the workers one at a time, not a whole file at a
@@ -120,11 +132,17 @@ export default defineConfig({
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
       dependencies: ["setup"],
-      // The visual and accessibility tests have projects of their own
-      testIgnore: ["**/visual/**", "**/accessibility/**"],
+      // The visual, accessibility and performance tests have projects of
+      // their own
+      testIgnore: [
+        "**/visual/**",
+        "**/accessibility/**",
+        "**/performance/**",
+      ],
     },
     visualTests,
     accessibilityTests,
+    performanceTests,
     ...(settings.SHOPLAB_BROWSERS === "all" ? browserMatrix : []),
   ],
 });
