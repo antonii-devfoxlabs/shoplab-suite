@@ -234,6 +234,9 @@ jobs:
         env:
           # Adds the three projects to the config (playwright.config.ts)
           SHOPLAB_BROWSERS: all
+          # Firefox will not start as root in a home folder that belongs
+          # to another user, the runner's. Its own error names this fix
+          HOME: /root
           SHOPLAB_ALLOW_SIGN_UP: ${{ vars.SHOPLAB_ALLOW_SIGN_UP }}
           SHOPLAB_ACCOUNT_POOL: ${{ vars.SHOPLAB_ACCOUNT_POOL }}
           SHOPLAB_ACCOUNT_POOL_PASSWORD: ${{ secrets.SHOPLAB_ACCOUNT_POOL_PASSWORD }}
