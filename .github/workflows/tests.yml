@@ -227,6 +227,78 @@ jobs:
           --volume "$PWD/load:/load" grafana/k6:2.4.0
           run --quiet /load/browse.ts
 
+  visual:
+    # The visual tests (lessons 2.9.1, 2.9.2, docs/visual.md). Their
+    # baselines were drawn by the Linux browser of Playwright's browser
+    # server, so this job starts that server here, in Docker, as npm run
+    # browser-server does, and the tests connect to it. Against the
+    # deployed shop, as a guest, like the test job: at every stage
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # The suite's own image (ci/Dockerfile), the one every job runs in
+      IMAGE: "ghcr.io/antonii-devfoxlabs/shoplab-suite-ci@sha256:\
+        a9b360ac938eeafef9fb2bbbd77cc347cefcf47f8b363504dd8fc5ff86e43906"
+    steps:
+      - name: Get the suite's code
+        uses: actions/checkout@v7
+
+      - name: Start the browser server
+        # The server's Playwright version comes from the lock file, as in
+        # scripts/browser-server.ts: a different version refuses to
+        # connect (2.8.8). -d leaves it running for the next steps
+        run: |
+          version=$(jq -r \
+            '.packages["node_modules/@playwright/test"].version' \
+            package-lock.json)
+          docker run -d --rm --init --ipc=host \
+            --publish 127.0.0.1:3000:3000 --user pwuser \
+            "mcr.microsoft.com/playwright:v$version-noble" \
+            npx -y "playwright@$version" run-server \
+            --port 3000 --host 0.0.0.0
+
+      - name: Wait for the browser server
+        # Up to two minutes: npx downloads Playwright before it serves.
+        # curl succeeds on any answer, so the loop ends once it listens
+        run: >-
+          timeout 120 sh -c
+          'until curl -s -o /dev/null http://127.0.0.1:3000/; do sleep 1; done'
+
+      - name: Sign in to GitHub's container registry
+        run: >-
+          echo "${{ secrets.GITHUB_TOKEN }}" |
+          docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Run the visual tests
+        # In the suite's image, on the machine's own network, where the
+        # browser server answers at 127.0.0.1:3000
+        run: >-
+          docker run --rm --network host
+          --volume "$PWD:/suite" --workdir /suite
+          --env CI --env SHOPLAB_BROWSER_SERVER=ws://127.0.0.1:3000/
+          "$IMAGE"
+          sh -c "npm ci && npx playwright test --project=visual
+          --forbid-only --retries=1 --fail-on-flaky-tests"
+
+      - name: Keep the report
+        # The report holds the diff of a red screenshot: Expected, Actual
+        # and Diff, for the review in docs/visual.md
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-report
+          path: playwright-report/
+          retention-days: 30
+
+      - name: Keep the results for the report job
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-results
+          path: test-results/results.json
+          if-no-files-found: ignore
+          retention-days: 1
+
   security:
     # The suite's own security checks (lesson 2.9.7, docs/security.md):
     # the packages it depends on, and every commit it has, for secrets.
@@ -332,7 +404,7 @@ jobs:
     # a merge and at night, the run also goes into the history, kept on
     # the branch "history", and a notice tells people when main turns
     # red and when it is green again
-    needs: [test, services, load, security, browsers]
+    needs: [test, services, visual, load, security, browsers]
     # Also after a red job: a red run is when people need it most
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
@@ -371,6 +443,7 @@ jobs:
           npm run --silent summary -- results
           test=${{ needs.test.result }}
           services=${{ needs.services.result }}
+          visual=${{ needs.visual.result }}
           load=${{ needs.load.result }}
           security=${{ needs.security.result }}
           browsers=${{ needs.browsers.result }}
@@ -382,6 +455,7 @@ jobs:
           npm run history -- add results
           test=${{ needs.test.result }}
           services=${{ needs.services.result }}
+          visual=${{ needs.visual.result }}
           load=${{ needs.load.result }}
           security=${{ needs.security.result }}
           browsers=${{ needs.browsers.result }}

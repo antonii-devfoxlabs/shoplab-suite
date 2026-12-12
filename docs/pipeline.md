@@ -20,11 +20,11 @@ Each part comes from a lesson of Module 8. The workflow is
   and whose environment can run it. A later stage runs what an
   earlier one cannot afford or cannot see.
 
-| Stage        | Starts on                                         | Runs                                                                                                   | Against                                                         | Its red                                        | A green run proves                                        |
-| ------------ | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- | ---------------------------------------------- | --------------------------------------------------------- |
-| Pull request | Every push to a pull request                      | `test`, `services`, `load`, `security`, then `burn-in`, `report`; `browsers` with the label `browsers` | The services, started in the job; the deployed shop, as a guest | Stops the merge, once the checks are required  | The change works with main as it was when the run started |
-| Merge        | A push to `main` (`my-suite` in a learner's copy) | `test`, `services`, `load`, `security`, `quarantine`, then `report`                                    | The services, started in the job; the deployed shop, as a guest | Holds new work until main is green again       | Main works, with every change merged so far               |
-| Night        | 02:30 UTC, often hours late                       | `test`, `security`, `quarantine`, then `browsers`, `report`                                            | The deployed shop, as a guest                                   | The person on triage duty looks; nothing waits | Main still works with the shop as it is that day          |
+| Stage        | Starts on                                         | Runs                                                                                                             | Against                                                         | Its red                                        | A green run proves                                        |
+| ------------ | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------- | --------------------------------------------------------- |
+| Pull request | Every push to a pull request                      | `test`, `services`, `visual`, `load`, `security`, then `burn-in`, `report`; `browsers` with the label `browsers` | The services, started in the job; the deployed shop, as a guest | Stops the merge, once the checks are required  | The change works with main as it was when the run started |
+| Merge        | A push to `main` (`my-suite` in a learner's copy) | `test`, `services`, `visual`, `load`, `security`, `quarantine`, then `report`                                    | The services, started in the job; the deployed shop, as a guest | Holds new work until main is green again       | Main works, with every change merged so far               |
+| Night        | 02:30 UTC, often hours late                       | `test`, `visual`, `security`, `quarantine`, then `browsers`, `report`                                            | The deployed shop, as a guest                                   | The person on triage duty looks; nothing waits | Main still works with the shop as it is that day          |
 
 ### Why each stage is there
 
@@ -53,7 +53,7 @@ The workflow cannot stop a merge by itself. The repository's rules
 do, with a ruleset: on GitHub, **Settings**, then **Rulesets** in the
 sidebar, **New ruleset**, **New branch ruleset**. Target the default
 branch, turn on the rule that requires status checks to pass before
-merging, and add `test`, `services`, `load`, `security` and `burn-in`. GitHub's page "Creating
+merging, and add `test`, `services`, `visual`, `load`, `security` and `burn-in`. GitHub's page "Creating
 rulesets for a repository" has the steps; its screens change. Without
 that rule a red pull request can still be merged, and its red stops
 nothing.
