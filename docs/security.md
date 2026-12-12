@@ -2,8 +2,9 @@
 
 The security checks this suite owns, and what to do when one is red.
 They come from lesson 2.9.7. They look at the suite's own repository:
-the packages it depends on and the commits it holds. Checks against a
-running shop are not here.
+the packages it depends on and the commits it holds. Lesson 2.9.8 adds
+two checks against a running shop: a passive scan and the access
+matrix ("On a running shop", below).
 
 The `security` job in `.github/workflows/tests.yml` runs both checks
 on every pull request, after every merge and every night. It needs no
@@ -103,3 +104,60 @@ On 12 December 2026, on the course's Mac (Apple M2 Pro, 12 cores,
 
 None. A finding accepted for a while gets one row here: the advisory,
 the package, why it stays, its owner, and the date to look again.
+
+## On a running shop
+
+Two more checks need a shop that answers (lesson 2.9.8).
+
+### The passive scan: `npm run scan`
+
+`scripts/scan.ts` runs ZAP's baseline scan in Docker
+(`zaproxy/zap-stable:2.17.1`, pinned by digest). ZAP visits the shop's
+pages for a minute, reads every answer for known weak spots, such as a
+missing header, and attacks nothing. It runs only against a shop on
+this machine, the local ShopLab by default, and refuses any other host
+with exit code 3. A scan of a site you do not own is an attack on it,
+whatever the scanner calls itself: never point it at the deployed shop,
+a preview or anyone else's site.
+
+It is not a pipeline job: the pipeline cannot start the shop, and the
+deployed shop is never scanned. Run it by hand before a release, and
+after a change to headers, cookies or pages.
+
+`scan/rules.tsv` decides what each finding does. It was made with
+`-g`, then edited:
+
+- `FAIL`: the scan exits 1. Cookies without `HttpOnly` (10010),
+  without `SameSite` (10054), debug errors shown (10023), private
+  data in an address (10024), a form with no anti-forgery token
+  (10202), and an application error shown (90022).
+- `WARN`: the scan exits 2 and lists it. Headers a shop should send
+  are missing; each is a bug report to the shop, not a reason to
+  stop a release.
+- `IGNORE`: with its reason in the same row. 10049 (what a browser may
+  cache) and 10099 (`/docs/database` shows the schema on purpose: a
+  false positive).
+
+Exit codes: 0 pass, 1 a `FAIL` rule found something, 2 only warnings,
+3 the scan itself did not run. `scan/report.html` holds the details;
+it is not committed.
+
+### The access matrix: `tests/api/access.spec.ts`
+
+Three people ask for one order: the customer who placed it, another
+signed-in customer, and a guest. Three actions: read the order, list
+the orders, cancel the order. Every cell is a test, the allowed ones
+too: a matrix that tests only the refusals stays green when the test
+aims at the wrong order.
+
+"Refused" means the order was not shown and not changed. The tests do
+not assert which status code a refusal carries.
+
+### What it measured
+
+On 12 December 2026, against the local ShopLab, on the same Mac:
+
+- The scan: 6 warnings (missing headers), 2 ignored, 60 rules passed,
+  exit code 2. A run took between 30 seconds and 3 minutes 21 seconds.
+- With 10037 set to `FAIL`: exit code 1, in 106 seconds.
+- The access matrix: 9 tests, all green, in about 3 seconds.

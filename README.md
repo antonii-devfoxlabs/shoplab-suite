@@ -20,6 +20,7 @@ These files are in the repository, so every copy has them:
 | `tests/api/catalogue.spec.ts`              | The products API: search, its order, a category with products the test made (6, 8, 2.5.7, 2.5.8)   |
 | `tests/api/cart.spec.ts`                   | The cart API: add, change, remove; out of stock (Modules 6, 8)                                     |
 | `tests/api/orders.spec.ts`                 | Orders API: place, read, cancel; the phone rule (Modules 6 to 8)                                   |
+| `tests/api/access.spec.ts`                 | Who may read, list and cancel an order: owner, another customer, guest (2.9.8)                     |
 | `tests/api/sign-in-code.spec.ts`           | Signing in with a code sent by email; the services only (lesson 2.4.7)                             |
 | `tests/api/cart-files.spec.ts`             | A shopping list uploaded, a quote downloaded and read (the services, 2.4.8)                        |
 | `tests/api/delivery-names.spec.ts`         | The name on an order, kept as typed, in four invented shapes (lesson 2.4.9)                        |
@@ -109,6 +110,8 @@ These files are in the repository, so every copy has them:
 | `scripts/browser-server.ts`                | `npm run browser-server`: Playwright's browser server in Docker, the tests' own version (2.8.8)    |
 | `scripts/load.ts`                          | `npm run load`: the load test with k6 in Docker, against the services on this computer (2.9.5)     |
 | `scripts/page-metrics.ts`                  | `npm run page-metrics`: each performance measure's median and spread over the last run (2.9.6)     |
+| `scripts/scan.ts`                          | `npm run scan`: ZAP's passive scan in Docker, only against a shop on this computer (2.9.8)         |
+| `scan/rules.tsv`                           | What each scan finding does: fail, warn or ignore, with the reason (2.9.8)                         |
 | `docs/speed.md`                            | Speed: profile, processes, shards, shared things, setup, runtime, selection, money (2.7.1–2.7.8)   |
 | `docs/pipeline.md`                         | The pipeline: stages, gates, environments, proofs; tools; the report; access (2.8.1–2.8.6)         |
 | `docs/triage.md`                           | Who triages a red run of main, by when, and the record it gets (2.8.5)                             |
