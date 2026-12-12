@@ -16,8 +16,9 @@ checks how it looks: it takes a screenshot and compares it with its
   `SHOPLAB_BROWSER_SERVER` they are skipped with the reason.
 - In the pipeline, the job `visual` starts the same server in Docker
   and runs the project against the deployed shop, as a guest, at every
-  stage (`docs/pipeline.md`, lesson 2.9.12). As a guest the account
-  page's test is skipped: it needs Ana Lopez. Its red keeps a report
+  stage (`docs/pipeline.md`, lesson 2.9.12). The job gets no account
+  pool and no sign-up, so the account page's test is skipped there,
+  with the setup: it needs Ana Lopez. Its red keeps a report
   with the diff, `visual-report`.
 - A masked part is checked by a functional test instead: the email by
   `tests/ui/account.spec.ts` (lesson 2.9.2).
