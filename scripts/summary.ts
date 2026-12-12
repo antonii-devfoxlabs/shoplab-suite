@@ -25,6 +25,7 @@ const reportOf: Record<string, string> = {
 // verdict and its reasons are in their log
 const logOnly: Record<string, string> = {
   load: "k6 load test: its thresholds are in its log",
+  security: "npm audit and gitleaks: their findings are in its log",
 };
 
 const jobs = readResults(folder, outcomes);
