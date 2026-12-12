@@ -8,3 +8,5 @@ blob-report/
 all-blob-reports/
 history/
 results/
+scan/report.html
+scan/zap.yaml
