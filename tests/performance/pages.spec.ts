@@ -40,12 +40,12 @@ test.describe("page performance", () => {
   test(
     "Add to Cart answers within its budget",
     { tag: "@SL-4" },
-    async ({ productPage, header }) => {
+    async ({ page, productPage, header }) => {
       // Arrange
       await productPage.goto(deskMat.id);
 
       // Act: the latency of the click, measured while the badge changes
-      const latency = await interactionLatency(productPage.page, async () => {
+      const latency = await interactionLatency(page, async () => {
         await productPage.addToCartButton.click();
         await expect(header.cartCount).toHaveText("1");
       });
