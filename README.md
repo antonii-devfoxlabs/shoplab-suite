@@ -22,6 +22,7 @@ These files are in the repository, so every copy has them:
 | `tests/api/catalogue-grpc.spec.ts`         | The catalogue over gRPC: a product in cents, INVALID_ARGUMENT (2.9.10)                             |
 | `tests/api/order-events.spec.ts`           | A new order's event, on the feed and on a queue of our own; none for a refusal (2.9.11)            |
 | `tests/api/order-rows.spec.ts`             | A placed order is stored as the answer says, read in the database (2.9.12)                         |
+| `tests/api/order-event-and-row.spec.ts`    | The order's event and its row tell the same order (2.9.12)                                         |
 | `tests/api/cart.spec.ts`                   | The cart API: add, change, remove; out of stock (Modules 6, 8)                                     |
 | `tests/api/orders.spec.ts`                 | Orders API: place, read, cancel; the phone rule (Modules 6 to 8)                                   |
 | `tests/api/access.spec.ts`                 | Who may read, list and cancel an order: owner, another customer, guest (2.9.8)                     |
