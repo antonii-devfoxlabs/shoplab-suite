@@ -63,8 +63,13 @@ A red visual test is read before anything is changed:
    changes the page, so the reviewer sees the old and the new picture:
 
    ```bash
-   npx playwright test --project=visual tests/visual/home.spec.ts --update-snapshots
+   SHOPLAB_BROWSER_SERVER=ws://127.0.0.1:3000/ \
+     npx playwright test --project=visual tests/visual/home.spec.ts \
+     --update-snapshots
    ```
+
+   Without `SHOPLAB_BROWSER_SERVER` the test is skipped, and nothing is
+   updated.
 
 A Playwright upgrade can change how the browser draws a page: update
 the baselines in the upgrade's own pull request, after looking at each
