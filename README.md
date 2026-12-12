@@ -42,6 +42,7 @@ These files are in the repository, so every copy has them:
 | `tests/accessibility/pages.spec.ts`        | Four pages scanned against WCAG's rules; the cart's one reported finding (2.9.3)                   |
 | `tests/accessibility/keyboard.spec.ts`     | The sign-in form with the keyboard alone: Tab order and Enter (2.9.4)                              |
 | `load/browse.ts`                           | The load test, with k6: 20 visitors at once, catalogue to cart, and its thresholds (2.9.5)         |
+| `tests/performance/pages.spec.ts`          | Two pages' load and Add to Cart's latency, each against its budget (2.9.6)                         |
 | `pages/catalogue-page.ts`                  | The catalogue page object: its parts and actions (Module 8)                                        |
 | `pages/product-page.ts`                    | The product page object: its parts and actions (Module 8)                                          |
 | `pages/checkout-page.ts`                   | The checkout page: its form and Place Order (lesson 2.2.1)                                         |
@@ -72,6 +73,7 @@ These files are in the repository, so every copy has them:
 | `helpers/healing.ts`                       | Healing by rule: a fallback, matching by five facts; every heal is a proposal (2.5.9, 2.5.10)      |
 | `helpers/visual.ts`                        | Visual tests run only in the browser server's browser, or are skipped (2.9.1)                      |
 | `helpers/accessibility.ts`                 | An axe scan against WCAG A and AA: one line per finding, details in the report (2.9.3)             |
+| `helpers/performance.ts`                   | A page's load measures and a click's latency, from the browser's own reports (2.9.6)               |
 | `fixtures/shop.ts`                         | Fixtures of the UI tests: the pages and customers files, merged (2.2.6)                            |
 | `fixtures/pages.ts`                        | Fixtures: the open catalogue, the pages, the header (Module 8, 2.2.1)                              |
 | `fixtures/customers.ts`                    | Fixtures: a new customer, signed in, on any request (2.2.6); the worker's kept cart (2.7.5)        |
@@ -106,12 +108,14 @@ These files are in the repository, so every copy has them:
 | `scripts/notify.ts`                        | `npm run notify -- --replay upstream/history`: the notices a history would have sent (2.8.4)       |
 | `scripts/browser-server.ts`                | `npm run browser-server`: Playwright's browser server in Docker, the tests' own version (2.8.8)    |
 | `scripts/load.ts`                          | `npm run load`: the load test with k6 in Docker, against the services on this computer (2.9.5)     |
+| `scripts/page-metrics.ts`                  | `npm run page-metrics`: each performance measure's median and spread over the last run (2.9.6)     |
 | `docs/speed.md`                            | Speed: profile, processes, shards, shared things, setup, runtime, selection, money (2.7.1–2.7.8)   |
 | `docs/pipeline.md`                         | The pipeline: stages, gates, environments, proofs; tools; the report; access (2.8.1–2.8.6)         |
 | `docs/triage.md`                           | Who triages a red run of main, by when, and the record it gets (2.8.5)                             |
 | `docs/visual.md`                           | Visual tests: baselines, noise measured, the threshold, review (2.9.1)                             |
 | `docs/accessibility.md`                    | Accessibility: what the scan checks, known findings, what a person checks (2.9.3)                  |
 | `docs/load.md`                             | Load: only against a shop you own, the target, the scenario and profile, what it measured (2.9.5)  |
+| `docs/performance.md`                      | Page performance: the measures, the budgets, the noise from run to run (2.9.6)                     |
 | `config/triage.ts`                         | The triage rota, the working day, `triageBy` and `onDuty` (2.8.5)                                  |
 | `scripts/permissions.ts`                   | `npm run permissions`: what each workflow's token may do, what runs beside it (2.8.6)              |
 | `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                                            |
@@ -252,6 +256,11 @@ The load test is not a Playwright test: k6 runs it, in Docker, with
 `docs/load.md`). On GitHub the `load` job runs it against the services
 it starts, and a crossed threshold turns the job red. Never point it at
 the deployed shop.
+
+The performance tests run in the project `performance`, in every run,
+one at a time: two pages' load and Add to Cart's latency, each against
+its budget. `npm run page-metrics` prints what they measured (lesson
+2.9.6, `docs/performance.md`).
 The workers take the tests one at a time, not a file at a time
 (`fullyParallel`, lesson 10.5), so every test must pass alone and in
 any order.
