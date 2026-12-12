@@ -116,6 +116,7 @@ These files are in the repository, so every copy has them:
 | `docs/accessibility.md`                    | Accessibility: what the scan checks, known findings, what a person checks (2.9.3)                  |
 | `docs/load.md`                             | Load: only against a shop you own, the target, the scenario and profile, what it measured (2.9.5)  |
 | `docs/performance.md`                      | Page performance: the measures, the budgets, the noise from run to run (2.9.6)                     |
+| `docs/security.md`                         | Security: what the security job checks, what fails it, what a person reviews, exceptions (2.9.7)   |
 | `config/triage.ts`                         | The triage rota, the working day, `triageBy` and `onDuty` (2.8.5)                                  |
 | `scripts/permissions.ts`                   | `npm run permissions`: what each workflow's token may do, what runs beside it (2.8.6)              |
 | `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                                            |
