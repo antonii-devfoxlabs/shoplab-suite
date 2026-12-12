@@ -2,7 +2,8 @@
 
 A page is accessible when everyone can use it: with a screen reader,
 with the keyboard alone, with weaker eyesight. The suite checks part of
-that by machine, and names the rest for a person (lesson 2.9.3).
+that by machine (lesson 2.9.3), and names the rest for a person (lesson
+2.9.4).
 
 ## What runs, and where
 
@@ -38,7 +39,9 @@ line in the test.
 ## What the scan does not check
 
 A clean scan means no rule found a fault. It does not mean the page is
-accessible. Measured on the sign-in page (lesson 2.9.3):
+accessible. axe also returns `incomplete`: elements it could not decide,
+such as text over a picture. The helper does not fail on them. Measured
+on the sign-in page (lesson 2.9.4):
 
 | Change to the page                  | Scan   | Keyboard test | A person |
 | ----------------------------------- | ------ | ------------- | -------- |
@@ -48,8 +51,8 @@ accessible. Measured on the sign-in page (lesson 2.9.3):
 
 What a person checks on every page that changes:
 
-1. Go through the page with Tab and Shift + Tab. The outline always
-   shows where you are, and the order follows the page.
+1. Go through the page with Tab, and back with Shift + Tab. The outline
+   always shows where you are, and the order follows the page.
 2. Every label, button and link says what it does, in the shop's
    words.
 3. Read the page with a screen reader: VoiceOver on macOS, Narrator on
