@@ -47,10 +47,10 @@ const visualTests = {
   },
 };
 
-// Accessibility checks (lesson 2.9.3): a scan of each page against the
-// rules of WCAG, and tests of the keyboard alone. A scan reads the page's
-// tree and styles, which every engine builds from the same HTML and CSS,
-// so they run in Chromium only, like the API tests. As a guest: no setup
+// Accessibility checks (lessons 2.9.3, 2.9.4): a scan of each page against
+// WCAG's rules, and tests of the keyboard alone. Both read what every
+// browser builds the same way from the page's HTML and CSS, so they run in
+// Chromium only, like the API tests. As a guest: no setup
 const accessibilityTests = {
   name: "accessibility",
   testDir: "./tests/accessibility",
