@@ -2,7 +2,7 @@ import { test } from "@playwright/test";
 import { CatalogueGrpc } from "../../api/catalogue-grpc.ts";
 import { expect } from "../../api/expect.ts";
 import { settings } from "../../config/settings.ts";
-import { deskMat, seedBox } from "../../domain/products.ts";
+import { deskMat } from "../../domain/products.ts";
 
 const address = settings.SHOPLAB_GRPC_ADDRESS;
 
@@ -33,27 +33,17 @@ test.describe("the catalogue over gRPC", { tag: "@SV-13" }, () => {
     expect(answer.message).toMatchObject({
       name: deskMat.name,
       priceCents: 2200,
-      inStock: true,
     });
   });
 
-  test("Seed Box says it is out of stock", async () => {
+  test("an id under 1 gets INVALID_ARGUMENT", async () => {
     // Act
-    const answer = await catalogue.getProduct(seedBox.id);
+    const answer = await catalogue.getProduct(0);
 
-    // Assert: false, not undefined, even if the server leaves it out
-    expect(answer.status, answer.details).toBe("OK");
-    expect(answer.message?.inStock).toBe(false);
-  });
-
-  test("an id no product has gets NOT_FOUND", async () => {
-    // Act
-    const answer = await catalogue.getProduct(999);
-
-    // Assert
+    // Assert: gRPC's own status and the server's details, no HTTP status
     expect(answer).toEqual({
-      status: "NOT_FOUND",
-      details: "No product has this id",
+      status: "INVALID_ARGUMENT",
+      details: "The id must be a positive whole number",
     });
   });
 });

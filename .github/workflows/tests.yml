@@ -151,7 +151,7 @@ jobs:
           repository: antonii-devfoxlabs/shoplab-services
           # The services at the git tag l2-m09, named by the commit: a
           # tag can be moved, and a branch moves with every push
-          ref: 06a8928dba21d9efe837228e45163d6085c77d3b
+          ref: 0db52f05d00ed5f8cfb1cab9120c7d47ce81dd1f
           path: shop
 
       - name: Start the shop
@@ -212,7 +212,7 @@ jobs:
         with:
           repository: antonii-devfoxlabs/shoplab-services
           # The same commit as the services job
-          ref: 06a8928dba21d9efe837228e45163d6085c77d3b
+          ref: 0db52f05d00ed5f8cfb1cab9120c7d47ce81dd1f
           path: shop
 
       - name: Start the shop
