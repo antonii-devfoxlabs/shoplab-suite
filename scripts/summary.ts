@@ -21,6 +21,12 @@ const reportOf: Record<string, string> = {
   browsers: "browsers-report",
 };
 
+// Jobs that run no Playwright tests, so they never have results: their
+// verdict and its reasons are in their log
+const logOnly: Record<string, string> = {
+  load: "k6 load test: its thresholds are in its log",
+};
+
 const jobs = readResults(folder, outcomes);
 console.log(`## The tests: ${isRed(jobs) ? "red" : "green"}`);
 console.log("");
@@ -61,7 +67,8 @@ function rowOf(job: JobResult): string {
     const why =
       job.outcome === "skipped"
         ? "did not run in this stage"
-        : "no results: it ended before its tests, so read its log";
+        : (logOnly[job.job] ??
+          "no results: it ended before its tests, so read its log");
     return `| ${job.job} | ${job.outcome} | ${why} | | | | |`;
   }
   const { passed, failed, flaky, skipped, seconds } = job.counts;
