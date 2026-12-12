@@ -19,7 +19,7 @@ These files are in the repository, so every copy has them:
 | `tests/auth.setup.ts`                      | One shared customer, got in the chosen way, and saved (Module 7, 2.3.4)                            |
 | `tests/api/catalogue.spec.ts`              | The products API: search, its order, a category with products the test made (6, 8, 2.5.7, 2.5.8)   |
 | `tests/api/catalogue-graphql.spec.ts`      | The catalogue in GraphQL: the fields a query names, a refusal in errors (2.9.10)                   |
-| `tests/api/catalogue-grpc.spec.ts`         | The catalogue over gRPC: a product in cents, NOT_FOUND (2.9.10)                                    |
+| `tests/api/catalogue-grpc.spec.ts`         | The catalogue over gRPC: a product in cents, INVALID_ARGUMENT (2.9.10)                             |
 | `tests/api/cart.spec.ts`                   | The cart API: add, change, remove; out of stock (Modules 6, 8)                                     |
 | `tests/api/orders.spec.ts`                 | Orders API: place, read, cancel; the phone rule (Modules 6 to 8)                                   |
 | `tests/api/access.spec.ts`                 | Who may read, list and cancel an order: owner, another customer, guest (2.9.8)                     |

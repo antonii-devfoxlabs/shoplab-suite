@@ -22,7 +22,7 @@ test.describe("the catalogue in GraphQL", { tag: "@SV-12" }, () => {
   }) => {
     // Act
     const response = await new CatalogueGraphql(request).ask(
-      "query ($id: ID!) { product(id: $id) { name price } }",
+      "query ($id: ID!) { product(id: $id) { name category } }",
       { id: String(deskMat.id) },
     );
 
@@ -32,18 +32,18 @@ test.describe("the catalogue in GraphQL", { tag: "@SV-12" }, () => {
     const data = await readData(
       response,
       z.object({
-        product: z.strictObject({ name: z.string(), price: z.number() }),
+        product: z.strictObject({ name: z.string(), category: z.string() }),
       }),
     );
-    expect(data.product).toEqual({ name: deskMat.name, price: 22 });
+    expect(data.product).toEqual({ name: deskMat.name, category: "desk" });
   });
 
-  test("a limit over 50 is refused in errors, with a 200", async ({
+  test("a category the shop lacks is refused in errors, with a 200", async ({
     request,
   }) => {
     // Act
     const response = await new CatalogueGraphql(request).ask(
-      "{ products(limit: 100) { total } }",
+      '{ products(category: "toys") { total } }',
     );
 
     // Assert: the refusal is in the body, at the field it is about
@@ -51,7 +51,8 @@ test.describe("the catalogue in GraphQL", { tag: "@SV-12" }, () => {
     const errors = await readErrors(response);
     expect(errors).toEqual([
       expect.objectContaining({
-        message: "limit must be a whole number from 1 to 50",
+        message:
+          "category must be one of kitchen, desk, garden, travel, stationery",
         path: ["products"],
       }),
     ]);
