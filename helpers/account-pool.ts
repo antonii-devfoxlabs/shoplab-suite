@@ -12,9 +12,13 @@ export const roles: Role[] = ["customer", "second-customer", "kept-cart"];
 
 export type PoolAccount = { email: string; password: string };
 
-// True when the settings name a pool: then a test's own customer comes
-// from it, not from a sign-up
-export const hasAccountPool = Boolean(settings.SHOPLAB_ACCOUNT_POOL);
+// True when the settings name a pool and give its password: then a
+// test's own customer comes from it, not from a sign-up. A fork's pull
+// request gets no secrets, so its run has the name but no password, and
+// it runs without the pool, as a copy that names none (lesson 2.8.6)
+export const hasAccountPool = Boolean(
+  settings.SHOPLAB_ACCOUNT_POOL && settings.SHOPLAB_ACCOUNT_POOL_PASSWORD,
+);
 
 function poolAccount(name: string): PoolAccount {
   const pool = settings.SHOPLAB_ACCOUNT_POOL;
