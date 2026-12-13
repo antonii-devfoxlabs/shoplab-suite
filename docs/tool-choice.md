@@ -134,6 +134,7 @@ k6 plays the visitors, as its own program in Docker (`npm run load`,
   during a run, and that it sent the requests the profile asks for.
 - **Debugging, 2:** which step was slow (a `name` on every request).
 - **Ecosystem, 1:** its summary reaches the job's log.
+- **Team, 2:** as for the UI tool.
 - **Lifetime, gate and 2:** read its makers' releases
   (`github.com/grafana/k6/releases`), not the npm registry. The `k6`
   package there is a placeholder from 2017, not the tool.
