@@ -36,6 +36,8 @@ Ines wrote them and kept them. Kofi takes them over in Playwright.
    checked by `tests/ui/catalogue.spec.ts`: "opening Cable Organizer
    shows its page" checks the heading, "… shows its price" checks
    €9.99. Deleted, not moved.
-2. **Three Bird Feeders cost €89.97.** In `legacy/`.
+2. **Three Bird Feeders cost €89.97.** Checked in part by
+   `tests/ui/cart-quantity.spec.ts`: it checked the line's €89.97,
+   not the cart's total. The total's check is added there. Both run.
 3. **Removing the only line empties the cart.** In `legacy/`.
 4. **The cart keeps its line after a reload.** In `legacy/`.

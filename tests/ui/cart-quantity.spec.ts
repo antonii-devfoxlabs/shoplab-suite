@@ -21,5 +21,9 @@ test.describe("the cart quantity", { tag: "@SL-4" }, () => {
       `cart-line-${birdFeeder.id}-total`,
     );
     await expect(birdFeederTotal).toHaveText("€89.97");
+    // The cart's total too: the storefront test checked it, and a wrong
+    // delivery price changes the total but not the line
+    const cartTotal = page.getByTestId("cart-summary-total");
+    await expect(cartTotal).toHaveText("€89.97");
   });
 });
