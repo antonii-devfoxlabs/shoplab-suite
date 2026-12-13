@@ -128,30 +128,6 @@ jobs:
           # Only the report job of this run reads it
           retention-days: 1
 
-  legacy:
-    # The storefront team's Selenium tests, until each one has moved to
-    # Playwright (docs/migration.md, 2.10.7). Against the deployed shop
-    # as a guest, like the test job. This job goes with the last old test
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    container:
-      image: "ghcr.io/antonii-devfoxlabs/shoplab-suite-ci@sha256:\
-        a9b360ac938eeafef9fb2bbbd77cc347cefcf47f8b363504dd8fc5ff86e43906"
-      credentials:
-        username: ${{ github.actor }}
-        password: ${{ secrets.GITHUB_TOKEN }}
-      options: --ipc=host
-    steps:
-      - name: Get the suite's code
-        uses: actions/checkout@v7
-
-      - name: Install the packages
-        run: npm ci
-
-      - name: Run the old tests
-        # Selenium Manager downloads Chrome and its driver on the first run
-        run: npm run legacy
-
   services:
     # The API tests against ShopLab's services, started inside this job
     # from one pinned commit: a shop made for this run alone, with fresh

@@ -42,4 +42,9 @@ Ines wrote them and kept them. Kofi takes them over in Playwright.
 3. **Removing the only line empties the cart.** New in
    `tests/ui/cart.spec.ts`, with the same check and without the old
    test's one-second sleep. Deleted.
-4. **The cart keeps its line after a reload.** In `legacy/`.
+4. **The cart keeps its line after a reload.** New in
+   `tests/ui/cart.spec.ts`, with Desk Mat, the product the suite
+   already names, in place of Pen Holder. Deleted.
+
+All four have moved. `legacy/`, the `legacy` job and
+`selenium-webdriver` are gone.
