@@ -4,8 +4,8 @@ The questions a test-tool choice depends on for this suite, where the
 evidence for each comes from, what knocks a tool out, and how much each
 question weighs (lesson 2.10.1). This file was written and committed
 before anyone looked at a candidate's evidence, so the weights cannot be
-bent toward a favourite. The trial, its scores (lesson 2.10.6) and the
-decision record come later.
+bent toward a favourite. The trial, its scores and what it decided are at
+the end (lesson 2.10.6).
 
 ## Gates
 
@@ -306,3 +306,47 @@ criterion's weight. Licence is a gate and scores nothing.
 - **Lifetime.** 3: kept by several makers, or by a standard, for years.
   2: kept by one company, with steady releases. 1: one keeper, and fewer
   releases each year.
+
+### What the trial found
+
+On 13 December 2026, on a MacBook Pro with an Apple M2 Pro (12 cores,
+16 GB, macOS 26), against ShopLab build 1.0 on the same machine, with
+Google Chrome 158, `@playwright/test` 1.65.1 and `selenium-webdriver`
+4.55.0. The Selenium side is in `trial/selenium/` on the branch
+`selenium-trial`. Scores are Playwright's first, then Selenium's.
+
+- **Product: 3 and 2.** Both tools did all three tests. Selenium needed
+  code of ours around it: Node's `fetch` and the cart's cookie handed to
+  the browser for the API, and 15 lines of BiDi's network module for the
+  500, where Playwright's `page.route` takes 3.
+- **Team: 3 and 1.** As the team said at the desk (lesson 2.10.1).
+- **Language: 3 and 2.** `@types/selenium-webdriver` 4.35.7 has no types
+  for the three BiDi modules the 500 test imports, so we wrote
+  `trial/selenium/bidi.d.ts`, 33 lines.
+- **Ecosystem: 3 and 1.** Selenium plugs into the accessibility scan
+  (`@axe-core/webdriverjs`, MPL-2.0). It has no screenshot comparison.
+  Node's test runner writes JUnit XML, but `scripts/results.ts` reads
+  Playwright's JSON, so only code of ours would make the pipeline read
+  it, and this meaning has no step for code of ours.
+- **Debugging: 3 and 2.** Playwright's red named the line, the expected
+  and the received text, and kept a screenshot and a trace. Selenium's
+  said "Waiting until element text is", with no text after it, and named
+  no line of ours. Our `waitForText` and `keepScreenshot` made it answer
+  all four questions.
+- **Speed: 3 and 2.** Medians of 2.1 to 2.2 s and 3.4 to 3.6 s, in four
+  sets of five runs: Selenium took about 1.6 times as long. Most of the
+  gap is a browser started and closed for each test, about half a second
+  each time.
+- **Lifetime: 2 and 3.** Playwright is kept by one company's team.
+  Selenium is kept by volunteers and sponsors, and its WebDriver is a W3C
+  standard that every browser maker builds a driver for.
+
+Each score times its weight, out of 45: Playwright 43, Selenium
+WebDriver 29.
+
+### What the trial decided
+
+The suite stays on Playwright. Selenium won one row, Lifetime. It lost
+both rows that weigh 3, Product and Debugging. It also lost Team. We run
+the trial again if the suite needs what Playwright cannot do, such as
+Safari as Apple ships it, or if its makers stop releasing it.

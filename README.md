@@ -138,7 +138,7 @@ These files are in the repository, so every copy has them:
 | `docs/other-apis.md`                       | GraphQL and gRPC: what changes in the client, the schema and the checks (2.9.10)                   |
 | `docs/messages.md`                         | Messages that arrive later: listen first, match by id, the promise, a marker (2.9.11)              |
 | `docs/database.md`                         | Reading the database: ask the door first, read as a reader, a value of your own (2.9.12)           |
-| `docs/tool-choice.md`                      | Questions, gates, weights; beside the UI; who writes; who keeps (2.10.1, 2.10.3 to 2.10.5)         |
+| `docs/tool-choice.md`                      | Gates, weights; beside the UI; who writes; who keeps; the trial (2.10.1, 2.10.3 to 2.10.6)         |
 | `config/triage.ts`                         | The triage rota, the working day, `triageBy` and `onDuty` (2.8.5)                                  |
 | `scripts/permissions.ts`                   | `npm run permissions`: what each workflow's token may do, what runs beside it (2.8.6)              |
 | `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                                            |
