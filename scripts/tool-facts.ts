@@ -8,6 +8,11 @@
 //
 // It reads the public registry without a token. The registry changes
 // with every release, so a run next month prints other numbers.
+//
+// A package is not always the tool of the same name: the `k6` package
+// is a placeholder, and k6 itself ships as a program (lesson 2.10.3).
+// So each tool's first line says what the registry says the package
+// is. Read it before the gates.
 
 // docs/tool-choice.md, "Gates"
 const allowedLicences = [
@@ -23,6 +28,7 @@ const monthsAllowedWithoutRelease = 12;
 type Version = { license?: string; deprecated?: string };
 
 type RegistryPackage = {
+  description?: string;
   "dist-tags": { latest: string };
   time: Record<string, string>;
   versions: Record<string, Version>;
@@ -72,6 +78,7 @@ for (const name of names) {
   const licenceAllowed = allowedLicences.includes(license);
   const alive = releasedLastYear.length > 0;
   const lines = [
+    `what it is: ${registryPackage.description ?? "no description"}`,
     `${licenceAllowed ? "✓" : "✗"} licence: ${license}`,
     `${alive ? "✓" : "✗"} releases: ${latest} on ` +
       `${day(registryPackage.time[latest])}, ` +
