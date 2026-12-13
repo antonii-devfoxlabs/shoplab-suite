@@ -38,6 +38,19 @@ test.describe("the cart lines", { tag: "@SL-4" }, () => {
     await expect(cartTable.row("Desk Mat")).toHaveCount(0);
   });
 
+  test("removing the only line empties the cart", async ({ page }) => {
+    // Arrange: one Desk Mat in the page's cart, added through the API
+    await addToCart(page.request, deskMat);
+    await page.goto("/cart");
+    const cartTable = new CartTable(page);
+
+    // Act
+    await cartTable.remove("Desk Mat");
+
+    // Assert
+    await expect(page.getByText("Your cart is empty.")).toBeVisible();
+  });
+
   test("shows the product put in it, and nothing else", async ({ page }) => {
     // Arrange: one Bird Feeder in the page's own cart. A new page starts
     // with an empty cart that no other test can reach.
