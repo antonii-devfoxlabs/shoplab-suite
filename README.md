@@ -1,13 +1,15 @@
 # ShopLab suite
 
-The test suite you build in **Automation QA from Zero**, Level 1, a
-devfoxlabs course. It tests ShopLab, a small practice shop with a
+The test suite you build in **Automation QA from Zero**, Levels 1 and
+2, a devfoxlabs course. It tests ShopLab, a small practice shop with a
 web interface and a REST API, build 1.0:
 <https://shoplab-beige.vercel.app>.
 
-The suite starts as one ready-made test and grows lesson by lesson
-into a suite that runs on every push, in parallel, with a report.
-Every test here passes on ShopLab build 1.0.
+The suite starts as one ready-made test. In Level 1 it grows lesson by
+lesson into a suite that runs on every push, in parallel, with a
+report. In Level 2 it becomes a framework for ShopLab as a product
+with several services, which run from `shoplab-services`. Every test
+here passes on ShopLab build 1.0, or on those services.
 
 ## What is here
 
@@ -143,6 +145,8 @@ These files are in the repository, so every copy has them:
 | `scripts/permissions.ts`                   | `npm run permissions`: what each workflow's token may do, what runs beside it (2.8.6)              |
 | `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                                            |
 | `docs/level-1-checklist.md`                | The whole suite against Level 1's promise (Module 10)                                              |
+| `docs/level-2-checklist.md`                | The whole framework against Level 2's promise: commands, records, settings (2.10.8)                |
+| `docs/migration.md`                        | Moving the storefront team's Selenium tests: parity first, one test at a time (2.10.7)             |
 | `pull_request_template.md`                 | What every pull request says before its review (Module 10)                                         |
 | `.github/workflows/tests.yml`              | The suite on GitHub: every push, every night; a burn-in of each pull request (M10, 2.6.2)          |
 | `.github/workflows/shards.yml`             | By hand: the suite on three machines, `--shard`, one merged report (2.7.3)                         |
@@ -300,7 +304,8 @@ that cannot be repaired today waits in quarantine: the tag
 and the `quarantine` job runs it ten times without turning the run
 red (`docs/flakiness.md`, "Quarantine", lesson 2.6.8).
 Once a module, and before you call the suite done, read the whole
-suite against `docs/level-1-checklist.md` (lesson 10.7).
+suite against `docs/level-1-checklist.md` (lesson 10.7), then against
+`docs/level-2-checklist.md` (lesson 2.10.8).
 
 ## How the suite is laid out
 
@@ -381,6 +386,22 @@ your work with the course's at the same point:
 | `m08` | Module 8, Structure: Page Objects and Readable Suites |
 | `m09` | Module 9, Failures and Debugging                      |
 | `m10` | Module 10, Tests in the Pipeline                      |
+
+Level 2's tags carry its module numbers, `l2-m01` to `l2-m10`. Each
+lesson that changes the suite also has one, such as `l2-m10-l8`:
+
+| Tag      | The suite at the end of Level 2's                       |
+| -------- | ------------------------------------------------------- |
+| `l2-m01` | Module 1, Test Strategy Across Levels                   |
+| `l2-m02` | Module 2, Framework Architectures                       |
+| `l2-m03` | Module 3, Design Patterns and Code Quality in Test Code |
+| `l2-m04` | Module 4, Test Data at Scale                            |
+| `l2-m05` | Module 5, Stable by Design                              |
+| `l2-m06` | Module 6, Flaky Tests: Finding and Removing             |
+| `l2-m07` | Module 7, Speed: Parallelism and Runtime                |
+| `l2-m08` | Module 8, Pipelines and Environments                    |
+| `l2-m09` | Module 9, Beyond Functional Web Tests                   |
+| `l2-m10` | Module 10, Choosing Tools                               |
 
 `git switch -c my-suite m01` above starts your own branch,
 `my-suite`, from the tag. Your work goes there, and `git diff m01`

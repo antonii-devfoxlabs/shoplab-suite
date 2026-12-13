@@ -433,9 +433,12 @@ What each lever costs, on the machine of "The baseline" (11 December
 | More machines (shards)      | Slowest shard 7.0–7.7 s of 10.1–10.7 s                | Each shard bills its own minutes (2.7.3)         |
 | A bigger machine            | Not measured on GitHub                                | A larger runner: 2 to 3.7 times the rate         |
 
-Decision: nothing is bought. The pull request's job takes about a
-minute, far inside the ten-minute budget (lesson 1.10.6), and most of
-that minute is getting ready, which no lever above shortens. Free
+Decision: nothing is bought. On 11 December 2026 the pull request's
+test job took about a minute, far inside the ten-minute budget (lesson
+1.10.6), and most of that minute was getting ready, which no lever
+above shortens. That number is as old as its measurement: Module 9
+added jobs beside it, so read the run's **Total duration** on GitHub
+before you rely on it (`docs/level-2-checklist.md`, line 7). Free
 speed first: workers up to the cores, setup at the widest safe scope,
 then a selection with the full run behind it. Pay for machines only
 when the run is over its budget, and price it first: billed minutes ×
