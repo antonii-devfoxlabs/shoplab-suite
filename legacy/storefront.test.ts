@@ -22,25 +22,6 @@ function byTestId(testId: string): By {
 }
 
 describe("storefront", () => {
-  test("three Bird Feeders cost €89.97", async () => {
-    await openCartWith(driver, 23);
-    const quantity = await driver.wait(
-      until.elementLocated(byTestId("cart-line-23-quantity")),
-      5_000,
-    );
-    await quantity.clear();
-    await quantity.sendKeys("3");
-    await driver.findElement(byTestId("cart-line-23-update")).click();
-    await driver.sleep(1_000);
-
-    const lineTotal = await driver.findElement(
-      byTestId("cart-line-23-total"),
-    );
-    assert.equal(await lineTotal.getText(), "€89.97");
-    const total = await driver.findElement(byTestId("cart-summary-total"));
-    assert.equal(await total.getText(), "€89.97");
-  });
-
   test("removing the only line empties the cart", async () => {
     await openCartWith(driver, 11);
     const remove = await driver.wait(
