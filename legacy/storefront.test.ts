@@ -22,24 +22,6 @@ function byTestId(testId: string): By {
 }
 
 describe("storefront", () => {
-  test("Cable Organizer's card opens its page at €9.99", async () => {
-    await driver.get(shopUrl("/catalogue"));
-    const link = await driver.wait(
-      until.elementLocated(By.linkText("Cable Organizer")),
-      5_000,
-    );
-    await link.click();
-    await driver.wait(until.urlContains("/products/"), 5_000);
-
-    const heading = await driver.wait(
-      until.elementLocated(By.css("h1")),
-      5_000,
-    );
-    await driver.wait(until.elementTextIs(heading, "Cable Organizer"), 5_000);
-    const price = await driver.findElement(byTestId("product-price"));
-    assert.equal(await price.getText(), "€9.99");
-  });
-
   test("three Bird Feeders cost €89.97", async () => {
     await openCartWith(driver, 23);
     const quantity = await driver.wait(

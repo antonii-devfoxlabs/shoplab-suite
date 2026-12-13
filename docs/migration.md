@@ -32,7 +32,10 @@ upgrades.
 
 Ines wrote them and kept them. Kofi takes them over in Playwright.
 
-1. **Cable Organizer's card opens its page at €9.99.** In `legacy/`.
+1. **Cable Organizer's card opens its page at €9.99.** Already
+   checked by `tests/ui/catalogue.spec.ts`: "opening Cable Organizer
+   shows its page" checks the heading, "… shows its price" checks
+   €9.99. Deleted, not moved.
 2. **Three Bird Feeders cost €89.97.** In `legacy/`.
 3. **Removing the only line empties the cart.** In `legacy/`.
 4. **The cart keeps its line after a reload.** In `legacy/`.
