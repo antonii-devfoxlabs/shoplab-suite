@@ -18,6 +18,7 @@
     "fixtures",
     "domain",
     "scripts",
-    "load"
+    "load",
+    "trial"
   ]
 }

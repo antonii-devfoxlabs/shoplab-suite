@@ -102,6 +102,10 @@
     {
       "files": ["config/settings.ts", "config/github.ts"],
       "rules": { "node/no-process-env": "off" }
+    },
+    {
+      "files": ["trial/selenium/**"],
+      "rules": { "typescript/no-floating-promises": "off" }
     }
   ]
 }

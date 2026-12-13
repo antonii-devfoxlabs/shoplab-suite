@@ -27,7 +27,10 @@
     "lint": "oxlint",
     "format": "prettier --write .",
     "check:code": "tsc --noEmit && oxlint && prettier --check .",
-    "check": "npm run check:code && npm run quarantine && npm run owners && npm run permissions && playwright test --forbid-only --grep-invert @quarantine"
+    "check": "npm run check:code && npm run quarantine && npm run owners && npm run permissions && playwright test --forbid-only --grep-invert @quarantine",
+    "time-runs": "node trial/time-runs.ts",
+    "trial:playwright": "playwright test -c trial",
+    "trial:selenium": "node --test trial/selenium/cart.test.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
@@ -37,12 +40,14 @@
     "@types/k6": "2.4.1",
     "@types/node": "24.10.1",
     "@types/pg": "8.23.1",
+    "@types/selenium-webdriver": "4.35.7",
     "amqplib": "2.4.4",
     "oxlint": "1.96.0",
     "oxlint-tsgolint": "7.0.2009",
     "pdf-parse": "2.4.5",
     "pg": "8.23.1",
     "prettier": "3.10.2",
+    "selenium-webdriver": "4.55.0",
     "typescript": "7.0.2",
     "zod": "4.6.7"
   }
