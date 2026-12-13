@@ -166,3 +166,32 @@ weigh. When an app comes, the questions change like this:
   once.
 - **Lifetime:** iOS and Android change every year, and the tool's
   drivers have to follow.
+
+## Who writes the tests
+
+A tool makes a test in one of three ways (lesson 2.10.4). **Code:** the
+test is written in a programming language and kept in this repository.
+**Low-code:** it is built from the tool's ready steps, in the tool's own
+editor, with code only where no step fits. **Record-and-replay:** the
+tool saves what a person did on the page and plays it back. A tool's way
+is the way of what the team keeps and edits: a recording that is
+exported once and then edited as code is code.
+
+Every way gives four jobs to someone: writing the steps, choosing the
+checks, fixing a test after the shop changes, and reading a red. We
+choose the way for the people who will fix the tests every week, not for
+whoever writes the first one.
+
+- **Code.** Lena, Kofi, Marta and Omar write and fix every test, in
+  TypeScript, and review each other's in pull requests. So the suite's
+  tool stays a code tool.
+- **Recorders make drafts.** Playwright's codegen hands us code. Before
+  a recorded test is reviewed, its steps move into page clients, its
+  shop address goes, and each of its checks is seen to fail once.
+- **Support tells us what to check.** The two people in support hear
+  every complaint about the shop. They describe a flow in the shop's
+  words, and one of us automates it.
+- **Low-code is not a candidate today.** It enters the matrix when
+  people who do not write code will write and fix tests every week, and
+  someone is named to keep its steps. Then the eight questions are asked
+  again, Team first.
