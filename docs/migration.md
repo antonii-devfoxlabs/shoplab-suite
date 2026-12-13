@@ -41,5 +41,5 @@ Ines wrote them and kept them. Kofi takes them over in Playwright.
    not the cart's total. The total's check was added there. Deleted.
 3. **Removing the only line empties the cart.** New in
    `tests/ui/cart.spec.ts`, with the same check and without the old
-   test's one-second sleep. Both run.
+   test's one-second sleep. Deleted.
 4. **The cart keeps its line after a reload.** In `legacy/`.

@@ -22,19 +22,6 @@ function byTestId(testId: string): By {
 }
 
 describe("storefront", () => {
-  test("removing the only line empties the cart", async () => {
-    await openCartWith(driver, 11);
-    const remove = await driver.wait(
-      until.elementLocated(byTestId("cart-line-11-remove")),
-      5_000,
-    );
-    await remove.click();
-    await driver.sleep(1_000);
-
-    const empty = await driver.findElement(byTestId("cart-empty"));
-    assert.match(await empty.getText(), /^Your cart is empty\./);
-  });
-
   test("the cart keeps its line after a reload", async () => {
     await openCartWith(driver, 14);
     await driver.wait(until.elementLocated(byTestId("cart-line-14")), 5_000);
