@@ -14,11 +14,15 @@ promises in three places, so its evidence comes from three places:
 
 - **A command** you run on the code today.
 - **A record** the pipeline or the team keeps: a run, the history of
-  main, an issue with an owner and a date.
+  main, an issue with an owner and a date, a decision or a map in
+  `docs/`.
 - **A setting** on GitHub, read on its own page.
 
-A document that describes a promise is not evidence that it is kept.
-A number in a document is as old as its measurement: measure it again.
+Where the promise is a written decision or map, the document is its
+record. Where a document describes a promise kept somewhere else, such
+as a setting or a duration, it is not evidence that the promise is
+kept. A number in a document is as old as its measurement: measure it
+again.
 
 ## 1. Level 1's checklist still holds
 
@@ -87,6 +91,9 @@ A number in a document is as old as its measurement: measure it again.
 - [ ] `docs/tool-choice.md` has the gates and weights, written before
       the evidence, the trial's scores, the decision, and when to look
       again.
+- [ ] The suite runs one UI tool: `legacy/` is gone, and
+      `docs/migration.md` shows each old test's parity, or why it was
+      deleted.
 - [ ] `npm run tool-facts --` with every package in `package.json`
       passes the licence and lifetime gates, or each package that fails
       has an issue with its owner and its exit.
