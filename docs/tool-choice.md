@@ -4,8 +4,8 @@ The questions a test-tool choice depends on for this suite, where the
 evidence for each comes from, what knocks a tool out, and how much each
 question weighs (lesson 2.10.1). This file was written and committed
 before anyone looked at a candidate's evidence, so the weights cannot be
-bent toward a favourite. The trial, its scores (lesson 2.10.6) and the
-decision record come later.
+bent toward a favourite. The trial, its scores and what it decided are at
+the end (lesson 2.10.6).
 
 ## Gates
 
@@ -250,3 +250,103 @@ We look again when keeping ours takes more than a day in a month.
 for one tool at a time, once four answers are written down: the price
 over three years at our size, the support promised in writing, the exit,
 and who keeps the tool.
+
+## The trial
+
+A proof of concept of each candidate on our own tests, for the cells the
+desk could not fill (lesson 2.10.6). Everything in this part was written
+and committed before the first run.
+
+### The tests
+
+Three tests of `tests/ui/cart.spec.ts`, one for each need in "Product, by
+architecture" that could tell the two tools apart:
+
+- "adding a product makes it say 1": wait for the page to show the
+  shop's answer.
+- "removing Desk Mat leaves Cable Organizer": put products in the page's
+  cart through the API, then act on the page.
+- "a cart answer of 500 says so": change the shop's answer to a request.
+
+### The terms
+
+The same for both tools: one machine, a local shop, Google Chrome
+headless at 1280 × 720, one test at a time, an empty cart for each test.
+Playwright's side is the suite's own tests, as they are. Selenium's side
+is written the way its own documentation shows, in one day. Code we add
+around a tool counts against it. Each tool's run is timed five times,
+after one run that warms up the shop and the browser, on one stopwatch:
+`npm run time-runs`. Speed is timed on one machine, not on GitHub's
+runner: a shared runner's speed changes from run to run, and the score
+needs only how the two tools compare.
+
+### What each score means
+
+Each criterion scores 1, 2 or 3, and a score is multiplied by the
+criterion's weight. Licence is a gate and scores nothing.
+
+- **Product.** 3: every trial test, in the tool's own API. 2: every
+  trial test, with code of ours around the tool. 1: a trial test it
+  cannot do.
+- **Team.** 3: the four of us write and fix tests in it today. 2: one of
+  us does, and teaches the others in a week. 1: weeks for all of us.
+- **Language.** 3: TypeScript, with types from the tool's makers. 2:
+  TypeScript, with types we take from others or write ourselves. 1: not
+  TypeScript.
+- **Ecosystem.** Three things the suite uses beside its tests: the
+  accessibility scan (its one add-on), screenshot comparison, and a
+  results file the pipeline reads. 3: the tool brings or plugs into all
+  three. 2: two of them. 1: one or none.
+- **Debugging.** Four questions about a failed test: which check
+  failed, what it expected, what the page showed, what the page looked
+  like. 3: the first red answers all four, with what the tool brings.
+  2: all four, with code of ours. 1: we must run it again to know.
+- **Speed.** The median of the trial's runs. 3: within 1.25 times the
+  faster tool's. 2: within 2 times. 1: slower.
+- **Lifetime.** 3: kept by several makers, or by a standard, for years.
+  2: kept by one company, with steady releases. 1: one keeper, and fewer
+  releases each year.
+
+### What the trial found
+
+On 13 December 2026, on a MacBook Pro with an Apple M2 Pro (12 cores,
+16 GB, macOS 26), against ShopLab build 1.0 on the same machine, with
+Google Chrome 158, `@playwright/test` 1.65.1 and `selenium-webdriver`
+4.55.0. The Selenium side is in `trial/selenium/` on the branch
+`selenium-trial`. Scores are Playwright's first, then Selenium's.
+
+- **Product: 3 and 2.** Both tools did all three tests. Selenium needed
+  code of ours around it: Node's `fetch` and the cart's cookie handed to
+  the browser for the API, and 15 lines of BiDi's network module for the
+  500, where Playwright's `page.route` takes 3.
+- **Team: 3 and 1.** As the team said at the desk (lesson 2.10.1).
+- **Language: 3 and 2.** `@types/selenium-webdriver` 4.35.7 has no types
+  for the three BiDi modules the 500 test imports, so we wrote
+  `trial/selenium/bidi.d.ts`, 33 lines.
+- **Ecosystem: 3 and 1.** Selenium plugs into the accessibility scan
+  (`@axe-core/webdriverjs`, MPL-2.0). It has no screenshot comparison.
+  Node's test runner writes JUnit XML, but `scripts/results.ts` reads
+  Playwright's JSON, so only code of ours would make the pipeline read
+  it, and this meaning has no step for code of ours.
+- **Debugging: 3 and 2.** Playwright's red named the line, the expected
+  and the received text, and kept a screenshot and a trace. Selenium's
+  said "Waiting until element text is", with no text after it, and named
+  no line of ours. Our `waitForText` and `keepScreenshot` made it answer
+  all four questions.
+- **Speed: 3 and 2.** Medians of 2.1 to 2.2 s and 3.4 to 3.6 s, in four
+  sets of five runs: Selenium took about 1.6 times as long. Most of the
+  gap is a browser started and closed for each test, about half a second
+  each time.
+- **Lifetime: 2 and 3.** Playwright is kept by one company's team.
+  Selenium is kept by volunteers and sponsors, and its WebDriver is a W3C
+  standard that every browser maker builds a driver for.
+
+Each score times its weight, out of 45: Playwright 43, Selenium
+WebDriver 29.
+
+### What the trial decided
+
+The suite stays on Playwright. Selenium won one row, Lifetime. It lost
+both rows that weigh 3, Product and Debugging. It also lost Team. We run
+the trial again if the suite needs what Playwright cannot do, such as
+Safari as Apple ships it, or if its makers stop releasing it.
