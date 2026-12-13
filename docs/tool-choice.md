@@ -93,3 +93,75 @@ column says where it comes from.
   tools run beside it in Docker, whatever the test tool is.
 - **Licence is only a gate.** A licence the owner allows is enough;
   among those, none is better.
+
+## Tools below and beside the UI
+
+The same eight questions decide a tool for API tests, for load or for a
+phone app (lesson 2.10.3). Each kind asks them in its own words, and three
+things move: the weights, the gates, and where the evidence comes from.
+One question comes before all eight: does the suite's test tool already
+do the job? Then there is no new tool to choose, only a need to add to
+Product above.
+
+### API tests
+
+Playwright's `request` sends the suite's HTTP requests, so the JSON API
+and GraphQL need no other tool. gRPC, the order events and the database
+each have a client library beside it: `@grpc/grpc-js`, `amqplib`, `pg`.
+A tool proposed for API tests would be weighed like this:
+
+- **Product, 3:** every protocol the services speak (lessons 2.9.10 to
+  2.9.12), not only HTTP.
+- **Language, 3:** TypeScript, so the services' developers review the
+  tests beside their own code.
+- **Ecosystem, 2:** schemas (`zod`) and contracts (Pact) plug into it.
+- **Debugging, 3:** a red test shows the request and the answer.
+- **Speed, 1:** the 60 API tests took about 5 seconds against the
+  services on 13 December 2026. Time is not spent here.
+- **Team, 2; Licence and Lifetime:** as for the UI tool.
+
+### Load
+
+k6 plays the visitors, as its own program in Docker (`npm run load`,
+`docs/load.md`). A load tool would be weighed like this:
+
+- **Product, 3:** the shop's protocols, a load profile, and thresholds
+  that turn the job red through the exit code.
+- **Language, 2:** the language of the scripts. k6 takes JavaScript and
+  TypeScript; other tools take Python, Java or a file built in a window.
+- **Speed, 2:** how much load one runner makes. A starved generator
+  measures its own wait as the shop's: check its CPU with `docker stats`
+  during a run, and that it sent the requests the profile asks for.
+- **Debugging, 2:** which step was slow (a `name` on every request).
+- **Ecosystem, 1:** its summary reaches the job's log.
+- **Lifetime, gate and 2:** read its makers' releases
+  (`github.com/grafana/k6/releases`), not the npm registry. The `k6`
+  package there is a placeholder from 2017, not the tool.
+- **Licence:** k6 is AGPL-3.0. The suite runs it unchanged, in its own
+  container: it is not in `package.json`, and the suite gives it to no
+  one. The licence gate above is for packages the suite installs. A
+  program run beside the suite is the owner's decision, one at a time:
+  the shop's owner allowed k6 on 13 December 2026.
+
+Page metrics stay in Playwright: the browser's own Performance APIs
+measure them (`helpers/performance.ts`, lesson 2.9.6). A separate tool
+is weighed only when a measure the suite needs is missing there.
+
+### A phone app
+
+Not asked yet. ShopLab has no app (`docs/mobile.md`), so the first
+question about us, Product, has no answer, and there is nothing to
+weigh. When an app comes, the questions change like this:
+
+- **Product:** which systems, iOS or Android, and which kind of app:
+  native, hybrid or React Native. Detox tests only React Native apps.
+- **The runner gate:** iOS simulators need macOS, so a tool that tests
+  iOS fails the Linux runner gate and needs a macOS runner.
+- **Language:** XCUITest tests are written in Swift or Objective-C,
+  Espresso tests in Kotlin or Java. Appium takes any language with a
+  client.
+- **Speed and Debugging:** the trial needs the app built and a
+  simulator, an emulator or a real phone for every test that runs at
+  once.
+- **Lifetime:** iOS and Android change every year, and the tool's
+  drivers have to follow.
