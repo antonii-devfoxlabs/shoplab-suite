@@ -173,12 +173,12 @@ A tool makes a test in one of three ways (lesson 2.10.4). **Code:** the
 test is written in a programming language and kept in this repository.
 **Low-code:** it is built from the tool's ready steps, in the tool's own
 editor, with code only where no step fits. **Record-and-replay:** the
-tool saves what a person did on the page and plays it back. A tool's way
-is the way of what the team keeps and edits: a recording that is
-exported once and then edited as code is code.
+tool saves what a person did on the page and plays it back. What the
+team keeps and edits decides the way, not how the test began: a
+recording that is exported once and then edited as code is code.
 
 Every way gives four jobs to someone: writing the steps, choosing the
-checks, fixing a test after the shop changes, and reading a red. We
+checks, fixing a test after the shop changes, and reading a red test. We
 choose the way for the people who will fix the tests every week, not for
 whoever writes the first one.
 
@@ -186,12 +186,14 @@ whoever writes the first one.
   TypeScript, and review each other's in pull requests. So the suite's
   tool stays a code tool.
 - **Recorders make drafts.** Playwright's codegen hands us code. Before
-  a recorded test is reviewed, its steps move into page clients, its
-  shop address goes, and each of its checks is seen to fail once.
+  we review a recorded test, we move its steps into page clients and
+  take out the shop's address. Then we see each of its checks fail once.
 - **Support tells us what to check.** The two people in support hear
   every complaint about the shop. They describe a flow in the shop's
   words, and one of us automates it.
-- **Low-code is not a candidate today.** It enters the matrix when
-  people who do not write code will write and fix tests every week, and
-  someone is named to keep its steps. Then the eight questions are asked
-  again, Team first.
+- **Low-code is not a candidate today.** It becomes one on the day two
+  things are true: people who do not write code write and fix tests
+  every week, and someone is named to keep its steps. A paid tool also
+  fails the second Product gate above, so the owner would change that
+  gate first (lesson 2.10.5). Then the eight questions are asked again,
+  Team first.
