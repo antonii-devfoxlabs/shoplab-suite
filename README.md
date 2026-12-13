@@ -124,7 +124,7 @@ These files are in the repository, so every copy has them:
 | `scripts/load.ts`                          | `npm run load`: the load test with k6 in Docker, against the services on this computer (2.9.5)     |
 | `scripts/page-metrics.ts`                  | `npm run page-metrics`: each performance measure's median and spread over the last run (2.9.6)     |
 | `scripts/scan.ts`                          | `npm run scan`: ZAP's passive scan in Docker, only against a shop on this computer (2.9.8)         |
-| `scripts/tool-facts.ts`                    | `npm run tool-facts -- <package>`: licence and releases from npm, the gates of a tool (2.10.1)     |
+| `scripts/tool-facts.ts`                    | `npm run tool-facts -- <package>`: what it is, licence, releases from npm (2.10.1, 2.10.3)         |
 | `scan/rules.tsv`                           | What each scan finding does: fail, warn or ignore, with the reason (2.9.8)                         |
 | `docs/speed.md`                            | Speed: profile, processes, shards, shared things, setup, runtime, selection, money (2.7.1–2.7.8)   |
 | `docs/pipeline.md`                         | The pipeline: stages, gates, environments, proofs; tools; the report; access (2.8.1–2.8.6)         |
@@ -138,7 +138,7 @@ These files are in the repository, so every copy has them:
 | `docs/other-apis.md`                       | GraphQL and gRPC: what changes in the client, the schema and the checks (2.9.10)                   |
 | `docs/messages.md`                         | Messages that arrive later: listen first, match by id, the promise, a marker (2.9.11)              |
 | `docs/database.md`                         | Reading the database: ask the door first, read as a reader, a value of your own (2.9.12)           |
-| `docs/tool-choice.md`                      | Choosing a tool: the eight questions, the gates, the weights, the desk evidence (2.10.1)           |
+| `docs/tool-choice.md`                      | The eight questions, gates, weights, evidence; tools beside the UI (2.10.1, 2.10.3)                |
 | `config/triage.ts`                         | The triage rota, the working day, `triageBy` and `onDuty` (2.8.5)                                  |
 | `scripts/permissions.ts`                   | `npm run permissions`: what each workflow's token may do, what runs beside it (2.8.6)              |
 | `docs/bug-report.md`                       | How to report a red that is the shop's fault (Module 9)                                            |
