@@ -250,3 +250,59 @@ We look again when keeping ours takes more than a day in a month.
 for one tool at a time, once four answers are written down: the price
 over three years at our size, the support promised in writing, the exit,
 and who keeps the tool.
+
+## The trial
+
+A proof of concept of each candidate on our own tests, for the cells the
+desk could not fill (lesson 2.10.6). Everything in this part was written
+and committed before the first run.
+
+### The tests
+
+Three tests of `tests/ui/cart.spec.ts`, one for each need in "Product, by
+architecture" that could tell the two tools apart:
+
+- "adding a product makes it say 1": wait for the page to show the
+  shop's answer.
+- "removing Desk Mat leaves Cable Organizer": put products in the page's
+  cart through the API, then act on the page.
+- "a cart answer of 500 says so": change the shop's answer to a request.
+
+### The terms
+
+The same for both tools: one machine, a local shop, Google Chrome
+headless at 1280 × 720, one test at a time, an empty cart for each test.
+Playwright's side is the suite's own tests, as they are. Selenium's side
+is written the way its own documentation shows, in one day. Code we add
+around a tool counts against it. Each tool's run is timed five times,
+after one run that warms up the shop and the browser, on one stopwatch:
+`npm run time-runs`. Speed is timed on one machine, not on GitHub's
+runner: a shared runner's speed changes from run to run, and the score
+needs only how the two tools compare.
+
+### What each score means
+
+Each criterion scores 1, 2 or 3, and a score is multiplied by the
+criterion's weight. Licence is a gate and scores nothing.
+
+- **Product.** 3: every trial test, in the tool's own API. 2: every
+  trial test, with code of ours around the tool. 1: a trial test it
+  cannot do.
+- **Team.** 3: the four of us write and fix tests in it today. 2: one of
+  us does, and teaches the others in a week. 1: weeks for all of us.
+- **Language.** 3: TypeScript, with types from the tool's makers. 2:
+  TypeScript, with types we take from others or write ourselves. 1: not
+  TypeScript.
+- **Ecosystem.** Three things the suite uses beside its tests: the
+  accessibility scan (its one add-on), screenshot comparison, and a
+  results file the pipeline reads. 3: the tool brings or plugs into all
+  three. 2: two of them. 1: one or none.
+- **Debugging.** Four questions about a failed test: which check
+  failed, what it expected, what the page showed, what the page looked
+  like. 3: the first red answers all four, with what the tool brings.
+  2: all four, with code of ours. 1: we must run it again to know.
+- **Speed.** The median of the trial's runs. 3: within 1.25 times the
+  faster tool's. 2: within 2 times. 1: slower.
+- **Lifetime.** 3: kept by several makers, or by a standard, for years.
+  2: kept by one company, with steady releases. 1: one keeper, and fewer
+  releases each year.
