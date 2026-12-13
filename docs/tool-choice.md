@@ -197,3 +197,54 @@ whoever writes the first one.
   fails the second Product gate above, so the owner would change that
   gate first (lesson 2.10.5). Then the eight questions are asked again,
   Team first.
+
+## Who keeps each tool, and how we would leave
+
+We get a tool in one of three ways (lesson 2.10.5): open source, which
+anyone may use under its licence; commercial, which we pay for; or built
+by us. Each way is paid for, in money, in our hours, or in what it takes
+to leave. So beyond the price, we ask four questions of every tool:
+
+- **Support: who answers us?** Playwright's support policy
+  (`SUPPORT.md` in its repository) names GitHub issues, its
+  documentation and a Discord forum. Nobody promises us an answer. A paid
+  plan promises what its contract says, and only that. Our own scripts
+  are answered by whoever keeps them.
+- **Lock-in: how much of our work is in its form?** On 13 December 2026,
+  64 of the suite's 110 TypeScript files named `@playwright/test`.
+  Leaving Playwright would mean rewriting most of the suite. A reporter
+  is one line in `playwright.config.ts`, so leaving one costs that line.
+- **The exit: what would leaving cost?** Before a tool comes in, we write
+  down what we would rewrite and which data we would take out, and how.
+- **Keeping it: who changes it when something around it changes?** The
+  suite keeps 21 tools of its own, the files in `scripts/` and
+  `helpers/healing.ts`: 2,386 lines on 13 December 2026.
+  `scripts/summary.ts` changed with each new job of the pipeline.
+
+The lifetime gate looks back twelve months, and no further. Protractor
+passed it in June 2019; its makers announced its end in April 2021. Nobody
+knows how long a tool will live, so we keep its exit written down instead.
+
+### Build or buy: the run history
+
+We keep the run history and the notice we built (`scripts/results.ts`,
+`summary.ts`, `history.ts` and `notify.ts`, lesson 2.8.4). They are 663
+lines, they do what `docs/triage.md` asks, and the `history` branch keeps
+every run at no fee. Marta keeps them. We weighed two others on 13
+December 2026:
+
+- **Allure Report** (Apache-2.0) draws a richer report from a reporter
+  line. We would still store its history file ourselves, and it would not
+  open our notice issue.
+- **A paid dashboard** keeps the history on its servers, for as long as
+  its plan says. It needs an account and a paid plan, so it fails the
+  second Product gate.
+
+We look again when keeping ours takes more than a day in a month.
+
+### The second Product gate
+
+"No account, licence key or paid plan" stays. The owner weighs a change
+for one tool at a time, once four answers are written down: the price
+over three years at our size, the support promised in writing, the exit,
+and who keeps the tool.
