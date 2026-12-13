@@ -53,8 +53,7 @@ The workflow cannot stop a merge by itself. The repository's rules
 do, with a ruleset: on GitHub, **Settings**, then **Rulesets** in the
 sidebar, **New ruleset**, **New branch ruleset**. Target the default
 branch, turn on the rule that requires status checks to pass before
-merging, and add `test`, `services`, `visual`, `load`, `security` and `burn-in`,
-and `legacy` while the storefront tests move (`docs/migration.md`). GitHub's page "Creating
+merging, and add `test`, `services`, `visual`, `load`, `security` and `burn-in`. GitHub's page "Creating
 rulesets for a repository" has the steps; its screens change. Without
 that rule a red pull request can still be merged, and its red stops
 nothing.
