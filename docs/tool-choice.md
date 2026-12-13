@@ -217,7 +217,7 @@ to leave. So beyond the price, we ask four questions of every tool:
 - **The exit: what would leaving cost?** Before a tool comes in, we write
   down what we would rewrite and which data we would take out, and how.
 - **Keeping it: who changes it when something around it changes?** The
-  suite keeps 21 tools of its own, the files in `scripts/` and
+  suite keeps tools of its own in 21 files, in `scripts/` and
   `helpers/healing.ts`: 2,386 lines on 13 December 2026.
   `scripts/summary.ts` changed with each new job of the pipeline.
 
@@ -230,8 +230,10 @@ knows how long a tool will live, so we keep its exit written down instead.
 We keep the run history and the notice we built (`scripts/results.ts`,
 `summary.ts`, `history.ts` and `notify.ts`, lesson 2.8.4). They are 663
 lines, they do what `docs/triage.md` asks, and the `history` branch keeps
-every run at no fee. Marta keeps them. We weighed two others on 13
-December 2026:
+every run of `main` at no fee. Marta keeps them. Our exit: the history is
+one plain file, `runs.jsonl` on the `history` branch, so it leaves with
+us; leaving the scripts means removing four files and the steps of the
+`report` job that run them. We weighed two others on 13 December 2026:
 
 - **Allure Report** (Apache-2.0) draws a richer report from a reporter
   line. We would still store its history file ourselves, and it would not
