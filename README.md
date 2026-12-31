@@ -5,6 +5,7 @@ job adds a line to runs.jsonl after each run (docs/pipeline.md).
 
 | Finished (UTC) | Stage | Commit | Verdict | Passed | Failed | Flaky | Skipped | Tests took |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| [2026-12-31 09:46](https://github.com/antonii-devfoxlabs/shoplab-suite/actions/runs/52941651855) | night | 4aa7665 | green | 162 | 0 | 0 | 118 | 96.6 s |
 | [2026-12-30 09:44](https://github.com/antonii-devfoxlabs/shoplab-suite/actions/runs/52723238871) | night | 4aa7665 | green | 162 | 0 | 0 | 118 | 78.8 s |
 | [2026-12-29 09:53](https://github.com/antonii-devfoxlabs/shoplab-suite/actions/runs/52494715007) | night | 4aa7665 | green | 162 | 0 | 0 | 118 | 83.7 s |
 | [2026-12-28 10:08](https://github.com/antonii-devfoxlabs/shoplab-suite/actions/runs/52272141368) | night | 4aa7665 | green | 162 | 0 | 0 | 118 | 85 s |
@@ -34,7 +35,6 @@ job adds a line to runs.jsonl after each run (docs/pipeline.md).
 | [2026-12-13 00:49](https://github.com/antonii-devfoxlabs/shoplab-suite/actions/runs/49047497533) | merge | d450a4c | green | 83 | 0 | 0 | 100 | 23.7 s |
 | [2026-12-12 23:53](https://github.com/antonii-devfoxlabs/shoplab-suite/actions/runs/49042409917) | merge | cc807a2 | green | 83 | 0 | 0 | 100 | 23.7 s |
 | [2026-12-12 23:32](https://github.com/antonii-devfoxlabs/shoplab-suite/actions/runs/49040500172) | merge | 50a20d1 | green | 83 | 0 | 0 | 100 | 21.8 s |
-| [2026-12-12 23:17](https://github.com/antonii-devfoxlabs/shoplab-suite/actions/runs/49038985957) | merge | 8ae8840 | green | 83 | 0 | 0 | 100 | 26.6 s |
 
 ## Tests that were not green
 
@@ -42,4 +42,4 @@ The last 30 runs, newest on the left. ● failed or flaky; ○ passed, skipped o
 
 | Test | Owner | Runs | Not green |
 | --- | --- | --- | ---: |
-| tests/ui/cart.spec.ts › the cart badge › adding a product makes it say 1 | Kofi | ○○○○○○○○●○○○○○○○○○○○○○○○○○○○○○ | 1 of 30 |
+| tests/ui/cart.spec.ts › the cart badge › adding a product makes it say 1 | Kofi | ○○○○○○○○○●○○○○○○○○○○○○○○○○○○○○ | 1 of 30 |
